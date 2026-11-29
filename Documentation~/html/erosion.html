@@ -21,8 +21,8 @@
 <h1 id="erosion">Erosion</h1>
 <p>Two height layers make terrain look weathered: <strong>Hydraulic Erosion</strong> (water carving valleys) and <strong>Thermal Erosion</strong>
 (steep ground crumbling). Both are <code>HeightLayer</code>s in a <code>TerrainProfile</code>, run in the order of the layer stack, take the
-engine's seed, and have a managed reference implementation and a Burst (jobs) implementation. Neither uses the sea
-level: changing it never changes the eroded terrain.</p>
+engine's seed, and run in both <a href="terrain.html#performance">execution modes</a>. Neither uses the sea level: changing it never
+changes the eroded terrain.</p>
 <p>Put them after the layers that make the ground (Noise, Ridged Noise) and before the masks (Island Mask, Archipelago
 Mask), so the masks keep a clean coast. The Island, Archipelago, Mountains and Hills templates already include
 Hydraulic Erosion in that position. An erosion layer with nothing above it that adds height shows a warning in the
@@ -146,8 +146,8 @@ down).</p>
 <li>Erosion is <strong>chaotic</strong>. Burst and managed code round numbers very slightly differently, and thousands of droplets
   amplify it. The two modes produce the <strong>same kind of terrain</strong> but <strong>not identical heights</strong>. Each mode always gives the
   same result for the same seed, and layers below erosion use the same random numbers in both.</li>
-<li>On a 513 x 513 terrain, erosion takes about 320 ms managed and 150 ms with Burst on the development machine, measured in
-  the Editor.</li>
+<li>As a rough guide, erosion on a 513 x 513 terrain takes about 150 ms with Burst and 320 ms with Managed. Times depend on
+  your computer.</li>
 </ul>
 <h2 id="thermal-erosion">Thermal Erosion</h2>
 <p>Ground steeper than the <strong>Talus Angle</strong> crumbles, and the material slides down to the lower neighbours, so cliffs soften
@@ -188,8 +188,8 @@ clamped to the 0-1 range).</p>
 </tr>
 </tbody>
 </table></div>
-<p>Because material moves one cell per pass, a steep terrain settles gradually. In one test, a 62 degree slope on a 129 x 129
-heightmap with a 20 degree Talus Angle was still at about 40 degrees after 60 passes and 25 degrees after 200.</p>
+<p>Because material moves one cell per pass, a steep terrain settles gradually. For example, with a 20 degree Talus Angle, a
+62 degree slope on a 129 x 129 heightmap is still at about 40 degrees after 60 passes and 25 degrees after 200.</p>
 <h2 id="from-code">From code</h2>
 <div class="code"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TerrainProfile</span><span class="p">.</span><span class="n">Create</span><span class="p">(</span><span class="n">TerrainTemplate</span><span class="p">.</span><span class="n">Hills</span><span class="p">);</span>
 <span class="kt">var</span><span class="w"> </span><span class="n">erosion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">Add</span><span class="o">&lt;</span><span class="n">HydraulicErosionLayer</span><span class="o">&gt;</span><span class="p">();</span>

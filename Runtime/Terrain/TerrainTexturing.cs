@@ -152,7 +152,7 @@ namespace FuahGames.LevelDesignerPro.Terrains
         /// <param name="seaLevel">Sea level as a fraction (0-1) of the terrain's height: only where rules with <see cref="HeightReference.SeaLevel"/> measure from.</param>
         /// <param name="resolution">Splatmap samples per side.</param>
         /// <param name="random">Source of randomness for the rules' noise.</param>
-        /// <param name="mode">How the loop runs: <see cref="ExecutionMode.Managed"/> (the reference) or <see cref="ExecutionMode.Burst"/> (jobs, the same weights within float rounding).</param>
+        /// <param name="mode">How the loop runs: <see cref="ExecutionMode.Managed"/> (plain C#) or <see cref="ExecutionMode.Burst"/> (jobs, the same weights within float rounding).</param>
         /// <param name="rivers">The rivers rules with <see cref="TextureRule.NearRivers"/> measure from (for example <see cref="RiverLayer.LastRivers"/>). Null or empty: those rules paint nothing.</param>
         /// <returns>The weights, <c>[row, column, layer]</c>.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="profile"/> or <paramref name="heights"/> or

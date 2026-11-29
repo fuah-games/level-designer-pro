@@ -52,7 +52,7 @@ namespace FuahGames.LevelDesignerPro
         private bool paintAfterGenerating;
 
         [SerializeField]
-        [Tooltip("How terrain generation and texture painting run: Burst (jobs on the worker threads, much faster) or Managed (plain C#, the reference). Both give the same result within float rounding.")]
+        [Tooltip("How terrain generation and texture painting run: Burst (jobs on the worker threads, much faster) or Managed (plain C#). Both give the same result within float rounding.")]
         private ExecutionMode execution = ExecutionMode.Burst;
 
         [SerializeField]
@@ -154,7 +154,7 @@ namespace FuahGames.LevelDesignerPro
 
         /// <summary>
         /// How <see cref="TerrainGeneration"/> and <see cref="TerrainTexturing"/> run their per-cell loops. Burst (the
-        /// default) uses jobs; Managed is the plain C# reference, handy for comparing and profiling.
+        /// default) uses jobs; Managed runs plain C# on the calling thread.
         /// </summary>
         public ExecutionMode Execution
         {

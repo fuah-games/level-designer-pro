@@ -21,8 +21,8 @@
 <h1 id="rivers">Rivers</h1>
 <p>The <strong>Rivers</strong> height layer carves rivers into the ground below it, from the high ground down to the coast, and records
 where they ended up (rivers and lakes) so texture rules and placement can use them. It is a <code>HeightLayer</code> in a
-<code>TerrainProfile</code> (<code>RiverLayer</code>), takes the engine's seed, and has a managed reference implementation and a Burst
-implementation. It never reads the profile's <strong>Sea Level</strong>: the layer has its own <strong>River Mouth Height</strong>, so changing
+<code>TerrainProfile</code> (<code>RiverLayer</code>), takes the engine's seed, and runs in both <a href="terrain.html#performance">execution modes</a>.
+It never reads the profile's <strong>Sea Level</strong>: the layer has its own <strong>River Mouth Height</strong>, so changing
 the sea level can never move the terrain (the same rule as the masks' Base Height).</p>
 <p>Put it after the layers that make the ground and after the masks, so the rivers cut the final shape. The Island,
 Archipelago and Mountains templates include it. It shows a warning when no layer above it adds height (nothing to
@@ -32,7 +32,7 @@ carve) or when Count is 0.</p>
 <li><strong>Sources.</strong> The highest point of the terrain is found. The <em>source line</em> is a fraction (<code>SourceMinHeight</code>) of the way
    from the River Mouth Height up to that highest point. Cells above the line (not on the border) are eligible. Each
    source is the highest of four random eligible cells (a uniform pick would start most rivers on the low ground near
-   the coast, where they come out short). Every attempt draws its numbers from the layer's <code>SeededRandom</code>.</li>
+   the coast, where they come out short).</li>
 <li>
 <p><strong>Tracing.</strong> Each river follows the steepest way down over the eight neighbours, on the heights as they were before
    any carving. It stops when it</p>
@@ -57,8 +57,8 @@ carve) or when Count is 0.</p>
    on the order, and rivers never raise the terrain. <strong>Strength</strong> blends between the original and the carved ground.</li>
 </ol>
 <h3 id="lakes">Lakes</h3>
-<p>When a river reaches a cell with no lower neighbour, the pit is flooded (a priority flood, capped at 60,000 cells) until
-the water finds a way out, which gives the pit's depth.</p>
+<p>When a river reaches a cell with no lower neighbour, the water rises in that pit until it finds a
+way out, which gives the pit's depth.</p>
 <ul>
 <li>If the pit is shallower than <code>MinLakeDepth</code> it is just a dent: the river crosses it along the cheapest route to the
   outlet and carries on.</li>
@@ -165,19 +165,17 @@ the template's sea level, Width 14 m, Depth 6 m and Min Length 100 m (80 m for M
 river's centre line, default 30) and <strong>River Blend</strong> (meters over which the paint fades out beyond it, default 15). The
 paint then goes only within that distance of the rivers of the last <strong>Generate Terrain</strong> (all enabled Rivers layers of
 the engine's Terrain Profile), combined with the rule's other ranges. With no rivers, a rule with Near Rivers paints
-nothing. The distance to the nearest river is computed once per painting, in plain C#, and shared by both execution modes.</p>
+nothing.</p>
 <h2 id="execution">Execution</h2>
 <ul>
-<li>Rivers and lakes are planned the same way in both execution modes; only the carving runs as a Burst job.</li>
 <li>Rivers pick their sources and paths by comparing heights, so the tiny differences between Burst and managed terrain can
   move a river. On the same ground, both modes carve the same rivers.</li>
-<li>On a 513 x 513 Island, the layer takes about 7 ms with Burst and 10 ms managed on the development machine.</li>
+<li>The layer is fast: around 10 ms on a 513 x 513 terrain.</li>
 </ul>
 <h2 id="how-many-to-expect">How many to expect</h2>
-<p>Some terrains give fewer rivers than <strong>Count</strong>, or none, when the high ground is small or sits near the edge. In ten test
-seeds, the Island template averaged 2.9 of 3 rivers, the Archipelago 2.4 of 4 and the Mountains 1.6 of 4. Try another
-seed, a lower <strong>Source Min Height</strong> or a shorter <strong>Min Length</strong>. Island rivers tend to be short because the ground drops
-steeply to the coast.</p>
+<p>Some terrains give fewer rivers than <strong>Count</strong>, or none, when the high ground is small or sits near the edge. This is
+more common with the Mountains and Archipelago templates than with the Island. Try another seed, a lower <strong>Source Min
+Height</strong> or a shorter <strong>Min Length</strong>. Island rivers tend to be short because the ground drops steeply to the coast.</p>
 <h2 id="from-code">From code</h2>
 <div class="code"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TerrainProfile</span><span class="p">.</span><span class="n">Create</span><span class="p">(</span><span class="n">TerrainTemplate</span><span class="p">.</span><span class="n">Hills</span><span class="p">);</span>
 <span class="kt">var</span><span class="w"> </span><span class="n">rivers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">Add</span><span class="o">&lt;</span><span class="n">RiverLayer</span><span class="o">&gt;</span><span class="p">();</span>

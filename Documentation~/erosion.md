@@ -2,8 +2,8 @@
 
 Two height layers make terrain look weathered: **Hydraulic Erosion** (water carving valleys) and **Thermal Erosion**
 (steep ground crumbling). Both are `HeightLayer`s in a `TerrainProfile`, run in the order of the layer stack, take the
-engine's seed, and have a managed reference implementation and a Burst (jobs) implementation. Neither uses the sea
-level: changing it never changes the eroded terrain.
+engine's seed, and run in both [execution modes](terrain.md#performance). Neither uses the sea level: changing it never
+changes the eroded terrain.
 
 Put them after the layers that make the ground (Noise, Ridged Noise) and before the masks (Island Mask, Archipelago
 Mask), so the masks keep a clean coast. The Island, Archipelago, Mountains and Hills templates already include
@@ -63,8 +63,8 @@ down).
 - Erosion is **chaotic**. Burst and managed code round numbers very slightly differently, and thousands of droplets
   amplify it. The two modes produce the **same kind of terrain** but **not identical heights**. Each mode always gives the
   same result for the same seed, and layers below erosion use the same random numbers in both.
-- On a 513 x 513 terrain, erosion takes about 320 ms managed and 150 ms with Burst on the development machine, measured in
-  the Editor.
+- As a rough guide, erosion on a 513 x 513 terrain takes about 150 ms with Burst and 320 ms with Managed. Times depend on
+  your computer.
 
 ## Thermal Erosion
 
@@ -84,8 +84,8 @@ clamped to the 0-1 range).
 | **Iterations** | 50 | 1 - 500 | Passes of sliding. Material moves one cell per pass, so large steep terrain needs many. More passes settle the slopes closer to the Talus Angle. |
 | **Strength** (every layer) | 1 | 0 - 1 | Blend between the original and the settled ground. |
 
-Because material moves one cell per pass, a steep terrain settles gradually. In one test, a 62 degree slope on a 129 x 129
-heightmap with a 20 degree Talus Angle was still at about 40 degrees after 60 passes and 25 degrees after 200.
+Because material moves one cell per pass, a steep terrain settles gradually. For example, with a 20 degree Talus Angle, a
+62 degree slope on a 129 x 129 heightmap is still at about 40 degrees after 60 passes and 25 degrees after 200.
 
 ## From code
 

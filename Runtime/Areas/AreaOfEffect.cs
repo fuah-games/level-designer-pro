@@ -7,7 +7,7 @@ namespace FuahGames.LevelDesignerPro.Areas
     /// <summary>
     /// Limits a terrain layer to part of the terrain, like a layer mask: the layer only has effect inside its
     /// <see cref="Area"/> (or, with <see cref="Invert"/>, outside it), fading in and out across the area's feather. A layer
-    /// without a limit (the default) acts on the whole terrain, exactly as before. The area is in meters from the center
+    /// without a limit (the default) acts on the whole terrain. The area is in meters from the center
     /// of the terrain, like the blocked areas.
     /// </summary>
     [Serializable]

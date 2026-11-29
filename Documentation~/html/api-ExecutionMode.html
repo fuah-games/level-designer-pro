@@ -23,7 +23,7 @@
 <pre class="signature">public enum ExecutionMode</pre>
 <p>How terrain generation and texture painting run their per-cell loops.</p>
 <h2 id="values">Values</h2><dl class="values">
-<dt id="Managed" data-member="Managed" data-params=""><code>Managed</code></dt><dd>Plain C# on the calling thread. The reference implementation the Burst path is tested against.</dd>
+<dt id="Managed" data-member="Managed" data-params=""><code>Managed</code></dt><dd>Plain C# on the calling thread.</dd>
 <dt id="Burst" data-member="Burst" data-params=""><code>Burst</code></dt><dd>Burst-compiled jobs spread over the worker threads. Same result as Managed within a tiny tolerance, much faster.</dd>
 </dl>
     </article>

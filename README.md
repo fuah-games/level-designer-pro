@@ -21,7 +21,7 @@ Everything you can do in the Inspector you can also do from code, in edit mode a
 
 ## Requirements
 
-- Unity 6 (6000.0 or later). Developed and tested with 6000.6 and the Universal Render Pipeline.
+- Unity 6 (6000.0 or later). Tested with 6000.6 and the Universal Render Pipeline.
 - Burst and Mathematics, installed automatically as dependencies.
 - Prefab placement uses physics raycasts, so the surfaces you place on need colliders.
 
@@ -48,8 +48,8 @@ The [getting started guide](Documentation~/getting-started.md) explains each ste
 
 ## Documentation
 
-The pages below are also available as offline HTML in `Documentation~/html/index.html`, which the **Docs** button in the
-engine Inspector opens. After editing a page, rebuild it with `uv run Documentation~/Source~/build_docs.py`.
+Click **Docs** in the engine Inspector to open the offline documentation in your browser. The same pages are listed
+below.
 
 | Page | Content |
 |---|---|

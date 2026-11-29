@@ -143,9 +143,9 @@ dents, and the layer warns you.
 
 ## Performance
 
-**Execution**, in the **Settings** section, picks **Burst (jobs)** or **Managed**. As a reference, a 513 x 513 Island
-without erosion or rivers takes about 20 ms with Burst and 640 ms managed on the development machine, measured in the
-Editor. Noise and mask layers give the same terrain in both modes, within rounding; [erosion](erosion.md) gives the same
+**Execution**, in the **Settings** section, picks **Burst (jobs)**, the default and much faster, or **Managed**, plain C#.
+As a rough guide, a 513 x 513 Island without erosion or rivers takes about 20 ms with Burst and 640 ms with Managed.
+Times depend on your computer. Noise and mask layers give the same terrain in both modes, within rounding; [erosion](erosion.md) gives the same
 kind of terrain but not identical values.
 
 ## From code

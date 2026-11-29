@@ -2,8 +2,8 @@
 
 The **Rivers** height layer carves rivers into the ground below it, from the high ground down to the coast, and records
 where they ended up (rivers and lakes) so texture rules and placement can use them. It is a `HeightLayer` in a
-`TerrainProfile` (`RiverLayer`), takes the engine's seed, and has a managed reference implementation and a Burst
-implementation. It never reads the profile's **Sea Level**: the layer has its own **River Mouth Height**, so changing
+`TerrainProfile` (`RiverLayer`), takes the engine's seed, and runs in both [execution modes](terrain.md#performance).
+It never reads the profile's **Sea Level**: the layer has its own **River Mouth Height**, so changing
 the sea level can never move the terrain (the same rule as the masks' Base Height).
 
 Put it after the layers that make the ground and after the masks, so the rivers cut the final shape. The Island,
@@ -15,7 +15,7 @@ carve) or when Count is 0.
 1. **Sources.** The highest point of the terrain is found. The *source line* is a fraction (`SourceMinHeight`) of the way
    from the River Mouth Height up to that highest point. Cells above the line (not on the border) are eligible. Each
    source is the highest of four random eligible cells (a uniform pick would start most rivers on the low ground near
-   the coast, where they come out short). Every attempt draws its numbers from the layer's `SeededRandom`.
+   the coast, where they come out short).
 2. **Tracing.** Each river follows the steepest way down over the eight neighbours, on the heights as they were before
    any carving. It stops when it
 
@@ -37,8 +37,8 @@ carve) or when Count is 0.
 
 ### Lakes
 
-When a river reaches a cell with no lower neighbour, the pit is flooded (a priority flood, capped at 60,000 cells) until
-the water finds a way out, which gives the pit's depth.
+When a river reaches a cell with no lower neighbour, the water rises in that pit until it finds a
+way out, which gives the pit's depth.
 
 - If the pit is shallower than `MinLakeDepth` it is just a dent: the river crosses it along the cheapest route to the
   outlet and carries on.
@@ -81,21 +81,19 @@ A texture rule can paint only near the rivers. In the rule, tick **Near Rivers**
 river's centre line, default 30) and **River Blend** (meters over which the paint fades out beyond it, default 15). The
 paint then goes only within that distance of the rivers of the last **Generate Terrain** (all enabled Rivers layers of
 the engine's Terrain Profile), combined with the rule's other ranges. With no rivers, a rule with Near Rivers paints
-nothing. The distance to the nearest river is computed once per painting, in plain C#, and shared by both execution modes.
+nothing.
 
 ## Execution
 
-- Rivers and lakes are planned the same way in both execution modes; only the carving runs as a Burst job.
 - Rivers pick their sources and paths by comparing heights, so the tiny differences between Burst and managed terrain can
   move a river. On the same ground, both modes carve the same rivers.
-- On a 513 x 513 Island, the layer takes about 7 ms with Burst and 10 ms managed on the development machine.
+- The layer is fast: around 10 ms on a 513 x 513 terrain.
 
 ## How many to expect
 
-Some terrains give fewer rivers than **Count**, or none, when the high ground is small or sits near the edge. In ten test
-seeds, the Island template averaged 2.9 of 3 rivers, the Archipelago 2.4 of 4 and the Mountains 1.6 of 4. Try another
-seed, a lower **Source Min Height** or a shorter **Min Length**. Island rivers tend to be short because the ground drops
-steeply to the coast.
+Some terrains give fewer rivers than **Count**, or none, when the high ground is small or sits near the edge. This is
+more common with the Mountains and Archipelago templates than with the Island. Try another seed, a lower **Source Min
+Height** or a shorter **Min Length**. Island rivers tend to be short because the ground drops steeply to the coast.
 
 ## From code
 

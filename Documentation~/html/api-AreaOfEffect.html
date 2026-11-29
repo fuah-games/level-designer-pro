@@ -23,7 +23,7 @@
 <pre class="signature">public sealed class AreaOfEffect</pre>
 <p>Limits a terrain layer to part of the terrain, like a layer mask: the layer only has effect inside its
 <a href="#Area"><code>Area</code></a> (or, with <a href="#Invert"><code>Invert</code></a>, outside it), fading in and out across the area&#x27;s feather. A layer
-without a limit (the default) acts on the whole terrain, exactly as before. The area is in meters from the center
+without a limit (the default) acts on the whole terrain. The area is in meters from the center
 of the terrain, like the blocked areas.</p>
 <div class="type-example"><h3>Example</h3><div class="code"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">ridges</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">Add</span><span class="o">&lt;</span><span class="n">RidgedNoiseLayer</span><span class="o">&gt;</span><span class="p">();</span>
 <span class="n">ridges</span><span class="p">.</span><span class="n">AreaOfEffect</span><span class="p">.</span><span class="n">Limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>

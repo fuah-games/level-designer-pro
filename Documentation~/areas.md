@@ -47,7 +47,7 @@ four effects:
 
 1. **Flattens the terrain.** Once all the layers have run, the ground inside is blended towards the area's Height:
    `height = lerp(height, area.Height, area.Influence)`. Below your Sea Level the area is open water for the boat; above it,
-   a flat plateau (a spawn arena). The pass runs once on the finished heights, the same way in both execution modes.
+   a flat plateau (a spawn arena).
 2. **Keeps islands out.** The Archipelago Mask plans its islands outside the areas: an island (with its coast noise) is
    rejected if its distance to the area is less than its reach plus the area's feather, so no island is cut in half by the
    flattening.
@@ -58,8 +58,7 @@ four effects:
 
     - Single mode: `ObjectPlacement.IsAllowedAt` is false, `Place` and `Generate` place nothing, the seed is kept and no Undo
       step is recorded (like the slope and height filters).
-    - Area mode (Random, Even Spacing and the count-limit passes): points inside are skipped before any random number is
-      drawn.
+    - Area mode: points inside are skipped.
     - The placement tool's disc turns red over a blocked area, in both modes.
 
     Textures are not affected.
@@ -98,17 +97,17 @@ the terrain and plains on the other, to limit an island mask to a region, or to 
 
 | Option | Default | Effect |
 |---|---|---|
-| **Limit to an Area** (`Limit`) | off | Off: the layer acts on the whole terrain, exactly as before. On: the layer is limited to the area. |
+| **Limit to an Area** (`Limit`) | off | Off: the layer acts on the whole terrain. On: the layer is limited to the area. |
 | **Shape**, **Center**, **Radius** or **Size**, **Feather** | circle, 200 m, feather 80 m | The area, in meters from the center of the terrain (see *The `Area` type*). |
 | **Invert** (`Invert`) | off | Apply the layer everywhere except inside the area. |
 
 ### How it works
 
-The terrain generation applies the weight around each limited layer, so no layer needs to support it and custom layers get it too: `result = lerp(before the layer, after the layer, weight)`, where the weight is the area's influence (1 inside, a
+It works with every layer, including your own. Each limited layer is blended by a weight: `result = lerp(before the layer, after the layer, weight)`, where the weight is the area's influence (1 inside, a
 smooth fade over the feather, 0 beyond; one minus that with Invert). Because the layer's own **Strength** is already inside
 "after the layer", the two multiply: Strength 0.5 inside an area is half the layer, fading out over the feather.
 
-- A layer's random numbers are drawn exactly as before, so switching a layer's limit on or off never changes the other layers.
+- Switching a layer's limit on or off never changes the random results of the other layers.
 - A disabled layer ignores its area. Blocked areas still flatten the terrain after all the layers.
 - Limiting a layer costs very little in either execution mode.
 - Every layer's result is blended by the weight, so it is exact for all of them. The layers that **choose where things go**
@@ -119,7 +118,7 @@ smooth fade over the feather, 0 beyond; one minus that with Invert). Because the
       get fewer of them, never an error (50 islands of the default size do not fit in a 200 m circle).
     - **Island Mask:** the island is centered on the area and fits its size, instead of being centered on the terrain: Radius and
       Falloff become fractions of the area's own size, and the rest of the terrain is left alone. (Without a limit, or with Invert,
-      it works on the whole terrain as before.)
+      it works on the whole terrain.)
     - **Rivers:** sources are picked inside the area, and the rivers only cut the ground there.
     - **Hydraulic Erosion:** droplets fall in and around the area (it reaches as far as a droplet can travel, so the erosion near
       the border is as it would be on the whole terrain), at the same density per cell, so fewer droplets are dropped in total.

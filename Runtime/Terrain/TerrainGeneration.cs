@@ -136,8 +136,8 @@ namespace FuahGames.LevelDesignerPro.Terrains
         /// disabled, so switching a layer on or off doesn't change the others.
         /// </summary>
         /// <remarks>
-        /// <paramref name="mode"/> picks how the per-cell loops run: <see cref="ExecutionMode.Managed"/> (the default here,
-        /// the reference implementation) or <see cref="ExecutionMode.Burst"/> (jobs; the same heights within float
+        /// <paramref name="mode"/> picks how the per-cell loops run: <see cref="ExecutionMode.Managed"/> (plain C#, the
+        /// default here) or <see cref="ExecutionMode.Burst"/> (jobs; the same heights within float
         /// rounding). A layer without a Burst version runs managed inside a Burst generation.
         /// <para>
         /// <paramref name="blockedAreas"/> (the engine's blocked areas, for example) are kept clear: islands and river paths avoid

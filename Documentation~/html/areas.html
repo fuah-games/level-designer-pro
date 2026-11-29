@@ -113,7 +113,7 @@ four effects:</p>
 <ol>
 <li><strong>Flattens the terrain.</strong> Once all the layers have run, the ground inside is blended towards the area's Height:
    <code>height = lerp(height, area.Height, area.Influence)</code>. Below your Sea Level the area is open water for the boat; above it,
-   a flat plateau (a spawn arena). The pass runs once on the finished heights, the same way in both execution modes.</li>
+   a flat plateau (a spawn arena).</li>
 <li><strong>Keeps islands out.</strong> The Archipelago Mask plans its islands outside the areas: an island (with its coast noise) is
    rejected if its distance to the area is less than its reach plus the area's feather, so no island is cut in half by the
    flattening.</li>
@@ -125,8 +125,7 @@ four effects:</p>
 <ul>
 <li>Single mode: <code>ObjectPlacement.IsAllowedAt</code> is false, <code>Place</code> and <code>Generate</code> place nothing, the seed is kept and no Undo
   step is recorded (like the slope and height filters).</li>
-<li>Area mode (Random, Even Spacing and the count-limit passes): points inside are skipped before any random number is
-  drawn.</li>
+<li>Area mode: points inside are skipped.</li>
 <li>The placement tool's disc turns red over a blocked area, in both modes.</li>
 </ul>
 <p>Textures are not affected.</p>
@@ -168,7 +167,7 @@ the terrain and plains on the other, to limit an island mask to a region, or to 
 <tr>
 <td><strong>Limit to an Area</strong> (<code>Limit</code>)</td>
 <td>off</td>
-<td>Off: the layer acts on the whole terrain, exactly as before. On: the layer is limited to the area.</td>
+<td>Off: the layer acts on the whole terrain. On: the layer is limited to the area.</td>
 </tr>
 <tr>
 <td><strong>Shape</strong>, <strong>Center</strong>, <strong>Radius</strong> or <strong>Size</strong>, <strong>Feather</strong></td>
@@ -183,11 +182,11 @@ the terrain and plains on the other, to limit an island mask to a region, or to 
 </tbody>
 </table></div>
 <h3 id="how-it-works">How it works</h3>
-<p>The terrain generation applies the weight around each limited layer, so no layer needs to support it and custom layers get it too: <code>result = lerp(before the layer, after the layer, weight)</code>, where the weight is the area's influence (1 inside, a
+<p>It works with every layer, including your own. Each limited layer is blended by a weight: <code>result = lerp(before the layer, after the layer, weight)</code>, where the weight is the area's influence (1 inside, a
 smooth fade over the feather, 0 beyond; one minus that with Invert). Because the layer's own <strong>Strength</strong> is already inside
 "after the layer", the two multiply: Strength 0.5 inside an area is half the layer, fading out over the feather.</p>
 <ul>
-<li>A layer's random numbers are drawn exactly as before, so switching a layer's limit on or off never changes the other layers.</li>
+<li>Switching a layer's limit on or off never changes the random results of the other layers.</li>
 <li>A disabled layer ignores its area. Blocked areas still flatten the terrain after all the layers.</li>
 <li>Limiting a layer costs very little in either execution mode.</li>
 <li>
@@ -199,7 +198,7 @@ smooth fade over the feather, 0 beyond; one minus that with Invert). Because the
   get fewer of them, never an error (50 islands of the default size do not fit in a 200 m circle).</li>
 <li><strong>Island Mask:</strong> the island is centered on the area and fits its size, instead of being centered on the terrain: Radius and
   Falloff become fractions of the area's own size, and the rest of the terrain is left alone. (Without a limit, or with Invert,
-  it works on the whole terrain as before.)</li>
+  it works on the whole terrain.)</li>
 <li><strong>Rivers:</strong> sources are picked inside the area, and the rivers only cut the ground there.</li>
 <li><strong>Hydraulic Erosion:</strong> droplets fall in and around the area (it reaches as far as a droplet can travel, so the erosion near
   the border is as it would be on the whole terrain), at the same density per cell, so fewer droplets are dropped in total.</li>

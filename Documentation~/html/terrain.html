@@ -284,9 +284,9 @@ dents, and the layer warns you.</p>
 <li><a href="custom-layers.html">Custom layers</a>: your own.</li>
 </ul>
 <h2 id="performance">Performance</h2>
-<p><strong>Execution</strong>, in the <strong>Settings</strong> section, picks <strong>Burst (jobs)</strong> or <strong>Managed</strong>. As a reference, a 513 x 513 Island
-without erosion or rivers takes about 20 ms with Burst and 640 ms managed on the development machine, measured in the
-Editor. Noise and mask layers give the same terrain in both modes, within rounding; <a href="erosion.html">erosion</a> gives the same
+<p><strong>Execution</strong>, in the <strong>Settings</strong> section, picks <strong>Burst (jobs)</strong>, the default and much faster, or <strong>Managed</strong>, plain C#.
+As a rough guide, a 513 x 513 Island without erosion or rivers takes about 20 ms with Burst and 640 ms with Managed.
+Times depend on your computer. Noise and mask layers give the same terrain in both modes, within rounding; <a href="erosion.html">erosion</a> gives the same
 kind of terrain but not identical values.</p>
 <h2 id="from-code">From code</h2>
 <p>See <a href="scripting.html#terrain">Scripting</a>.</p>
