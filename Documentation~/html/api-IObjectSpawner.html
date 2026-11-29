@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IObjectSpawner - FUAH Games Level Designer PRO</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="api">
+<header>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="FUAH Games" width="44" height="44">
+    <span><strong>Level Designer PRO</strong><small>Procedural environments for Unity</small></span>
+  </a>
+</header>
+<div class="layout">
+  <nav aria-label="Pages"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li></ul><h2>Placing prefabs</h2><ul><li><a href="placement.html">Prefab placement</a></li><li><a href="palettes.html">Prefab palettes</a></li></ul><h2>Shaping the ground</h2><ul><li><a href="terrain.html">Terrain generation</a></li><li><a href="erosion.html">Erosion</a></li><li><a href="rivers.html">Rivers</a></li><li><a href="custom-layers.html">Custom layers</a></li><li><a href="textures.html">Texture painting</a></li></ul><h2>Across features</h2><ul><li><a href="areas.html">Areas</a></li><li><a href="seeds.html">Seeds</a></li><li><a href="scripting.html">Scripting</a></li></ul><h2>API reference</h2><ul><li><a href="api.html">All types</a></li><li><details><summary>Core</summary><ul><li><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></li><li><a href="api-RandomSettings.html">RandomSettings</a></li><li><a href="api-GenerationScope.html">GenerationScope</a></li><li><a href="api-SeededRandom.html">SeededRandom</a></li><li><a href="api-LevelDesignerPro.html">LevelDesignerPro</a></li></ul></details></li><li><details open><summary>Placement</summary><ul><li><a href="api-ObjectPlacement.html">ObjectPlacement</a></li><li><a href="api-PrefabPalette.html">PrefabPalette</a></li><li><a href="api-PaletteEntry.html">PaletteEntry</a></li><li><a href="api-PrefabGenerationSettings.html">PrefabGenerationSettings</a></li><li><a href="api-IObjectSpawner.html" class="current" aria-current="page">IObjectSpawner</a><ul class="members"><li><a href="#Spawn">Spawn</a></li></ul></li><li><a href="api-PoissonDisc.html">PoissonDisc</a></li><li><a href="api-DensityNoise.html">DensityNoise</a></li><li><a href="api-PlacementMode.html">PlacementMode</a></li><li><a href="api-SingleModePick.html">SingleModePick</a></li><li><a href="api-AreaDistribution.html">AreaDistribution</a></li><li><a href="api-EntryAlignment.html">EntryAlignment</a></li><li><a href="api-TiltFallback.html">TiltFallback</a></li></ul></details></li><li><details><summary>Terrain</summary><ul><li><a href="api-TerrainGeneration.html">TerrainGeneration</a></li><li><a href="api-TerrainProfile.html">TerrainProfile</a></li><li><a href="api-HeightLayer.html">HeightLayer</a></li><li><a href="api-HeightContext.html">HeightContext</a></li><li><a href="api-NoiseLayer.html">NoiseLayer</a></li><li><a href="api-RidgedNoiseLayer.html">RidgedNoiseLayer</a></li><li><a href="api-IslandMaskLayer.html">IslandMaskLayer</a></li><li><a href="api-ArchipelagoMaskLayer.html">ArchipelagoMaskLayer</a></li><li><a href="api-HydraulicErosionLayer.html">HydraulicErosionLayer</a></li><li><a href="api-HydraulicErosionAdvanced.html">HydraulicErosionAdvanced</a></li><li><a href="api-ThermalErosionLayer.html">ThermalErosionLayer</a></li><li><a href="api-RiverLayer.html">RiverLayer</a></li><li><a href="api-Island.html">Island</a></li><li><a href="api-River.html">River</a></li><li><a href="api-Lake.html">Lake</a></li><li><a href="api-GradientNoise.html">GradientNoise</a></li><li><a href="api-TerrainTemplate.html">TerrainTemplate</a></li><li><a href="api-TemplateMode.html">TemplateMode</a></li><li><a href="api-NoiseCombine.html">NoiseCombine</a></li><li><a href="api-IslandShape.html">IslandShape</a></li><li><a href="api-RiverEnd.html">RiverEnd</a></li><li><a href="api-ExecutionMode.html">ExecutionMode</a></li></ul></details></li><li><details><summary>Textures</summary><ul><li><a href="api-TerrainTexturing.html">TerrainTexturing</a></li><li><a href="api-TextureProfile.html">TextureProfile</a></li><li><a href="api-TextureRule.html">TextureRule</a></li><li><a href="api-HeightReference.html">HeightReference</a></li></ul></details></li><li><details><summary>Areas</summary><ul><li><a href="api-Area.html">Area</a></li><li><a href="api-BlockedArea.html">BlockedArea</a></li><li><a href="api-AreaOfEffect.html">AreaOfEffect</a></li><li><a href="api-AreaShape.html">AreaShape</a></li></ul></details></li></ul><h2>About</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="license.html">License</a></li><li><a href="third-party-notices.html">Third-party notices</a></li></ul></nav>
+  <main>
+    <article>
+<h1>IObjectSpawner</h1>
+<p class="namespace">Interface in <code>FuahGames.LevelDesignerPro.Placement</code></p>
+<pre class="signature">public interface IObjectSpawner</pre>
+<p>Creates instances of a prefab. The Editor assembly replaces the runtime implementation
+so that objects placed in edit mode keep their prefab link and support Undo.</p>
+<div class="type-example"><h3>Example</h3><div class="code"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">InactiveSpawner</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IObjectSpawner</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">GameObject</span><span class="w"> </span><span class="nf">Spawn</span><span class="p">(</span><span class="n">GameObject</span><span class="w"> </span><span class="n">prefab</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="n">position</span><span class="p">,</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="n">rotation</span><span class="p">,</span><span class="w"> </span><span class="n">Transform</span><span class="w"> </span><span class="n">parent</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UnityEngine</span><span class="p">.</span><span class="n">Object</span><span class="p">.</span><span class="n">Instantiate</span><span class="p">(</span><span class="n">prefab</span><span class="p">,</span><span class="w"> </span><span class="n">position</span><span class="p">,</span><span class="w"> </span><span class="n">rotation</span><span class="p">,</span><span class="w"> </span><span class="n">parent</span><span class="p">);</span>
+<span class="w">        </span><span class="n">instance</span><span class="p">.</span><span class="n">SetActive</span><span class="p">(</span><span class="k">false</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">instance</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+<section class="member"><div class="about"><h2 id="Spawn">Spawn <small>method</small></h2><div class="overload" data-member="Spawn" data-params="prefab,position,rotation,parent"><pre class="signature">GameObject Spawn(
+    GameObject prefab,
+    Vector3 position,
+    Quaternion rotation,
+    Transform parent)</pre><p>Creates one instance.</p><h3>Parameters</h3><dl><dt><strong>prefab</strong> <code>GameObject</code></dt><dd>The prefab to instantiate.</dd><dt><strong>position</strong> <code>Vector3</code></dt><dd>Position in world space.</dd><dt><strong>rotation</strong> <code>Quaternion</code></dt><dd>Rotation in world space.</dd><dt><strong>parent</strong> <code>Transform</code></dt><dd>Transform the instance must be a child of.</dd></dl><h3>Returns</h3><dl><dt><code>GameObject</code></dt><dd>The new instance.</dd></dl></div></div></section>
+    </article>
+    <div class="pager"><a class="previous" href="api-PrefabGenerationSettings.html"><span>Previous</span>PrefabGenerationSettings</a><a class="next" href="api-PoissonDisc.html"><span>Next</span>PoissonDisc</a></div>
+  </main>
+  
+</div>
+</body>
+</html>

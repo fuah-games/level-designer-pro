@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scripting - FUAH Games Level Designer PRO</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+<header>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="FUAH Games" width="44" height="44">
+    <span><strong>Level Designer PRO</strong><small>Procedural environments for Unity</small></span>
+  </a>
+</header>
+<div class="layout">
+  <nav aria-label="Pages"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li></ul><h2>Placing prefabs</h2><ul><li><a href="placement.html">Prefab placement</a></li><li><a href="palettes.html">Prefab palettes</a></li></ul><h2>Shaping the ground</h2><ul><li><a href="terrain.html">Terrain generation</a></li><li><a href="erosion.html">Erosion</a></li><li><a href="rivers.html">Rivers</a></li><li><a href="custom-layers.html">Custom layers</a></li><li><a href="textures.html">Texture painting</a></li></ul><h2>Across features</h2><ul><li><a href="areas.html">Areas</a></li><li><a href="seeds.html">Seeds</a></li><li><a href="scripting.html" class="current" aria-current="page">Scripting</a></li></ul><h2>API reference</h2><ul><li><a href="api.html">All types</a></li><li><details><summary>Core</summary><ul><li><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></li><li><a href="api-RandomSettings.html">RandomSettings</a></li><li><a href="api-GenerationScope.html">GenerationScope</a></li><li><a href="api-SeededRandom.html">SeededRandom</a></li><li><a href="api-LevelDesignerPro.html">LevelDesignerPro</a></li></ul></details></li><li><details><summary>Placement</summary><ul><li><a href="api-ObjectPlacement.html">ObjectPlacement</a></li><li><a href="api-PrefabPalette.html">PrefabPalette</a></li><li><a href="api-PaletteEntry.html">PaletteEntry</a></li><li><a href="api-PrefabGenerationSettings.html">PrefabGenerationSettings</a></li><li><a href="api-IObjectSpawner.html">IObjectSpawner</a></li><li><a href="api-PoissonDisc.html">PoissonDisc</a></li><li><a href="api-DensityNoise.html">DensityNoise</a></li><li><a href="api-PlacementMode.html">PlacementMode</a></li><li><a href="api-SingleModePick.html">SingleModePick</a></li><li><a href="api-AreaDistribution.html">AreaDistribution</a></li><li><a href="api-EntryAlignment.html">EntryAlignment</a></li><li><a href="api-TiltFallback.html">TiltFallback</a></li></ul></details></li><li><details><summary>Terrain</summary><ul><li><a href="api-TerrainGeneration.html">TerrainGeneration</a></li><li><a href="api-TerrainProfile.html">TerrainProfile</a></li><li><a href="api-HeightLayer.html">HeightLayer</a></li><li><a href="api-HeightContext.html">HeightContext</a></li><li><a href="api-NoiseLayer.html">NoiseLayer</a></li><li><a href="api-RidgedNoiseLayer.html">RidgedNoiseLayer</a></li><li><a href="api-IslandMaskLayer.html">IslandMaskLayer</a></li><li><a href="api-ArchipelagoMaskLayer.html">ArchipelagoMaskLayer</a></li><li><a href="api-HydraulicErosionLayer.html">HydraulicErosionLayer</a></li><li><a href="api-HydraulicErosionAdvanced.html">HydraulicErosionAdvanced</a></li><li><a href="api-ThermalErosionLayer.html">ThermalErosionLayer</a></li><li><a href="api-RiverLayer.html">RiverLayer</a></li><li><a href="api-Island.html">Island</a></li><li><a href="api-River.html">River</a></li><li><a href="api-Lake.html">Lake</a></li><li><a href="api-GradientNoise.html">GradientNoise</a></li><li><a href="api-TerrainTemplate.html">TerrainTemplate</a></li><li><a href="api-TemplateMode.html">TemplateMode</a></li><li><a href="api-NoiseCombine.html">NoiseCombine</a></li><li><a href="api-IslandShape.html">IslandShape</a></li><li><a href="api-RiverEnd.html">RiverEnd</a></li><li><a href="api-ExecutionMode.html">ExecutionMode</a></li></ul></details></li><li><details><summary>Textures</summary><ul><li><a href="api-TerrainTexturing.html">TerrainTexturing</a></li><li><a href="api-TextureProfile.html">TextureProfile</a></li><li><a href="api-TextureRule.html">TextureRule</a></li><li><a href="api-HeightReference.html">HeightReference</a></li></ul></details></li><li><details><summary>Areas</summary><ul><li><a href="api-Area.html">Area</a></li><li><a href="api-BlockedArea.html">BlockedArea</a></li><li><a href="api-AreaOfEffect.html">AreaOfEffect</a></li><li><a href="api-AreaShape.html">AreaShape</a></li></ul></details></li></ul><h2>About</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="license.html">License</a></li><li><a href="third-party-notices.html">Third-party notices</a></li></ul></nav>
+  <main>
+    <article>
+<h1 id="scripting">Scripting</h1>
+<p>This is the guide; every type and member is listed in the <a href="api.html">API reference</a>.</p>
+<p>Every feature of the Inspector is available from code, in edit mode and play mode. In edit mode, the same calls keep
+prefab links and record Undo steps, as the Inspector does.</p>
+<p>If your scripts use an assembly definition, make it reference <code>FuahGames.LevelDesignerPro</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Namespace</th>
+<th>Main types</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FuahGames.LevelDesignerPro</code></td>
+<td><code>LevelDesignerEngine</code>, <code>RandomSettings</code>, <code>GenerationScope</code>, <code>SeededRandom</code></td>
+</tr>
+<tr>
+<td><code>FuahGames.LevelDesignerPro.Placement</code></td>
+<td><code>ObjectPlacement</code>, <code>PrefabPalette</code>, <code>PaletteEntry</code>, <code>PrefabGenerationSettings</code>, <code>PoissonDisc</code>, <code>DensityNoise</code></td>
+</tr>
+<tr>
+<td><code>FuahGames.LevelDesignerPro.Terrains</code></td>
+<td><code>TerrainGeneration</code>, <code>TerrainProfile</code>, <code>HeightLayer</code>, <code>TerrainTexturing</code>, <code>TextureProfile</code></td>
+</tr>
+<tr>
+<td><code>FuahGames.LevelDesignerPro.Areas</code></td>
+<td><code>Area</code>, <code>BlockedArea</code>, <code>AreaOfEffect</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-engine">The engine</h2>
+<div class="code"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LevelDesignerEngine</span><span class="p">.</span><span class="n">Create</span><span class="p">();</span>
+</code></pre></div>
+
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Randomness</code></td>
+<td>The <a href="seeds.html">seed</a></td>
+</tr>
+<tr>
+<td><code>PrefabGeneration</code></td>
+<td>Placement settings</td>
+</tr>
+<tr>
+<td><code>Palette</code>, <code>SelectedEntryIndex</code></td>
+<td>What to place</td>
+</tr>
+<tr>
+<td><code>Terrain</code>, <code>TerrainProfile</code></td>
+<td>Terrain generation</td>
+</tr>
+<tr>
+<td><code>TextureProfile</code>, <code>PaintAfterGenerating</code></td>
+<td>Texture painting</td>
+</tr>
+<tr>
+<td><code>BlockedAreas</code></td>
+<td><a href="areas.html">Blocked areas</a></td>
+</tr>
+<tr>
+<td><code>Execution</code></td>
+<td><code>ExecutionMode.Burst</code> or <code>Managed</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Changes you make to settings and assets from code are not recorded for Undo.</p>
+<h2 id="prefab-placement">Prefab placement</h2>
+<div class="code"><pre><span></span><code><span class="c1">// In the Editor, save a palette with AssetDatabase.CreateAsset to reuse it.</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">palette</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PrefabPalette</span><span class="p">.</span><span class="n">Create</span><span class="p">(</span><span class="n">pinePrefab</span><span class="p">,</span><span class="w"> </span><span class="n">birchPrefab</span><span class="p">);</span>
+<span class="n">palette</span><span class="p">.</span><span class="n">Entries</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">Weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3f</span><span class="p">;</span>
+<span class="n">palette</span><span class="p">.</span><span class="n">Entries</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="n">Alignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EntryAlignment</span><span class="p">.</span><span class="n">KeepUpright</span><span class="p">;</span>
+<span class="n">engine</span><span class="p">.</span><span class="n">Palette</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">palette</span><span class="p">;</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">settings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">.</span><span class="n">PrefabGeneration</span><span class="p">;</span>
+<span class="n">settings</span><span class="p">.</span><span class="n">Mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PlacementMode</span><span class="p">.</span><span class="n">Area</span><span class="p">;</span>
+<span class="n">settings</span><span class="p">.</span><span class="n">AreaRadius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10f</span><span class="p">;</span>
+<span class="n">settings</span><span class="p">.</span><span class="n">Density</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">25</span><span class="p">;</span>
+<span class="n">settings</span><span class="p">.</span><span class="n">Distribution</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AreaDistribution</span><span class="p">.</span><span class="n">EvenSpacing</span><span class="p">;</span>
+<span class="n">settings</span><span class="p">.</span><span class="n">MinDistance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2f</span><span class="p">;</span>
+<span class="n">settings</span><span class="p">.</span><span class="n">AlignToSurfaceNormal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="n">settings</span><span class="p">.</span><span class="n">MinRotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mf">180f</span><span class="p">;</span>
+<span class="n">settings</span><span class="p">.</span><span class="n">MaxRotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">180f</span><span class="p">;</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ObjectPlacement</span><span class="p">.</span><span class="n">TryGetSurfacePoint</span><span class="p">(</span><span class="n">engine</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Ray</span><span class="p">(</span><span class="n">origin</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="p">.</span><span class="n">down</span><span class="p">),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">var</span><span class="w"> </span><span class="n">hit</span><span class="p">))</span>
+<span class="w">    </span><span class="n">ObjectPlacement</span><span class="p">.</span><span class="n">Generate</span><span class="p">(</span><span class="n">engine</span><span class="p">,</span><span class="w"> </span><span class="n">hit</span><span class="p">.</span><span class="n">point</span><span class="p">,</span><span class="w"> </span><span class="n">hit</span><span class="p">.</span><span class="n">normal</span><span class="p">);</span><span class="w"> </span><span class="c1">// follows the mode, like a click</span>
+</code></pre></div>
+
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method of <code>ObjectPlacement</code></th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Generate(engine, position, normal)</code></td>
+<td>Place according to the engine's mode</td>
+</tr>
+<tr>
+<td><code>Place(engine, position, normal)</code></td>
+<td>One instance from the palette</td>
+</tr>
+<tr>
+<td><code>Place(engine, entry, position, normal)</code></td>
+<td>One instance of a palette entry</td>
+</tr>
+<tr>
+<td><code>Place(engine, prefab, position, normal)</code></td>
+<td>One instance of a prefab, no palette needed</td>
+</tr>
+<tr>
+<td><code>PlaceInArea(engine, center, normal)</code></td>
+<td>An area from the palette</td>
+</tr>
+<tr>
+<td><code>PlaceInArea(engine, prefab, center, normal)</code></td>
+<td>An area of one prefab</td>
+</tr>
+<tr>
+<td><code>Spawn(engine, prefab, position, rotation)</code></td>
+<td>Create an instance exactly as given, ignoring the settings</td>
+</tr>
+<tr>
+<td><code>CanGenerate(engine, out problem)</code></td>
+<td>Whether the palette has something to place</td>
+</tr>
+<tr>
+<td><code>IsAllowedAt(engine, position, normal)</code></td>
+<td>Whether a single placement would place something there</td>
+</tr>
+<tr>
+<td><code>TryGetSurfacePoint(engine, ray, out hit)</code></td>
+<td>Raycast to the ground, honoring Surface Layers and Ignore Placed Objects</td>
+</tr>
+<tr>
+<td><code>ClearPlaced(engine)</code></td>
+<td>Destroy everything placed under the engine and return the count</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Place</code> returns null when the filters or a blocked area reject the point. The placement methods throw
+<code>InvalidOperationException</code> when there is nothing to place.</p>
+<h3 id="custom-spawning">Custom spawning</h3>
+<p><code>ObjectPlacement.Spawner</code> creates the instances. Replace it with your own <code>IObjectSpawner</code>, for example to use an object
+pool. <code>ClearPlaced</code> destroys the objects, so return pooled objects yourself instead of calling it.</p>
+<div class="code"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">MySpawner</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IObjectSpawner</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">GameObject</span><span class="w"> </span><span class="nf">Spawn</span><span class="p">(</span><span class="n">GameObject</span><span class="w"> </span><span class="n">prefab</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="n">position</span><span class="p">,</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="n">rotation</span><span class="p">,</span><span class="w"> </span><span class="n">Transform</span><span class="w"> </span><span class="n">parent</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">UnityEngine</span><span class="p">.</span><span class="n">Object</span><span class="p">.</span><span class="n">Instantiate</span><span class="p">(</span><span class="n">prefab</span><span class="p">,</span><span class="w"> </span><span class="n">position</span><span class="p">,</span><span class="w"> </span><span class="n">rotation</span><span class="p">,</span><span class="w"> </span><span class="n">parent</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// ObjectPlacement.Spawner = new MySpawner();</span>
+</code></pre></div>
+
+<p>The Editor assembly sets its own spawner when scripts load, to keep prefab links and Undo.</p>
+<h3 id="sampling-helpers">Sampling helpers</h3>
+<ul>
+<li><code>PoissonDisc.SampleDisc(radius, minDistance, random)</code> returns evenly spaced points in a disc.</li>
+<li><code>DensityNoise.KeepChance(position, scale, coverage, seed)</code> is the noise behind <strong>Noise</strong>.</li>
+</ul>
+<h2 id="terrain">Terrain</h2>
+<div class="code"><pre><span></span><code><span class="n">engine</span><span class="p">.</span><span class="n">Terrain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">terrain</span><span class="p">;</span>
+<span class="n">engine</span><span class="p">.</span><span class="n">TerrainProfile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TerrainProfile</span><span class="p">.</span><span class="n">Create</span><span class="p">(</span><span class="n">TerrainTemplate</span><span class="p">.</span><span class="n">Island</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">TerrainGeneration</span><span class="p">.</span><span class="n">CanGenerate</span><span class="p">(</span><span class="n">engine</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">var</span><span class="w"> </span><span class="n">problem</span><span class="p">))</span>
+<span class="w">    </span><span class="n">TerrainGeneration</span><span class="p">.</span><span class="n">Generate</span><span class="p">(</span><span class="n">engine</span><span class="p">);</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">LogWarning</span><span class="p">(</span><span class="n">problem</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Build or change a profile:</p>
+<div class="code"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TerrainProfile</span><span class="p">.</span><span class="n">Create</span><span class="p">(</span><span class="n">TerrainTemplate</span><span class="p">.</span><span class="n">Hills</span><span class="p">);</span>
+<span class="n">profile</span><span class="p">.</span><span class="n">Add</span><span class="o">&lt;</span><span class="n">ThermalErosionLayer</span><span class="o">&gt;</span><span class="p">().</span><span class="n">TalusAngle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">30f</span><span class="p">;</span>
+<span class="n">profile</span><span class="p">.</span><span class="n">Layers</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">RidgedNoiseLayer</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Combine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NoiseCombine</span><span class="p">.</span><span class="n">Max</span><span class="p">,</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.7f</span><span class="w"> </span><span class="p">});</span>
+<span class="n">profile</span><span class="p">.</span><span class="n">ApplyTemplate</span><span class="p">(</span><span class="n">TerrainTemplate</span><span class="p">.</span><span class="n">Mountains</span><span class="p">,</span><span class="w"> </span><span class="n">TemplateMode</span><span class="p">.</span><span class="n">Append</span><span class="p">);</span>
+<span class="n">profile</span><span class="p">.</span><span class="n">SeaLevel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.2f</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="table"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TerrainGeneration.ResetTerrain(engine)</code></td>
+<td>Flatten the terrain</td>
+</tr>
+<tr>
+<td><code>TerrainGeneration.SeaLevelWorldY(engine)</code></td>
+<td>World height of the sea, for height filters</td>
+</tr>
+<tr>
+<td><code>TerrainGeneration.GenerateHeights(profile, resolution, size, random)</code></td>
+<td>Compute heights without a terrain</td>
+</tr>
+<tr>
+<td><code>ArchipelagoMaskLayer.LastIslands</code></td>
+<td>Where the islands of the last generation are</td>
+</tr>
+<tr>
+<td><code>RiverLayer.LastRivers</code>, <code>LastLakes</code></td>
+<td>The rivers and lakes of the last generation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep trees out of the water:</p>
+<div class="code"><pre><span></span><code><span class="n">engine</span><span class="p">.</span><span class="n">PrefabGeneration</span><span class="p">.</span><span class="n">MinHeight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TerrainGeneration</span><span class="p">.</span><span class="n">SeaLevelWorldY</span><span class="p">(</span><span class="n">engine</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1f</span><span class="p">;</span>
+</code></pre></div>
+
+<h2 id="textures">Textures</h2>
+<div class="code"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">textures</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ScriptableObject</span><span class="p">.</span><span class="n">CreateInstance</span><span class="o">&lt;</span><span class="n">TextureProfile</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="n">textures</span><span class="p">.</span><span class="n">BaseLayer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">grassLayer</span><span class="p">;</span>
+<span class="n">textures</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="n">rockLayer</span><span class="p">).</span><span class="n">MinSlope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">35f</span><span class="p">;</span>
+<span class="n">engine</span><span class="p">.</span><span class="n">TextureProfile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">textures</span><span class="p">;</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">TerrainTexturing</span><span class="p">.</span><span class="n">CanPaint</span><span class="p">(</span><span class="n">engine</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">var</span><span class="w"> </span><span class="n">problem</span><span class="p">))</span>
+<span class="w">    </span><span class="n">TerrainTexturing</span><span class="p">.</span><span class="n">Paint</span><span class="p">(</span><span class="n">engine</span><span class="p">);</span>
+</code></pre></div>
+
+<p><code>TerrainTexturing.ResetTextures(engine)</code> leaves only the base layer. <code>TerrainTexturing.ComputeWeights</code> computes the
+splatmap, indexed <code>[row, column, layer]</code>, without a terrain.</p>
+<h2 id="whole-levels">Whole levels</h2>
+<p>Use a <a href="seeds.html#generation-scopes">generation scope</a> to build terrain, textures and prefabs from one seed.</p>
+<h2 id="play-mode-and-builds">Play mode and builds</h2>
+<ul>
+<li>Generation and painting write to a copy of the terrain data, also assigned to the <code>TerrainCollider</code>, so your assets stay
+  as they are.</li>
+<li>Large generations run to completion inside the call, so call them during a loading screen.</li>
+<li><code>ClearPlaced</code> destroys objects at the end of the frame in play mode, so a raycast in the same frame can still hit them.
+  With <strong>Ignore Placed Objects</strong> on, placement skips them.</li>
+</ul>
+    </article>
+    <div class="pager"><a class="previous" href="seeds.html"><span>Previous</span>Seeds</a><a class="next" href="api.html"><span>Next</span>All types</a></div>
+  </main>
+  <aside class="toc"><h2>On this page</h2><ul><li><a href="#the-engine">The engine</a></li><li><a href="#prefab-placement">Prefab placement</a><ul><li><a href="#custom-spawning">Custom spawning</a></li><li><a href="#sampling-helpers">Sampling helpers</a></li></ul></li><li><a href="#terrain">Terrain</a></li><li><a href="#textures">Textures</a></li><li><a href="#whole-levels">Whole levels</a></li><li><a href="#play-mode-and-builds">Play mode and builds</a></li></ul></aside>
+</div>
+</body>
+</html>

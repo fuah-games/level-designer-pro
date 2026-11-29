@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terrain generation - FUAH Games Level Designer PRO</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+<header>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="FUAH Games" width="44" height="44">
+    <span><strong>Level Designer PRO</strong><small>Procedural environments for Unity</small></span>
+  </a>
+</header>
+<div class="layout">
+  <nav aria-label="Pages"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li></ul><h2>Placing prefabs</h2><ul><li><a href="placement.html">Prefab placement</a></li><li><a href="palettes.html">Prefab palettes</a></li></ul><h2>Shaping the ground</h2><ul><li><a href="terrain.html" class="current" aria-current="page">Terrain generation</a></li><li><a href="erosion.html">Erosion</a></li><li><a href="rivers.html">Rivers</a></li><li><a href="custom-layers.html">Custom layers</a></li><li><a href="textures.html">Texture painting</a></li></ul><h2>Across features</h2><ul><li><a href="areas.html">Areas</a></li><li><a href="seeds.html">Seeds</a></li><li><a href="scripting.html">Scripting</a></li></ul><h2>API reference</h2><ul><li><a href="api.html">All types</a></li><li><details><summary>Core</summary><ul><li><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></li><li><a href="api-RandomSettings.html">RandomSettings</a></li><li><a href="api-GenerationScope.html">GenerationScope</a></li><li><a href="api-SeededRandom.html">SeededRandom</a></li><li><a href="api-LevelDesignerPro.html">LevelDesignerPro</a></li></ul></details></li><li><details><summary>Placement</summary><ul><li><a href="api-ObjectPlacement.html">ObjectPlacement</a></li><li><a href="api-PrefabPalette.html">PrefabPalette</a></li><li><a href="api-PaletteEntry.html">PaletteEntry</a></li><li><a href="api-PrefabGenerationSettings.html">PrefabGenerationSettings</a></li><li><a href="api-IObjectSpawner.html">IObjectSpawner</a></li><li><a href="api-PoissonDisc.html">PoissonDisc</a></li><li><a href="api-DensityNoise.html">DensityNoise</a></li><li><a href="api-PlacementMode.html">PlacementMode</a></li><li><a href="api-SingleModePick.html">SingleModePick</a></li><li><a href="api-AreaDistribution.html">AreaDistribution</a></li><li><a href="api-EntryAlignment.html">EntryAlignment</a></li><li><a href="api-TiltFallback.html">TiltFallback</a></li></ul></details></li><li><details><summary>Terrain</summary><ul><li><a href="api-TerrainGeneration.html">TerrainGeneration</a></li><li><a href="api-TerrainProfile.html">TerrainProfile</a></li><li><a href="api-HeightLayer.html">HeightLayer</a></li><li><a href="api-HeightContext.html">HeightContext</a></li><li><a href="api-NoiseLayer.html">NoiseLayer</a></li><li><a href="api-RidgedNoiseLayer.html">RidgedNoiseLayer</a></li><li><a href="api-IslandMaskLayer.html">IslandMaskLayer</a></li><li><a href="api-ArchipelagoMaskLayer.html">ArchipelagoMaskLayer</a></li><li><a href="api-HydraulicErosionLayer.html">HydraulicErosionLayer</a></li><li><a href="api-HydraulicErosionAdvanced.html">HydraulicErosionAdvanced</a></li><li><a href="api-ThermalErosionLayer.html">ThermalErosionLayer</a></li><li><a href="api-RiverLayer.html">RiverLayer</a></li><li><a href="api-Island.html">Island</a></li><li><a href="api-River.html">River</a></li><li><a href="api-Lake.html">Lake</a></li><li><a href="api-GradientNoise.html">GradientNoise</a></li><li><a href="api-TerrainTemplate.html">TerrainTemplate</a></li><li><a href="api-TemplateMode.html">TemplateMode</a></li><li><a href="api-NoiseCombine.html">NoiseCombine</a></li><li><a href="api-IslandShape.html">IslandShape</a></li><li><a href="api-RiverEnd.html">RiverEnd</a></li><li><a href="api-ExecutionMode.html">ExecutionMode</a></li></ul></details></li><li><details><summary>Textures</summary><ul><li><a href="api-TerrainTexturing.html">TerrainTexturing</a></li><li><a href="api-TextureProfile.html">TextureProfile</a></li><li><a href="api-TextureRule.html">TextureRule</a></li><li><a href="api-HeightReference.html">HeightReference</a></li></ul></details></li><li><details><summary>Areas</summary><ul><li><a href="api-Area.html">Area</a></li><li><a href="api-BlockedArea.html">BlockedArea</a></li><li><a href="api-AreaOfEffect.html">AreaOfEffect</a></li><li><a href="api-AreaShape.html">AreaShape</a></li></ul></details></li></ul><h2>About</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="license.html">License</a></li><li><a href="third-party-notices.html">Third-party notices</a></li></ul></nav>
+  <main>
+    <article>
+<h1 id="terrain-generation">Terrain generation</h1>
+<p>The <strong>Terrain Generation</strong> section rewrites the heightmap of a Unity <strong>Terrain</strong> from a <strong>Terrain Profile</strong>.</p>
+<p><img alt="Terrain Generation: layer list and selected layer" src="../images/terrain-inspector.png" /></p>
+<h2 id="generate-a-terrain">Generate a terrain</h2>
+<ol>
+<li>Assign a <strong>Terrain</strong>, or click <strong>New</strong> to create a 1000 x 200 x 1000 m terrain (heightmap 513) and its data asset.</li>
+<li>Assign a <strong>Profile</strong>, or click <strong>New</strong> to create one from the Island template. Profiles are also under
+   <strong>Create &gt; FUAH Level Designer Pro &gt; Terrain Profile</strong>.</li>
+<li>Click <strong>Generate Terrain</strong>.</li>
+</ol>
+<p>Generation is one Undo step. It uses the engine's <a href="seeds.html">seed</a>, covers the whole terrain, and leaves placed objects
+where they are. To rebuild a level, clear the placed objects and place them again.</p>
+<p><strong>Reset Terrain</strong> flattens the terrain to height 0. It doesn't change the seed, the placed objects or the textures.</p>
+<p>In play mode, generation writes to a copy of the terrain data, so the asset on disk never changes.</p>
+<h2 id="profiles-and-layers">Profiles and layers</h2>
+<p>A profile is a reusable asset with an ordered <strong>stack of layers</strong> and a <strong>Sea Level</strong>. Layers run from top to bottom, each
+reshaping what the ones above left. The terrain starts flat at height 0.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>+</strong></td>
+<td>Add a layer, grouped as Shape, Masks, Erosion and Water, and Custom</td>
+</tr>
+<tr>
+<td><strong>Duplicate</strong></td>
+<td>Copy the selected layer and its settings right below it</td>
+</tr>
+<tr>
+<td><strong>-</strong></td>
+<td>Remove the selected layer</td>
+</tr>
+<tr>
+<td>Arrows</td>
+<td>Reorder</td>
+</tr>
+<tr>
+<td>Row checkbox</td>
+<td>Turn a layer on or off</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each row shows the layer's name and main settings, an <strong>area</strong> mark when it is limited to an area, and a warning icon when
+something is wrong. Type a <strong>Name</strong> in the selected layer's box to tell similar layers apart. <strong>About this layer</strong>
+explains the selected layer.</p>
+<h3 id="which-order">Which order</h3>
+<ol>
+<li><strong>Shape:</strong> Noise, then Ridged Noise.</li>
+<li><strong>Erosion:</strong> Hydraulic and Thermal.</li>
+<li><strong>Masks:</strong> Island or Archipelago.</li>
+<li><strong>Rivers.</strong></li>
+</ol>
+<p>The templates follow this order.</p>
+<h2 id="templates">Templates</h2>
+<p>Click <strong>Start from template</strong> and choose a template, or <strong>From Profile</strong> to copy the layers of another profile in your
+project. Your own templates are simply profiles you saved.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Layers</th>
+<th>Sea level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Island</strong></td>
+<td>Noise, Ridged Noise, Hydraulic Erosion, Island Mask, Rivers</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td><strong>Archipelago</strong></td>
+<td>Noise, Ridged Noise, Hydraulic Erosion, Archipelago Mask, Rivers</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td><strong>Mountains</strong></td>
+<td>Noise, Ridged Noise, Hydraulic Erosion, Rivers</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td><strong>Hills</strong></td>
+<td>Noise, Hydraulic Erosion</td>
+<td>0.10</td>
+</tr>
+</tbody>
+</table></div>
+<p>A template fills the profile once; the profile doesn't stay linked to it. If the profile already has layers, you choose
+<strong>Replace layers</strong> (which also takes the template's sea level), <strong>Add to existing</strong> (which keeps your sea level) or
+<strong>Cancel</strong>.</p>
+<h2 id="sea-level">Sea level</h2>
+<p><strong>Sea Level</strong> is the water line, a fraction of the terrain's height. <strong>It never changes the terrain:</strong> raising it floods
+more of the same ground. The package doesn't create a water surface; add your own water object at that height.</p>
+<p>The Inspector shows the level in meters (for example "15% = 30 m"). While the engine is selected, the Scene view shows a
+blue plane at sea level, and you can drag its arrow to change the level. The arrow is hidden while the placement tool is
+active.</p>
+<p><img alt="Sea level plane and arrow over an island" src="../images/sea-level.png" /></p>
+<p>The masks have their own <strong>Base Height</strong>, the height of the ground around the islands. The water around an island is as
+deep as Sea Level minus Base Height, so keep Base Height below the sea level if you want water around it.</p>
+<h2 id="shape-layers">Shape layers</h2>
+<p>Every layer has a <strong>Strength</strong> (0 does nothing, 1 is the full effect) and an optional
+<a href="areas.html#area-of-effect-of-a-terrain-layer">area of effect</a>.</p>
+<h3 id="noise">Noise</h3>
+<p>Fractal noise: rolling hills and plains. Use it as the base ground.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Combine</strong></td>
+<td>Add</td>
+<td><strong>Add</strong> puts hills on top, <strong>Max</strong> keeps the taller of the two, <strong>Subtract</strong> digs basins.</td>
+</tr>
+<tr>
+<td><strong>Height</strong></td>
+<td>0.5</td>
+<td>Height of the noise, as a fraction of the terrain's height.</td>
+</tr>
+<tr>
+<td><strong>Scale</strong></td>
+<td>300 m</td>
+<td>Size of the largest features.</td>
+</tr>
+<tr>
+<td><strong>Octaves</strong></td>
+<td>4</td>
+<td>Layers of detail (1 to 8).</td>
+</tr>
+<tr>
+<td><strong>Persistence</strong></td>
+<td>0.5</td>
+<td>How much each octave contributes. Higher is rougher.</td>
+</tr>
+<tr>
+<td><strong>Lacunarity</strong></td>
+<td>2</td>
+<td>How much finer each octave is.</td>
+</tr>
+<tr>
+<td><strong>Offset</strong></td>
+<td>0, 0</td>
+<td>Moves the noise across the terrain, in meters.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>Subtract</strong> layer needs ground above it in the stack to dig into.</p>
+<h3 id="ridged-noise">Ridged Noise</h3>
+<p>Sharp mountain crests. It has the Noise options plus <strong>Sharpness</strong> (1 to 4, default 2). To make mountains rise out of
+hills, put it after a Noise layer with <strong>Combine = Max</strong>.</p>
+<h2 id="mask-layers">Mask layers</h2>
+<p>Masks cut ground away, so they need a shape layer above them.</p>
+<h3 id="island-mask">Island Mask</h3>
+<p>Fades the terrain down toward its edges, leaving one island.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shape</strong></td>
+<td>Circle</td>
+<td>Circle or Square.</td>
+</tr>
+<tr>
+<td><strong>Radius</strong></td>
+<td>0.8</td>
+<td>Where the coast ends, as a fraction of the distance from the center to the edge.</td>
+</tr>
+<tr>
+<td><strong>Falloff</strong></td>
+<td>0.3</td>
+<td>Width of the slope down to the sea.</td>
+</tr>
+<tr>
+<td><strong>Base Height</strong></td>
+<td>0</td>
+<td>Height of the ground outside the island.</td>
+</tr>
+<tr>
+<td><strong>Coast Noise</strong></td>
+<td>0.2</td>
+<td>How much the coastline bends.</td>
+</tr>
+<tr>
+<td><strong>Coast Scale</strong></td>
+<td>150 m</td>
+<td>Size of the bays and capes.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="archipelago-mask">Archipelago Mask</h3>
+<p>Leaves several separate islands. Their positions and sizes follow the seed. If they don't all fit, fewer are placed.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Count</strong></td>
+<td>4</td>
+<td>How many islands to place.</td>
+</tr>
+<tr>
+<td><strong>Min/Max Radius</strong></td>
+<td>0.15 / 0.3</td>
+<td>Island radius, as a fraction of the distance from the center to the edge.</td>
+</tr>
+<tr>
+<td><strong>Min Spacing</strong></td>
+<td>0.1</td>
+<td>Least sea between two coasts, in the same units. Islands never merge.</td>
+</tr>
+<tr>
+<td><strong>Min/Max Height</strong></td>
+<td>0.35 / 0.7</td>
+<td>Each island gets a random peak in this range, as a fraction of the terrain's height.</td>
+</tr>
+<tr>
+<td><strong>Falloff</strong></td>
+<td>0.5</td>
+<td>Width of each island's slope, as a fraction of its radius.</td>
+</tr>
+<tr>
+<td><strong>Base Height</strong></td>
+<td>0</td>
+<td>Height of the ground outside the islands.</td>
+</tr>
+<tr>
+<td><strong>Coast Noise</strong></td>
+<td>0.4</td>
+<td>How much each coast bends, as a fraction of its own radius. More noise needs more room.</td>
+</tr>
+<tr>
+<td><strong>Coast Scale</strong></td>
+<td>150 m</td>
+<td>Size of the bays and capes.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep <strong>Min Height</strong> above the sea level, or islands stay under water. If it is below <strong>Base Height</strong>, those islands become
+dents, and the layer warns you.</p>
+<h2 id="other-layers">Other layers</h2>
+<ul>
+<li><a href="erosion.html">Erosion</a>: Hydraulic Erosion and Thermal Erosion.</li>
+<li><a href="rivers.html">Rivers</a>.</li>
+<li><a href="custom-layers.html">Custom layers</a>: your own.</li>
+</ul>
+<h2 id="performance">Performance</h2>
+<p><strong>Execution</strong>, in the <strong>Settings</strong> section, picks <strong>Burst (jobs)</strong> or <strong>Managed</strong>. As a reference, a 513 x 513 Island
+without erosion or rivers takes about 20 ms with Burst and 640 ms managed on the development machine, measured in the
+Editor. Noise and mask layers give the same terrain in both modes, within rounding; <a href="erosion.html">erosion</a> gives the same
+kind of terrain but not identical values.</p>
+<h2 id="from-code">From code</h2>
+<p>See <a href="scripting.html#terrain">Scripting</a>.</p>
+    </article>
+    <div class="pager"><a class="previous" href="palettes.html"><span>Previous</span>Prefab palettes</a><a class="next" href="erosion.html"><span>Next</span>Erosion</a></div>
+  </main>
+  <aside class="toc"><h2>On this page</h2><ul><li><a href="#generate-a-terrain">Generate a terrain</a></li><li><a href="#profiles-and-layers">Profiles and layers</a><ul><li><a href="#which-order">Which order</a></li></ul></li><li><a href="#templates">Templates</a></li><li><a href="#sea-level">Sea level</a></li><li><a href="#shape-layers">Shape layers</a><ul><li><a href="#noise">Noise</a></li><li><a href="#ridged-noise">Ridged Noise</a></li></ul></li><li><a href="#mask-layers">Mask layers</a><ul><li><a href="#island-mask">Island Mask</a></li><li><a href="#archipelago-mask">Archipelago Mask</a></li></ul></li><li><a href="#other-layers">Other layers</a></li><li><a href="#performance">Performance</a></li><li><a href="#from-code">From code</a></li></ul></aside>
+</div>
+</body>
+</html>

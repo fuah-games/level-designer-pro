@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeightContext - FUAH Games Level Designer PRO</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="api">
+<header>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="FUAH Games" width="44" height="44">
+    <span><strong>Level Designer PRO</strong><small>Procedural environments for Unity</small></span>
+  </a>
+</header>
+<div class="layout">
+  <nav aria-label="Pages"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li></ul><h2>Placing prefabs</h2><ul><li><a href="placement.html">Prefab placement</a></li><li><a href="palettes.html">Prefab palettes</a></li></ul><h2>Shaping the ground</h2><ul><li><a href="terrain.html">Terrain generation</a></li><li><a href="erosion.html">Erosion</a></li><li><a href="rivers.html">Rivers</a></li><li><a href="custom-layers.html">Custom layers</a></li><li><a href="textures.html">Texture painting</a></li></ul><h2>Across features</h2><ul><li><a href="areas.html">Areas</a></li><li><a href="seeds.html">Seeds</a></li><li><a href="scripting.html">Scripting</a></li></ul><h2>API reference</h2><ul><li><a href="api.html">All types</a></li><li><details><summary>Core</summary><ul><li><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></li><li><a href="api-RandomSettings.html">RandomSettings</a></li><li><a href="api-GenerationScope.html">GenerationScope</a></li><li><a href="api-SeededRandom.html">SeededRandom</a></li><li><a href="api-LevelDesignerPro.html">LevelDesignerPro</a></li></ul></details></li><li><details><summary>Placement</summary><ul><li><a href="api-ObjectPlacement.html">ObjectPlacement</a></li><li><a href="api-PrefabPalette.html">PrefabPalette</a></li><li><a href="api-PaletteEntry.html">PaletteEntry</a></li><li><a href="api-PrefabGenerationSettings.html">PrefabGenerationSettings</a></li><li><a href="api-IObjectSpawner.html">IObjectSpawner</a></li><li><a href="api-PoissonDisc.html">PoissonDisc</a></li><li><a href="api-DensityNoise.html">DensityNoise</a></li><li><a href="api-PlacementMode.html">PlacementMode</a></li><li><a href="api-SingleModePick.html">SingleModePick</a></li><li><a href="api-AreaDistribution.html">AreaDistribution</a></li><li><a href="api-EntryAlignment.html">EntryAlignment</a></li><li><a href="api-TiltFallback.html">TiltFallback</a></li></ul></details></li><li><details open><summary>Terrain</summary><ul><li><a href="api-TerrainGeneration.html">TerrainGeneration</a></li><li><a href="api-TerrainProfile.html">TerrainProfile</a></li><li><a href="api-HeightLayer.html">HeightLayer</a></li><li><a href="api-HeightContext.html" class="current" aria-current="page">HeightContext</a><ul class="members"><li><a href="#BlockedAreas">BlockedAreas</a></li><li><a href="#OffsetFromCenter">OffsetFromCenter</a></li><li><a href="#BlockedMask">BlockedMask</a></li><li><a href="#IsBlocked">IsBlocked</a></li><li><a href="#Resolution">Resolution</a></li><li><a href="#Size">Size</a></li><li><a href="#SeaLevel">SeaLevel</a></li><li><a href="#Normalized">Normalized</a></li><li><a href="#WorldX">WorldX</a></li><li><a href="#WorldZ">WorldZ</a></li></ul></li><li><a href="api-NoiseLayer.html">NoiseLayer</a></li><li><a href="api-RidgedNoiseLayer.html">RidgedNoiseLayer</a></li><li><a href="api-IslandMaskLayer.html">IslandMaskLayer</a></li><li><a href="api-ArchipelagoMaskLayer.html">ArchipelagoMaskLayer</a></li><li><a href="api-HydraulicErosionLayer.html">HydraulicErosionLayer</a></li><li><a href="api-HydraulicErosionAdvanced.html">HydraulicErosionAdvanced</a></li><li><a href="api-ThermalErosionLayer.html">ThermalErosionLayer</a></li><li><a href="api-RiverLayer.html">RiverLayer</a></li><li><a href="api-Island.html">Island</a></li><li><a href="api-River.html">River</a></li><li><a href="api-Lake.html">Lake</a></li><li><a href="api-GradientNoise.html">GradientNoise</a></li><li><a href="api-TerrainTemplate.html">TerrainTemplate</a></li><li><a href="api-TemplateMode.html">TemplateMode</a></li><li><a href="api-NoiseCombine.html">NoiseCombine</a></li><li><a href="api-IslandShape.html">IslandShape</a></li><li><a href="api-RiverEnd.html">RiverEnd</a></li><li><a href="api-ExecutionMode.html">ExecutionMode</a></li></ul></details></li><li><details><summary>Textures</summary><ul><li><a href="api-TerrainTexturing.html">TerrainTexturing</a></li><li><a href="api-TextureProfile.html">TextureProfile</a></li><li><a href="api-TextureRule.html">TextureRule</a></li><li><a href="api-HeightReference.html">HeightReference</a></li></ul></details></li><li><details><summary>Areas</summary><ul><li><a href="api-Area.html">Area</a></li><li><a href="api-BlockedArea.html">BlockedArea</a></li><li><a href="api-AreaOfEffect.html">AreaOfEffect</a></li><li><a href="api-AreaShape.html">AreaShape</a></li></ul></details></li></ul><h2>About</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="license.html">License</a></li><li><a href="third-party-notices.html">Third-party notices</a></li></ul></nav>
+  <main>
+    <article>
+<h1>HeightContext</h1>
+<p class="namespace">Class in <code>FuahGames.LevelDesignerPro.Terrains</code></p>
+<pre class="signature">public sealed class HeightContext</pre>
+<p>What a <a href="api-HeightLayer.html"><code>HeightLayer</code></a> needs to know about the terrain it is shaping: the heightmap resolution, the
+terrain&#x27;s world size and the profile&#x27;s sea level.</p>
+<section class="member"><div class="about"><h2 id="HeightContext">Constructor <small>2 overloads</small></h2><div class="overload" data-member="HeightContext" data-params="resolution,size,seaLevel"><pre class="signature">HeightContext(
+    int resolution,
+    Vector3 size,
+    float seaLevel)</pre><p>Creates a context without blocked areas.</p><h3>Parameters</h3><dl><dt><strong>resolution</strong> <code>int</code></dt><dd>Heightmap samples per side (at least 2).</dd><dt><strong>size</strong> <code>Vector3</code></dt><dd>World size of the terrain in meters.</dd><dt><strong>seaLevel</strong> <code>float</code></dt><dd>Water line, from 0 to 1.</dd></dl></div><div class="overload" data-member="HeightContext" data-params="resolution,size,seaLevel,blockedAreas"><pre class="signature">HeightContext(
+    int resolution,
+    Vector3 size,
+    float seaLevel,
+    IReadOnlyList&lt;BlockedArea&gt; blockedAreas)</pre><p>Creates a context.</p><h3>Parameters</h3><dl><dt><strong>resolution</strong> <code>int</code></dt><dd>Heightmap samples per side (at least 2).</dd><dt><strong>size</strong> <code>Vector3</code></dt><dd>World size of the terrain in meters.</dd><dt><strong>seaLevel</strong> <code>float</code></dt><dd>Water line, from 0 to 1.</dd><dt><strong>blockedAreas</strong> <code>IReadOnlyList&lt;<a href="api-BlockedArea.html">BlockedArea</a>&gt;</code></dt><dd>Areas to keep clear, or null.</dd></dl></div></div></section>
+<section class="member"><div class="about"><h2 id="BlockedAreas">BlockedAreas <small>property</small></h2><div class="overload" data-member="BlockedAreas" data-params=""><pre class="signature">IReadOnlyList&lt;BlockedArea&gt; BlockedAreas { get; }</pre><p>The engine&#x27;s blocked areas (never null). Layers that choose where things go (islands, river sources and paths)
+keep clear of them, and <a href="api-TerrainGeneration.html"><code>TerrainGeneration</code></a> flattens the terrain inside them once all the layers have run.</p></div></div></section>
+<section class="member"><div class="about"><h2 id="OffsetFromCenter">OffsetFromCenter <small>method</small></h2><div class="overload" data-member="OffsetFromCenter" data-params="x,y"><pre class="signature">Vector2 OffsetFromCenter(
+    int x,
+    int y)</pre><p>Offset in meters of heightmap sample (<code>x</code>, <code>y</code>) from the center of the terrain,
+the space <a href="api-Area.html"><code>Area</code></a> works in.</p><h3>Parameters</h3><dl><dt><strong>x</strong> <code>int</code></dt><dd>Column of the sample.</dd><dt><strong>y</strong> <code>int</code></dt><dd>Row of the sample.</dd></dl><h3>Returns</h3><dl><dt><code>Vector2</code></dt><dd>Meters from the center of the terrain (X, Z).</dd></dl></div></div></section>
+<section class="member"><div class="about"><h2 id="BlockedMask">BlockedMask <small>method</small></h2><div class="overload" data-member="BlockedMask" data-params="filter"><pre class="signature">bool[] BlockedMask(
+    System.Func&lt;BlockedArea, bool&gt; filter = null)</pre><p>Which heightmap samples are inside a blocked area&#x27;s shape, <code>[y * Resolution + x]</code>, or null when there are no
+blocked areas (so nothing changes without them).</p><h3>Parameters</h3><dl><dt><strong>filter</strong> <code>System.Func&lt;<a href="api-BlockedArea.html">BlockedArea</a>, bool&gt;</code><span class="tag">optional, default <code>null</code></span></dt><dd>Only the areas it accepts count (for example the ones that keep rivers out). Null: every area.</dd></dl><h3>Returns</h3><dl><dt><code>bool[]</code></dt><dd>One flag per sample, or null.</dd></dl></div></div></section>
+<section class="member"><div class="about"><h2 id="IsBlocked">IsBlocked <small>method</small></h2><div class="overload" data-member="IsBlocked" data-params="x,y"><pre class="signature">bool IsBlocked(
+    int x,
+    int y)</pre><p>Whether heightmap sample (<code>x</code>, <code>y</code>) is inside any blocked area&#x27;s shape.</p><h3>Parameters</h3><dl><dt><strong>x</strong> <code>int</code></dt><dd>Column of the sample.</dd><dt><strong>y</strong> <code>int</code></dt><dd>Row of the sample.</dd></dl><h3>Returns</h3><dl><dt><code>bool</code></dt><dd>True when a blocked area covers it.</dd></dl></div></div></section>
+<section class="member"><div class="about"><h2 id="Resolution">Resolution <small>property</small></h2><div class="overload" data-member="Resolution" data-params=""><pre class="signature">int Resolution { get; }</pre><p>Samples per side of the heightmap.</p></div></div></section>
+<section class="member"><div class="about"><h2 id="Size">Size <small>property</small></h2><div class="overload" data-member="Size" data-params=""><pre class="signature">Vector3 Size { get; }</pre><p>World size of the terrain, in meters (X and Z are the ground, Y is the maximum height).</p></div></div></section>
+<section class="member"><div class="about"><h2 id="SeaLevel">SeaLevel <small>property</small></h2><div class="overload" data-member="SeaLevel" data-params=""><pre class="signature">float SeaLevel { get; }</pre><p>Sea level as a fraction of the terrain&#x27;s height (0-1). It is the water line, for layers that decide something
+by what is above or below water (where rivers end, for example). Layers must not derive the terrain&#x27;s heights
+from it: changing the sea level must never move the terrain.</p></div></div></section>
+<section class="member"><div class="about"><h2 id="Normalized">Normalized <small>method</small></h2><div class="overload" data-member="Normalized" data-params="index"><pre class="signature">float Normalized(
+    int index)</pre><p>Position of heightmap sample <code>index</code> across the terrain, from 0 to 1.</p><h3>Parameters</h3><dl><dt><strong>index</strong> <code>int</code></dt><dd>A column or row.</dd></dl><h3>Returns</h3><dl><dt><code>float</code></dt><dd>The position, from 0 to 1.</dd></dl></div></div></section>
+<section class="member"><div class="about"><h2 id="WorldX">WorldX <small>method</small></h2><div class="overload" data-member="WorldX" data-params="x"><pre class="signature">float WorldX(
+    int x)</pre><p>World distance (meters) along X from the terrain&#x27;s corner to heightmap column <code>x</code>.</p><h3>Parameters</h3><dl><dt><strong>x</strong> <code>int</code></dt><dd>A column.</dd></dl><h3>Returns</h3><dl><dt><code>float</code></dt><dd>Meters along X.</dd></dl></div></div></section>
+<section class="member"><div class="about"><h2 id="WorldZ">WorldZ <small>method</small></h2><div class="overload" data-member="WorldZ" data-params="y"><pre class="signature">float WorldZ(
+    int y)</pre><p>World distance (meters) along Z from the terrain&#x27;s corner to heightmap row <code>y</code>.</p><h3>Parameters</h3><dl><dt><strong>y</strong> <code>int</code></dt><dd>A row.</dd></dl><h3>Returns</h3><dl><dt><code>float</code></dt><dd>Meters along Z.</dd></dl></div></div></section>
+    </article>
+    <div class="pager"><a class="previous" href="api-HeightLayer.html"><span>Previous</span>HeightLayer</a><a class="next" href="api-NoiseLayer.html"><span>Next</span>NoiseLayer</a></div>
+  </main>
+  
+</div>
+</body>
+</html>

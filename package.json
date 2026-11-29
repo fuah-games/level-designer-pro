@@ -1,0 +1,49 @@
+{
+  "name": "games.fuah.level-designer-pro",
+  "version": "1.0.0",
+  "displayName": "FUAH Games Level Designer PRO",
+  "description": "Tools for automatically generating game environments.",
+  "unity": "6000.0",
+  "documentationUrl": "https://github.com/fuah-games/level-designer-pro/blob/main/Documentation~/index.md",
+  "changelogUrl": "https://github.com/fuah-games/level-designer-pro/blob/main/CHANGELOG.md",
+  "license": "MIT",
+  "licensesUrl": "https://github.com/fuah-games/level-designer-pro/blob/main/LICENSE.md",
+  "author": {
+    "name": "FUAH Games"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fuah-games/level-designer-pro.git"
+  },
+  "keywords": [
+    "level design",
+    "procedural",
+    "environment generation"
+  ],
+  "dependencies": {
+    "com.unity.burst": "1.8.18",
+    "com.unity.mathematics": "1.3.2"
+  },
+  "samples": [
+    {
+      "displayName": "Demo Scene",
+      "description": "A finished island with water, textures and groves, and a New level button in play mode. Uses the Universal Render Pipeline.",
+      "path": "Samples~/DemoScene"
+    },
+    {
+      "displayName": "Build a Level",
+      "description": "Generate, paint and fill an archipelago from code and a single seed. Uses the Universal Render Pipeline.",
+      "path": "Samples~/BuildALevel"
+    },
+    {
+      "displayName": "Scatter from Code",
+      "description": "The shortest example of the placement API. Uses the Universal Render Pipeline.",
+      "path": "Samples~/ScatterFromCode"
+    },
+    {
+      "displayName": "Custom Layer",
+      "description": "A terrain layer written outside the package: terraces.",
+      "path": "Samples~/CustomLayer"
+    }
+  ]
+}

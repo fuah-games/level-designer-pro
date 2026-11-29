@@ -1,0 +1,153 @@
+# Terrain generation
+
+The **Terrain Generation** section rewrites the heightmap of a Unity **Terrain** from a **Terrain Profile**.
+
+![Terrain Generation: layer list and selected layer](images/terrain-inspector.png)
+
+## Generate a terrain
+
+1. Assign a **Terrain**, or click **New** to create a 1000 x 200 x 1000 m terrain (heightmap 513) and its data asset.
+2. Assign a **Profile**, or click **New** to create one from the Island template. Profiles are also under
+   **Create > FUAH Level Designer Pro > Terrain Profile**.
+3. Click **Generate Terrain**.
+
+Generation is one Undo step. It uses the engine's [seed](seeds.md), covers the whole terrain, and leaves placed objects
+where they are. To rebuild a level, clear the placed objects and place them again.
+
+**Reset Terrain** flattens the terrain to height 0. It doesn't change the seed, the placed objects or the textures.
+
+In play mode, generation writes to a copy of the terrain data, so the asset on disk never changes.
+
+## Profiles and layers
+
+A profile is a reusable asset with an ordered **stack of layers** and a **Sea Level**. Layers run from top to bottom, each
+reshaping what the ones above left. The terrain starts flat at height 0.
+
+| Button | Effect |
+|---|---|
+| **+** | Add a layer, grouped as Shape, Masks, Erosion and Water, and Custom |
+| **Duplicate** | Copy the selected layer and its settings right below it |
+| **-** | Remove the selected layer |
+| Arrows | Reorder |
+| Row checkbox | Turn a layer on or off |
+
+Each row shows the layer's name and main settings, an **area** mark when it is limited to an area, and a warning icon when
+something is wrong. Type a **Name** in the selected layer's box to tell similar layers apart. **About this layer**
+explains the selected layer.
+
+### Which order
+
+1. **Shape:** Noise, then Ridged Noise.
+2. **Erosion:** Hydraulic and Thermal.
+3. **Masks:** Island or Archipelago.
+4. **Rivers.**
+
+The templates follow this order.
+
+## Templates
+
+Click **Start from template** and choose a template, or **From Profile** to copy the layers of another profile in your
+project. Your own templates are simply profiles you saved.
+
+| Template | Layers | Sea level |
+|---|---|---|
+| **Island** | Noise, Ridged Noise, Hydraulic Erosion, Island Mask, Rivers | 0.15 |
+| **Archipelago** | Noise, Ridged Noise, Hydraulic Erosion, Archipelago Mask, Rivers | 0.15 |
+| **Mountains** | Noise, Ridged Noise, Hydraulic Erosion, Rivers | 0.10 |
+| **Hills** | Noise, Hydraulic Erosion | 0.10 |
+
+A template fills the profile once; the profile doesn't stay linked to it. If the profile already has layers, you choose
+**Replace layers** (which also takes the template's sea level), **Add to existing** (which keeps your sea level) or
+**Cancel**.
+
+## Sea level
+
+**Sea Level** is the water line, a fraction of the terrain's height. **It never changes the terrain:** raising it floods
+more of the same ground. The package doesn't create a water surface; add your own water object at that height.
+
+The Inspector shows the level in meters (for example "15% = 30 m"). While the engine is selected, the Scene view shows a
+blue plane at sea level, and you can drag its arrow to change the level. The arrow is hidden while the placement tool is
+active.
+
+![Sea level plane and arrow over an island](images/sea-level.png)
+
+The masks have their own **Base Height**, the height of the ground around the islands. The water around an island is as
+deep as Sea Level minus Base Height, so keep Base Height below the sea level if you want water around it.
+
+## Shape layers
+
+Every layer has a **Strength** (0 does nothing, 1 is the full effect) and an optional
+[area of effect](areas.md#area-of-effect-of-a-terrain-layer).
+
+### Noise
+
+Fractal noise: rolling hills and plains. Use it as the base ground.
+
+| Option | Default | Effect |
+|---|---|---|
+| **Combine** | Add | **Add** puts hills on top, **Max** keeps the taller of the two, **Subtract** digs basins. |
+| **Height** | 0.5 | Height of the noise, as a fraction of the terrain's height. |
+| **Scale** | 300 m | Size of the largest features. |
+| **Octaves** | 4 | Layers of detail (1 to 8). |
+| **Persistence** | 0.5 | How much each octave contributes. Higher is rougher. |
+| **Lacunarity** | 2 | How much finer each octave is. |
+| **Offset** | 0, 0 | Moves the noise across the terrain, in meters. |
+
+A **Subtract** layer needs ground above it in the stack to dig into.
+
+### Ridged Noise
+
+Sharp mountain crests. It has the Noise options plus **Sharpness** (1 to 4, default 2). To make mountains rise out of
+hills, put it after a Noise layer with **Combine = Max**.
+
+## Mask layers
+
+Masks cut ground away, so they need a shape layer above them.
+
+### Island Mask
+
+Fades the terrain down toward its edges, leaving one island.
+
+| Option | Default | Effect |
+|---|---|---|
+| **Shape** | Circle | Circle or Square. |
+| **Radius** | 0.8 | Where the coast ends, as a fraction of the distance from the center to the edge. |
+| **Falloff** | 0.3 | Width of the slope down to the sea. |
+| **Base Height** | 0 | Height of the ground outside the island. |
+| **Coast Noise** | 0.2 | How much the coastline bends. |
+| **Coast Scale** | 150 m | Size of the bays and capes. |
+
+### Archipelago Mask
+
+Leaves several separate islands. Their positions and sizes follow the seed. If they don't all fit, fewer are placed.
+
+| Option | Default | Effect |
+|---|---|---|
+| **Count** | 4 | How many islands to place. |
+| **Min/Max Radius** | 0.15 / 0.3 | Island radius, as a fraction of the distance from the center to the edge. |
+| **Min Spacing** | 0.1 | Least sea between two coasts, in the same units. Islands never merge. |
+| **Min/Max Height** | 0.35 / 0.7 | Each island gets a random peak in this range, as a fraction of the terrain's height. |
+| **Falloff** | 0.5 | Width of each island's slope, as a fraction of its radius. |
+| **Base Height** | 0 | Height of the ground outside the islands. |
+| **Coast Noise** | 0.4 | How much each coast bends, as a fraction of its own radius. More noise needs more room. |
+| **Coast Scale** | 150 m | Size of the bays and capes. |
+
+Keep **Min Height** above the sea level, or islands stay under water. If it is below **Base Height**, those islands become
+dents, and the layer warns you.
+
+## Other layers
+
+- [Erosion](erosion.md): Hydraulic Erosion and Thermal Erosion.
+- [Rivers](rivers.md).
+- [Custom layers](custom-layers.md): your own.
+
+## Performance
+
+**Execution**, in the **Settings** section, picks **Burst (jobs)** or **Managed**. As a reference, a 513 x 513 Island
+without erosion or rivers takes about 20 ms with Burst and 640 ms managed on the development machine, measured in the
+Editor. Noise and mask layers give the same terrain in both modes, within rounding; [erosion](erosion.md) gives the same
+kind of terrain but not identical values.
+
+## From code
+
+See [Scripting](scripting.md#terrain).

@@ -1,0 +1,11 @@
+{
+  "name": "FuahGames.LevelDesignerPro.Editor",
+  "rootNamespace": "FuahGames.LevelDesignerPro.Editor",
+  "references": [
+    "FuahGames.LevelDesignerPro"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}

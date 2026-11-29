@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prefab placement - FUAH Games Level Designer PRO</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+<header>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="FUAH Games" width="44" height="44">
+    <span><strong>Level Designer PRO</strong><small>Procedural environments for Unity</small></span>
+  </a>
+</header>
+<div class="layout">
+  <nav aria-label="Pages"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li></ul><h2>Placing prefabs</h2><ul><li><a href="placement.html" class="current" aria-current="page">Prefab placement</a></li><li><a href="palettes.html">Prefab palettes</a></li></ul><h2>Shaping the ground</h2><ul><li><a href="terrain.html">Terrain generation</a></li><li><a href="erosion.html">Erosion</a></li><li><a href="rivers.html">Rivers</a></li><li><a href="custom-layers.html">Custom layers</a></li><li><a href="textures.html">Texture painting</a></li></ul><h2>Across features</h2><ul><li><a href="areas.html">Areas</a></li><li><a href="seeds.html">Seeds</a></li><li><a href="scripting.html">Scripting</a></li></ul><h2>API reference</h2><ul><li><a href="api.html">All types</a></li><li><details><summary>Core</summary><ul><li><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></li><li><a href="api-RandomSettings.html">RandomSettings</a></li><li><a href="api-GenerationScope.html">GenerationScope</a></li><li><a href="api-SeededRandom.html">SeededRandom</a></li><li><a href="api-LevelDesignerPro.html">LevelDesignerPro</a></li></ul></details></li><li><details><summary>Placement</summary><ul><li><a href="api-ObjectPlacement.html">ObjectPlacement</a></li><li><a href="api-PrefabPalette.html">PrefabPalette</a></li><li><a href="api-PaletteEntry.html">PaletteEntry</a></li><li><a href="api-PrefabGenerationSettings.html">PrefabGenerationSettings</a></li><li><a href="api-IObjectSpawner.html">IObjectSpawner</a></li><li><a href="api-PoissonDisc.html">PoissonDisc</a></li><li><a href="api-DensityNoise.html">DensityNoise</a></li><li><a href="api-PlacementMode.html">PlacementMode</a></li><li><a href="api-SingleModePick.html">SingleModePick</a></li><li><a href="api-AreaDistribution.html">AreaDistribution</a></li><li><a href="api-EntryAlignment.html">EntryAlignment</a></li><li><a href="api-TiltFallback.html">TiltFallback</a></li></ul></details></li><li><details><summary>Terrain</summary><ul><li><a href="api-TerrainGeneration.html">TerrainGeneration</a></li><li><a href="api-TerrainProfile.html">TerrainProfile</a></li><li><a href="api-HeightLayer.html">HeightLayer</a></li><li><a href="api-HeightContext.html">HeightContext</a></li><li><a href="api-NoiseLayer.html">NoiseLayer</a></li><li><a href="api-RidgedNoiseLayer.html">RidgedNoiseLayer</a></li><li><a href="api-IslandMaskLayer.html">IslandMaskLayer</a></li><li><a href="api-ArchipelagoMaskLayer.html">ArchipelagoMaskLayer</a></li><li><a href="api-HydraulicErosionLayer.html">HydraulicErosionLayer</a></li><li><a href="api-HydraulicErosionAdvanced.html">HydraulicErosionAdvanced</a></li><li><a href="api-ThermalErosionLayer.html">ThermalErosionLayer</a></li><li><a href="api-RiverLayer.html">RiverLayer</a></li><li><a href="api-Island.html">Island</a></li><li><a href="api-River.html">River</a></li><li><a href="api-Lake.html">Lake</a></li><li><a href="api-GradientNoise.html">GradientNoise</a></li><li><a href="api-TerrainTemplate.html">TerrainTemplate</a></li><li><a href="api-TemplateMode.html">TemplateMode</a></li><li><a href="api-NoiseCombine.html">NoiseCombine</a></li><li><a href="api-IslandShape.html">IslandShape</a></li><li><a href="api-RiverEnd.html">RiverEnd</a></li><li><a href="api-ExecutionMode.html">ExecutionMode</a></li></ul></details></li><li><details><summary>Textures</summary><ul><li><a href="api-TerrainTexturing.html">TerrainTexturing</a></li><li><a href="api-TextureProfile.html">TextureProfile</a></li><li><a href="api-TextureRule.html">TextureRule</a></li><li><a href="api-HeightReference.html">HeightReference</a></li></ul></details></li><li><details><summary>Areas</summary><ul><li><a href="api-Area.html">Area</a></li><li><a href="api-BlockedArea.html">BlockedArea</a></li><li><a href="api-AreaOfEffect.html">AreaOfEffect</a></li><li><a href="api-AreaShape.html">AreaShape</a></li></ul></details></li></ul><h2>About</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="license.html">License</a></li><li><a href="third-party-notices.html">Third-party notices</a></li></ul></nav>
+  <main>
+    <article>
+<h1 id="prefab-placement">Prefab placement</h1>
+<p>The <strong>Prefab Generation</strong> section places prefabs on any surface that has a collider, such as a terrain or a mesh. Placed
+instances become children of the engine, keep their prefab link in the Editor and support Undo.</p>
+<p><img alt="Prefab Generation: How to Place and Default Rules" src="../images/placement-inspector.png" /></p>
+<h2 id="place-in-the-scene-view">Place in the Scene view</h2>
+<ol>
+<li>Assign a <strong>Palette</strong> (see <a href="palettes.html">Prefab palettes</a>) or click <strong>New</strong>.</li>
+<li>Click <strong>Place in Scene</strong>, or choose <strong>Place Prefab</strong> in the Scene view's Tools overlay.</li>
+<li>Left-click on a surface.</li>
+</ol>
+<p>A disc follows the cursor. In Area mode it shows the area's radius. It turns red where a click would place nothing: over a
+blocked area, when the palette has nothing to place, or, in Single mode, on a spot the filters reject.</p>
+<h2 id="how-to-place">How to Place</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mode</strong></td>
+<td>Single</td>
+<td><strong>Single</strong> places one instance per click. <strong>Area</strong> scatters several around it.</td>
+</tr>
+<tr>
+<td><strong>Pick</strong> (Single)</td>
+<td>Selected Entry</td>
+<td>Place the entry selected in the palette, or a <strong>Weighted Random</strong> one.</td>
+</tr>
+<tr>
+<td><strong>Radius</strong> (Area)</td>
+<td>5</td>
+<td>Radius of the area, in world units.</td>
+</tr>
+<tr>
+<td><strong>Density</strong> (Area)</td>
+<td>10</td>
+<td>Instances per click.</td>
+</tr>
+<tr>
+<td><strong>Distribution</strong> (Area)</td>
+<td>Random</td>
+<td><strong>Random</strong> points can clump or overlap. <strong>Even Spacing</strong> (Poisson disc sampling) keeps instances apart.</td>
+</tr>
+<tr>
+<td><strong>Min Distance</strong> (Even Spacing)</td>
+<td>1</td>
+<td>Smallest distance between two instances of the same click.</td>
+</tr>
+</tbody>
+</table></div>
+<p>With Even Spacing, <strong>Density</strong> is a maximum: a small area with a large Min Distance places fewer instances. Points that
+miss every collider are replaced by others. Spacing applies within one click, not against objects placed earlier.</p>
+<h2 id="default-rules">Default Rules</h2>
+<p>These apply to every prefab unless its palette entry overrides them.</p>
+<h3 id="orientation">Orientation</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Align to Surface Normal</strong></td>
+<td>Off</td>
+<td>Tilt instances to follow the surface.</td>
+</tr>
+<tr>
+<td><strong>Max Tilt</strong></td>
+<td>90</td>
+<td>The most an instance follows the ground, in degrees from world up. 90 follows any slope.</td>
+</tr>
+<tr>
+<td><strong>On Steeper Ground</strong></td>
+<td>Lean to the limit</td>
+<td>What happens on surfaces steeper than Max Tilt (see below).</td>
+</tr>
+<tr>
+<td><strong>Fade Until</strong></td>
+<td>45</td>
+<td>With <strong>Fade to upright</strong>, the surface angle where instances stand fully upright.</td>
+</tr>
+<tr>
+<td><strong>Min/Max Rotation</strong></td>
+<td>0 / 0</td>
+<td>Random angle around the up axis, in degrees.</td>
+</tr>
+<tr>
+<td><strong>Min/Max Scale</strong></td>
+<td>1 / 1</td>
+<td>Random uniform scale factor, applied to the prefab's scale.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Equal Min and Max give a fixed value.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>On Steeper Ground</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lean to the limit</strong></td>
+<td>Lean Max Tilt and no more</td>
+</tr>
+<tr>
+<td><strong>Stand upright</strong></td>
+<td>Stand straight</td>
+</tr>
+<tr>
+<td><strong>Fade to upright</strong></td>
+<td>The lean eases from Max Tilt to upright at Fade Until</td>
+</tr>
+<tr>
+<td><strong>Don't place</strong></td>
+<td>Nothing is placed there; another palette entry can take the spot</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="surface-filters">Surface Filters</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ignore Placed Objects</strong></td>
+<td>On</td>
+<td>New instances land on the ground instead of on objects already placed. Turn it off to stack them.</td>
+</tr>
+<tr>
+<td><strong>Surface Layers</strong></td>
+<td>Everything</td>
+<td>Which layers count as ground.</td>
+</tr>
+<tr>
+<td><strong>Min/Max Slope</strong></td>
+<td>0 / 90</td>
+<td>Allowed slope, in degrees from flat.</td>
+</tr>
+<tr>
+<td><strong>Min/Max Height</strong></td>
+<td>-1000 / 1000</td>
+<td>Allowed world height (Y).</td>
+</tr>
+</tbody>
+</table></div>
+<p>In Area mode, rejected points are skipped (with Even Spacing, replaced by others). In Single mode, a click on a rejected
+spot places nothing.</p>
+<p><strong>Water planes and invisible walls:</strong> a placement raycast stops at the first collider it meets. Put such objects on their
+own layer and uncheck it in <strong>Surface Layers</strong>. Triggers and the Ignore Raycast layer are always skipped, so you can also
+make their collider a trigger or remove it.</p>
+<h3 id="noise-area-mode">Noise (Area mode)</h3>
+<p>Noise places instances in patches and leaves natural clearings.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Noise</strong></td>
+<td>Off</td>
+<td>Turn the noise pattern on.</td>
+</tr>
+<tr>
+<td><strong>Noise Scale</strong></td>
+<td>10</td>
+<td>Size of the patches, in world units.</td>
+</tr>
+<tr>
+<td><strong>Coverage</strong></td>
+<td>0.5</td>
+<td>Share of the ground the patches cover, from 0 to 1.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Points in clearings are dropped, not replaced, so Density is what a fully covered area gets. The pattern follows the seed:
+with <strong>Fixed</strong> on, overlapping clicks agree on where the patches are; with it off, each click gets a new pattern.</p>
+<h2 id="blocked-areas">Blocked areas</h2>
+<p>Nothing is placed inside a <a href="areas.html">blocked area</a> that has <strong>Block Prefabs</strong> on.</p>
+<h2 id="clearing">Clearing</h2>
+<p><strong>Clear Placed Objects</strong>, in the engine component's context menu (⋮), deletes every child of the engine as one Undo step.</p>
+<h2 id="from-code">From code</h2>
+<p>See <a href="scripting.html#prefab-placement">Scripting</a>.</p>
+    </article>
+    <div class="pager"><a class="previous" href="getting-started.html"><span>Previous</span>Getting started</a><a class="next" href="palettes.html"><span>Next</span>Prefab palettes</a></div>
+  </main>
+  <aside class="toc"><h2>On this page</h2><ul><li><a href="#place-in-the-scene-view">Place in the Scene view</a></li><li><a href="#how-to-place">How to Place</a></li><li><a href="#default-rules">Default Rules</a><ul><li><a href="#orientation">Orientation</a></li><li><a href="#surface-filters">Surface Filters</a></li><li><a href="#noise-area-mode">Noise (Area mode)</a></li></ul></li><li><a href="#blocked-areas">Blocked areas</a></li><li><a href="#clearing">Clearing</a></li><li><a href="#from-code">From code</a></li></ul></aside>
+</div>
+</body>
+</html>

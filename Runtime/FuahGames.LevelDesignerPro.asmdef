@@ -1,0 +1,9 @@
+{
+  "name": "FuahGames.LevelDesignerPro",
+  "rootNamespace": "FuahGames.LevelDesignerPro",
+  "references": [
+    "Unity.Burst",
+    "Unity.Mathematics"
+  ],
+  "autoReferenced": true
+}

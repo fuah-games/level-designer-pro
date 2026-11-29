@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1f830687ff7c42cc9c5875f4a6b3567, type: 3}
+  m_Name: Island
+  m_EditorClassIdentifier: FuahGames.LevelDesignerPro::FuahGames.LevelDesignerPro.Terrains.TerrainProfile
+  layers:
+  - rid: 4916831952168550406
+  - rid: 4916831952168550407
+  - rid: 4916831952168550408
+  - rid: 4916831952168550409
+  seaLevel: 0.07
+  references:
+    version: 2
+    RefIds:
+    - rid: 4916831952168550406
+      type: {class: NoiseLayer, ns: FuahGames.LevelDesignerPro.Terrains, asm: FuahGames.LevelDesignerPro}
+      data:
+        customName: 
+        enabled: 1
+        strength: 1
+        areaOfEffect:
+          limit: 0
+          area:
+            shape: 0
+            center: {x: 0, y: 0}
+            radius: 200
+            size: {x: 100, y: 100}
+            feather: 80
+          invert: 0
+        combine: 0
+        height: 0.5
+        scale: 110
+        octaves: 4
+        persistence: 0.5
+        lacunarity: 2
+        offset: {x: 0, y: 0}
+    - rid: 4916831952168550407
+      type: {class: RidgedNoiseLayer, ns: FuahGames.LevelDesignerPro.Terrains, asm: FuahGames.LevelDesignerPro}
+      data:
+        customName: 
+        enabled: 1
+        strength: 1
+        areaOfEffect:
+          limit: 0
+          area:
+            shape: 0
+            center: {x: 0, y: 0}
+            radius: 200
+            size: {x: 100, y: 100}
+            feather: 80
+          invert: 0
+        combine: 1
+        height: 0.45
+        scale: 140
+        octaves: 5
+        persistence: 0.5
+        lacunarity: 2
+        offset: {x: 0, y: 0}
+        sharpness: 2
+    - rid: 4916831952168550408
+      type: {class: HydraulicErosionLayer, ns: FuahGames.LevelDesignerPro.Terrains, asm: FuahGames.LevelDesignerPro}
+      data:
+        customName: 
+        enabled: 1
+        strength: 1
+        areaOfEffect:
+          limit: 0
+          area:
+            shape: 0
+            center: {x: 0, y: 0}
+            radius: 200
+            size: {x: 100, y: 100}
+            feather: 80
+          invert: 0
+        dropletsPer1000Cells: 200
+        erosion: 0.3
+        deposition: 0.3
+        evaporation: 0.01
+        lifetime: 30
+        advanced:
+          inertia: 0.05
+          capacity: 4
+          minSlope: 0.01
+          gravity: 4
+          brushRadius: 3
+    - rid: 4916831952168550409
+      type: {class: ArchipelagoMaskLayer, ns: FuahGames.LevelDesignerPro.Terrains, asm: FuahGames.LevelDesignerPro}
+      data:
+        customName: 
+        enabled: 1
+        strength: 1
+        areaOfEffect:
+          limit: 0
+          area:
+            shape: 0
+            center: {x: 0, y: 0}
+            radius: 200
+            size: {x: 100, y: 100}
+            feather: 80
+          invert: 0
+        count: 6
+        minRadius: 0.28
+        maxRadius: 0.4
+        minSpacing: 0.02
+        minHeight: 0.2
+        maxHeight: 0.31
+        falloff: 0.7
+        baseHeight: 0
+        coastNoise: 0.25
+        coastScale: 55

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AreaOfEffect - FUAH Games Level Designer PRO</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="api">
+<header>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="FUAH Games" width="44" height="44">
+    <span><strong>Level Designer PRO</strong><small>Procedural environments for Unity</small></span>
+  </a>
+</header>
+<div class="layout">
+  <nav aria-label="Pages"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li></ul><h2>Placing prefabs</h2><ul><li><a href="placement.html">Prefab placement</a></li><li><a href="palettes.html">Prefab palettes</a></li></ul><h2>Shaping the ground</h2><ul><li><a href="terrain.html">Terrain generation</a></li><li><a href="erosion.html">Erosion</a></li><li><a href="rivers.html">Rivers</a></li><li><a href="custom-layers.html">Custom layers</a></li><li><a href="textures.html">Texture painting</a></li></ul><h2>Across features</h2><ul><li><a href="areas.html">Areas</a></li><li><a href="seeds.html">Seeds</a></li><li><a href="scripting.html">Scripting</a></li></ul><h2>API reference</h2><ul><li><a href="api.html">All types</a></li><li><details><summary>Core</summary><ul><li><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></li><li><a href="api-RandomSettings.html">RandomSettings</a></li><li><a href="api-GenerationScope.html">GenerationScope</a></li><li><a href="api-SeededRandom.html">SeededRandom</a></li><li><a href="api-LevelDesignerPro.html">LevelDesignerPro</a></li></ul></details></li><li><details><summary>Placement</summary><ul><li><a href="api-ObjectPlacement.html">ObjectPlacement</a></li><li><a href="api-PrefabPalette.html">PrefabPalette</a></li><li><a href="api-PaletteEntry.html">PaletteEntry</a></li><li><a href="api-PrefabGenerationSettings.html">PrefabGenerationSettings</a></li><li><a href="api-IObjectSpawner.html">IObjectSpawner</a></li><li><a href="api-PoissonDisc.html">PoissonDisc</a></li><li><a href="api-DensityNoise.html">DensityNoise</a></li><li><a href="api-PlacementMode.html">PlacementMode</a></li><li><a href="api-SingleModePick.html">SingleModePick</a></li><li><a href="api-AreaDistribution.html">AreaDistribution</a></li><li><a href="api-EntryAlignment.html">EntryAlignment</a></li><li><a href="api-TiltFallback.html">TiltFallback</a></li></ul></details></li><li><details><summary>Terrain</summary><ul><li><a href="api-TerrainGeneration.html">TerrainGeneration</a></li><li><a href="api-TerrainProfile.html">TerrainProfile</a></li><li><a href="api-HeightLayer.html">HeightLayer</a></li><li><a href="api-HeightContext.html">HeightContext</a></li><li><a href="api-NoiseLayer.html">NoiseLayer</a></li><li><a href="api-RidgedNoiseLayer.html">RidgedNoiseLayer</a></li><li><a href="api-IslandMaskLayer.html">IslandMaskLayer</a></li><li><a href="api-ArchipelagoMaskLayer.html">ArchipelagoMaskLayer</a></li><li><a href="api-HydraulicErosionLayer.html">HydraulicErosionLayer</a></li><li><a href="api-HydraulicErosionAdvanced.html">HydraulicErosionAdvanced</a></li><li><a href="api-ThermalErosionLayer.html">ThermalErosionLayer</a></li><li><a href="api-RiverLayer.html">RiverLayer</a></li><li><a href="api-Island.html">Island</a></li><li><a href="api-River.html">River</a></li><li><a href="api-Lake.html">Lake</a></li><li><a href="api-GradientNoise.html">GradientNoise</a></li><li><a href="api-TerrainTemplate.html">TerrainTemplate</a></li><li><a href="api-TemplateMode.html">TemplateMode</a></li><li><a href="api-NoiseCombine.html">NoiseCombine</a></li><li><a href="api-IslandShape.html">IslandShape</a></li><li><a href="api-RiverEnd.html">RiverEnd</a></li><li><a href="api-ExecutionMode.html">ExecutionMode</a></li></ul></details></li><li><details><summary>Textures</summary><ul><li><a href="api-TerrainTexturing.html">TerrainTexturing</a></li><li><a href="api-TextureProfile.html">TextureProfile</a></li><li><a href="api-TextureRule.html">TextureRule</a></li><li><a href="api-HeightReference.html">HeightReference</a></li></ul></details></li><li><details open><summary>Areas</summary><ul><li><a href="api-Area.html">Area</a></li><li><a href="api-BlockedArea.html">BlockedArea</a></li><li><a href="api-AreaOfEffect.html" class="current" aria-current="page">AreaOfEffect</a><ul class="members"><li><a href="#Limit">Limit</a></li><li><a href="#Area">Area</a></li><li><a href="#Invert">Invert</a></li><li><a href="#Overlaps">Overlaps</a></li><li><a href="#FullyCovers">FullyCovers</a></li><li><a href="#Clone">Clone</a></li><li><a href="#Weight">Weight</a></li></ul></li><li><a href="api-AreaShape.html">AreaShape</a></li></ul></details></li></ul><h2>About</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="license.html">License</a></li><li><a href="third-party-notices.html">Third-party notices</a></li></ul></nav>
+  <main>
+    <article>
+<h1>AreaOfEffect</h1>
+<p class="namespace">Class in <code>FuahGames.LevelDesignerPro.Areas</code></p>
+<pre class="signature">public sealed class AreaOfEffect</pre>
+<p>Limits a terrain layer to part of the terrain, like a layer mask: the layer only has effect inside its
+<a href="#Area"><code>Area</code></a> (or, with <a href="#Invert"><code>Invert</code></a>, outside it), fading in and out across the area&#x27;s feather. A layer
+without a limit (the default) acts on the whole terrain, exactly as before. The area is in meters from the center
+of the terrain, like the blocked areas.</p>
+<div class="type-example"><h3>Example</h3><div class="code"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">ridges</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">Add</span><span class="o">&lt;</span><span class="n">RidgedNoiseLayer</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="n">ridges</span><span class="p">.</span><span class="n">AreaOfEffect</span><span class="p">.</span><span class="n">Limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="n">ridges</span><span class="p">.</span><span class="n">AreaOfEffect</span><span class="p">.</span><span class="n">Area</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Area</span><span class="p">.</span><span class="n">Circle</span><span class="p">(</span><span class="n">Vector2</span><span class="p">.</span><span class="n">zero</span><span class="p">,</span><span class="w"> </span><span class="mf">200f</span><span class="p">,</span><span class="w"> </span><span class="mf">80f</span><span class="p">);</span>
+</code></pre></div></div>
+<section class="member"><div class="about"><h2 id="Limit">Limit <small>property</small></h2><div class="overload" data-member="Limit" data-params=""><pre class="signature">bool Limit { get; set; }</pre><p>Whether the layer is limited to <a href="#Area"><code>Area</code></a>. Off: it acts on the whole terrain.</p></div></div></section>
+<section class="member"><div class="about"><h2 id="Area">Area <small>property</small></h2><div class="overload" data-member="Area" data-params=""><pre class="signature">Area Area { get; set; }</pre><p>Where the layer has effect: inside the shape, fading out over its feather.</p></div></div></section>
+<section class="member"><div class="about"><h2 id="Invert">Invert <small>property</small></h2><div class="overload" data-member="Invert" data-params=""><pre class="signature">bool Invert { get; set; }</pre><p>Whether the layer acts outside the area instead of inside it.</p></div></div></section>
+<section class="member"><div class="about"><h2 id="Overlaps">Overlaps <small>method</small></h2><div class="overload" data-member="Overlaps" data-params="other"><pre class="signature">bool Overlaps(
+    AreaOfEffect other)</pre><p>Whether this layer and <code>other</code> can have effect in the same place (a conservative test with boxes,
+the feather included): true when either acts on the whole terrain or is inverted. Used to warn about layers that
+have nothing to work on.</p><h3>Parameters</h3><dl><dt><strong>other</strong> <code><a href="api-AreaOfEffect.html">AreaOfEffect</a></code></dt><dd>The other area of effect.</dd></dl><h3>Returns</h3><dl><dt><code>bool</code></dt><dd>True when the two can overlap.</dd></dl></div></div></section>
+<section class="member"><div class="about"><h2 id="FullyCovers">FullyCovers <small>method</small></h2><div class="overload" data-member="FullyCovers" data-params="offset,reach"><pre class="signature">bool FullyCovers(
+    Vector2 offset,
+    float reach)</pre><p>Whether a disc of <code>reach</code> meters around <code>offset</code> (meters from the terrain&#x27;s center)
+lies entirely where the layer has full effect: within the shape, or with Invert beyond the feather. Always true when
+the layer isn&#x27;t limited. The layers that plan islands use it to keep them whole.</p><h3>Parameters</h3><dl><dt><strong>offset</strong> <code>Vector2</code></dt><dd>Center of the disc, in meters from the center of the terrain.</dd><dt><strong>reach</strong> <code>float</code></dt><dd>Radius of the disc, in meters.</dd></dl><h3>Returns</h3><dl><dt><code>bool</code></dt><dd>True when the whole disc gets the layer&#x27;s full effect.</dd></dl></div></div></section>
+<section class="member"><div class="about"><h2 id="Clone">Clone <small>method</small></h2><div class="overload" data-member="Clone" data-params=""><pre class="signature">AreaOfEffect Clone()</pre><p>A copy sharing nothing with this one.</p><h3>Returns</h3><dl><dt><code><a href="api-AreaOfEffect.html">AreaOfEffect</a></code></dt><dd>The copy.</dd></dl></div></div></section>
+<section class="member"><div class="about"><h2 id="Weight">Weight <small>method</small></h2><div class="overload" data-member="Weight" data-params="offset"><pre class="signature">float Weight(
+    Vector2 offset)</pre><p>How much of the layer applies at <code>offset</code> (meters from the center of the terrain), from 0 to 1:
+1 everywhere when the layer isn&#x27;t limited, otherwise the area&#x27;s influence (or one minus it when inverted).</p><h3>Parameters</h3><dl><dt><strong>offset</strong> <code>Vector2</code></dt><dd>A position in meters from the center of the terrain.</dd></dl><h3>Returns</h3><dl><dt><code>float</code></dt><dd>The weight, from 0 to 1.</dd></dl></div></div></section>
+    </article>
+    <div class="pager"><a class="previous" href="api-BlockedArea.html"><span>Previous</span>BlockedArea</a><a class="next" href="api-AreaShape.html"><span>Next</span>AreaShape</a></div>
+  </main>
+  
+</div>
+</body>
+</html>

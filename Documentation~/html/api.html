@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All types - FUAH Games Level Designer PRO</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="api">
+<header>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="FUAH Games" width="44" height="44">
+    <span><strong>Level Designer PRO</strong><small>Procedural environments for Unity</small></span>
+  </a>
+</header>
+<div class="layout">
+  <nav aria-label="Pages"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li></ul><h2>Placing prefabs</h2><ul><li><a href="placement.html">Prefab placement</a></li><li><a href="palettes.html">Prefab palettes</a></li></ul><h2>Shaping the ground</h2><ul><li><a href="terrain.html">Terrain generation</a></li><li><a href="erosion.html">Erosion</a></li><li><a href="rivers.html">Rivers</a></li><li><a href="custom-layers.html">Custom layers</a></li><li><a href="textures.html">Texture painting</a></li></ul><h2>Across features</h2><ul><li><a href="areas.html">Areas</a></li><li><a href="seeds.html">Seeds</a></li><li><a href="scripting.html">Scripting</a></li></ul><h2>API reference</h2><ul><li><a href="api.html" class="current" aria-current="page">All types</a></li><li><details><summary>Core</summary><ul><li><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></li><li><a href="api-RandomSettings.html">RandomSettings</a></li><li><a href="api-GenerationScope.html">GenerationScope</a></li><li><a href="api-SeededRandom.html">SeededRandom</a></li><li><a href="api-LevelDesignerPro.html">LevelDesignerPro</a></li></ul></details></li><li><details><summary>Placement</summary><ul><li><a href="api-ObjectPlacement.html">ObjectPlacement</a></li><li><a href="api-PrefabPalette.html">PrefabPalette</a></li><li><a href="api-PaletteEntry.html">PaletteEntry</a></li><li><a href="api-PrefabGenerationSettings.html">PrefabGenerationSettings</a></li><li><a href="api-IObjectSpawner.html">IObjectSpawner</a></li><li><a href="api-PoissonDisc.html">PoissonDisc</a></li><li><a href="api-DensityNoise.html">DensityNoise</a></li><li><a href="api-PlacementMode.html">PlacementMode</a></li><li><a href="api-SingleModePick.html">SingleModePick</a></li><li><a href="api-AreaDistribution.html">AreaDistribution</a></li><li><a href="api-EntryAlignment.html">EntryAlignment</a></li><li><a href="api-TiltFallback.html">TiltFallback</a></li></ul></details></li><li><details><summary>Terrain</summary><ul><li><a href="api-TerrainGeneration.html">TerrainGeneration</a></li><li><a href="api-TerrainProfile.html">TerrainProfile</a></li><li><a href="api-HeightLayer.html">HeightLayer</a></li><li><a href="api-HeightContext.html">HeightContext</a></li><li><a href="api-NoiseLayer.html">NoiseLayer</a></li><li><a href="api-RidgedNoiseLayer.html">RidgedNoiseLayer</a></li><li><a href="api-IslandMaskLayer.html">IslandMaskLayer</a></li><li><a href="api-ArchipelagoMaskLayer.html">ArchipelagoMaskLayer</a></li><li><a href="api-HydraulicErosionLayer.html">HydraulicErosionLayer</a></li><li><a href="api-HydraulicErosionAdvanced.html">HydraulicErosionAdvanced</a></li><li><a href="api-ThermalErosionLayer.html">ThermalErosionLayer</a></li><li><a href="api-RiverLayer.html">RiverLayer</a></li><li><a href="api-Island.html">Island</a></li><li><a href="api-River.html">River</a></li><li><a href="api-Lake.html">Lake</a></li><li><a href="api-GradientNoise.html">GradientNoise</a></li><li><a href="api-TerrainTemplate.html">TerrainTemplate</a></li><li><a href="api-TemplateMode.html">TemplateMode</a></li><li><a href="api-NoiseCombine.html">NoiseCombine</a></li><li><a href="api-IslandShape.html">IslandShape</a></li><li><a href="api-RiverEnd.html">RiverEnd</a></li><li><a href="api-ExecutionMode.html">ExecutionMode</a></li></ul></details></li><li><details><summary>Textures</summary><ul><li><a href="api-TerrainTexturing.html">TerrainTexturing</a></li><li><a href="api-TextureProfile.html">TextureProfile</a></li><li><a href="api-TextureRule.html">TextureRule</a></li><li><a href="api-HeightReference.html">HeightReference</a></li></ul></details></li><li><details><summary>Areas</summary><ul><li><a href="api-Area.html">Area</a></li><li><a href="api-BlockedArea.html">BlockedArea</a></li><li><a href="api-AreaOfEffect.html">AreaOfEffect</a></li><li><a href="api-AreaShape.html">AreaShape</a></li></ul></details></li></ul><h2>About</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="license.html">License</a></li><li><a href="third-party-notices.html">Third-party notices</a></li></ul></nav>
+  <main>
+    <article>
+<h1>API reference</h1>
+<p>Every public type of the package. New to the code API? Start with the <a href="scripting.html">scripting guide</a>.</p>
+<h2 id="core">Core</h2><div class="table"><table><tbody>
+<tr><td><a href="api-LevelDesignerEngine.html"><code>LevelDesignerEngine</code></a></td><td>class</td><td>Scene entry point for Level Designer PRO.</td></tr>
+<tr><td><a href="api-RandomSettings.html"><code>RandomSettings</code></a></td><td>class</td><td>The engine&#x27;s random seed, shared by every generation feature.</td></tr>
+<tr><td><a href="api-GenerationScope.html"><code>GenerationScope</code></a></td><td>class</td><td>Groups several generation calls into one generation, for building a whole level from code.</td></tr>
+<tr><td><a href="api-SeededRandom.html"><code>SeededRandom</code></a></td><td>class</td><td>Deterministic random number generator (PCG32): the same seed gives the same sequence on every
+platform and Unity version, unlike <code>UnityEngine.Random</code> (global state) or
+<code>System.Random</code> (implementation may differ between runtimes).</td></tr>
+<tr><td><a href="api-LevelDesignerPro.html"><code>LevelDesignerPro</code></a></td><td>class</td><td>General information about the package.</td></tr>
+</tbody></table></div>
+<h2 id="placement">Placement</h2><div class="table"><table><tbody>
+<tr><td><a href="api-ObjectPlacement.html"><code>ObjectPlacement</code></a></td><td>class</td><td>Code API for placing objects.</td></tr>
+<tr><td><a href="api-PrefabPalette.html"><code>PrefabPalette</code></a></td><td>class</td><td>A reusable set of prefabs to place.</td></tr>
+<tr><td><a href="api-PaletteEntry.html"><code>PaletteEntry</code></a></td><td>class</td><td>A prefab in a <a href="api-PrefabPalette.html"><code>PrefabPalette</code></a>, with its weight in random picks and optional
+overrides of the engine&#x27;s <a href="api-PrefabGenerationSettings.html"><code>PrefabGenerationSettings</code></a>.</td></tr>
+<tr><td><a href="api-PrefabGenerationSettings.html"><code>PrefabGenerationSettings</code></a></td><td>class</td><td>Options for prefab generation, stored on the <a href="api-LevelDesignerEngine.html"><code>LevelDesignerEngine</code></a> and shared by
+the Editor placement tool and the <a href="api-ObjectPlacement.html"><code>ObjectPlacement</code></a> code API.</td></tr>
+<tr><td><a href="api-IObjectSpawner.html"><code>IObjectSpawner</code></a></td><td>interface</td><td>Creates instances of a prefab.</td></tr>
+<tr><td><a href="api-PoissonDisc.html"><code>PoissonDisc</code></a></td><td>class</td><td>Poisson disc sampling: random points that are never closer than a minimum distance to each other,
+so they look evenly spread without forming a grid or clumping.</td></tr>
+<tr><td><a href="api-DensityNoise.html"><code>DensityNoise</code></a></td><td>class</td><td>World-space Perlin noise that decides where Area mode places instances, giving natural patches and clearings.</td></tr>
+<tr><td><a href="api-PlacementMode.html"><code>PlacementMode</code></a></td><td>enum</td><td>How a placement click (or a call to <a href="api-ObjectPlacement.html#Generate"><code>ObjectPlacement.Generate</code></a>) creates instances.</td></tr>
+<tr><td><a href="api-SingleModePick.html"><code>SingleModePick</code></a></td><td>enum</td><td>Which palette entry Single mode places.</td></tr>
+<tr><td><a href="api-AreaDistribution.html"><code>AreaDistribution</code></a></td><td>enum</td><td>How Area mode spreads its instances over the disc.</td></tr>
+<tr><td><a href="api-EntryAlignment.html"><code>EntryAlignment</code></a></td><td>enum</td><td>How a <a href="api-PaletteEntry.html"><code>PaletteEntry</code></a> orients its instances on the surface.</td></tr>
+<tr><td><a href="api-TiltFallback.html"><code>TiltFallback</code></a></td><td>enum</td><td>What an instance that follows the ground does on a surface steeper than its Max Tilt (the angle between the
+surface normal and world up).</td></tr>
+</tbody></table></div>
+<h2 id="terrain">Terrain</h2><div class="table"><table><tbody>
+<tr><td><a href="api-TerrainGeneration.html"><code>TerrainGeneration</code></a></td><td>class</td><td>Code API for generating terrain.</td></tr>
+<tr><td><a href="api-TerrainProfile.html"><code>TerrainProfile</code></a></td><td>class</td><td>A reusable description of a terrain: an ordered stack of <a href="api-HeightLayer.html"><code>HeightLayer</code></a>s plus the sea level.</td></tr>
+<tr><td><a href="api-HeightLayer.html"><code>HeightLayer</code></a></td><td>class</td><td>One step of a <a href="api-TerrainProfile.html"><code>TerrainProfile</code></a>.</td></tr>
+<tr><td><a href="api-HeightContext.html"><code>HeightContext</code></a></td><td>class</td><td>What a <a href="api-HeightLayer.html"><code>HeightLayer</code></a> needs to know about the terrain it is shaping: the heightmap resolution, the
+terrain&#x27;s world size and the profile&#x27;s sea level.</td></tr>
+<tr><td><a href="api-NoiseLayer.html"><code>NoiseLayer</code></a></td><td>class</td><td>Fractal noise (fBm): rolling hills.</td></tr>
+<tr><td><a href="api-RidgedNoiseLayer.html"><code>RidgedNoiseLayer</code></a></td><td>class</td><td>Ridged fractal noise: sharp crests, for mountain ranges.</td></tr>
+<tr><td><a href="api-IslandMaskLayer.html"><code>IslandMaskLayer</code></a></td><td>class</td><td>Fades the terrain down to its <code>BaseHeight</code> toward its edges, leaving an island (or a plateau).</td></tr>
+<tr><td><a href="api-ArchipelagoMaskLayer.html"><code>ArchipelagoMaskLayer</code></a></td><td>class</td><td>Leaves several separate islands</td></tr>
+<tr><td><a href="api-HydraulicErosionLayer.html"><code>HydraulicErosionLayer</code></a></td><td>class</td><td>Droplet-based hydraulic erosion (after Beyer and Lague): a droplet is dropped at a random point, rolls downhill,
+picks up sediment where it runs fast down steep ground, and deposits it where it slows down.</td></tr>
+<tr><td><a href="api-HydraulicErosionAdvanced.html"><code>HydraulicErosionAdvanced</code></a></td><td>class</td><td>The less common settings of <a href="api-HydraulicErosionLayer.html"><code>HydraulicErosionLayer</code></a>, which have good defaults.</td></tr>
+<tr><td><a href="api-ThermalErosionLayer.html"><code>ThermalErosionLayer</code></a></td><td>class</td><td>Thermal erosion (talus slides): ground steeper than the <code>TalusAngle</code> crumbles, and the material slides
+down to the lower neighbours, so cliffs soften into scree slopes and sharp peaks round off.</td></tr>
+<tr><td><a href="api-RiverLayer.html"><code>RiverLayer</code></a></td><td>class</td><td>Carves rivers into the ground below it: sources are picked at random on the high ground, each river follows the
+steepest way down until it reaches the <code>RiverMouthHeight</code>, the edge of the terrain or another river, or
+ends in a lake where it runs into a basin with no way out.</td></tr>
+<tr><td><a href="api-Island.html"><code>Island</code></a></td><td>struct</td><td>One island of an <a href="api-ArchipelagoMaskLayer.html"><code>ArchipelagoMaskLayer</code></a>, in terrain coordinates: the terrain spans -1 to 1 on each axis,
+so (0, 0) is its centre and 1 is its edge.</td></tr>
+<tr><td><a href="api-River.html"><code>River</code></a></td><td>struct</td><td>A river after a <a href="api-RiverLayer.html"><code>RiverLayer</code></a> generation.</td></tr>
+<tr><td><a href="api-Lake.html"><code>Lake</code></a></td><td>struct</td><td>A basin where a river ended: a place for water, reeds or a water plane.</td></tr>
+<tr><td><a href="api-GradientNoise.html"><code>GradientNoise</code></a></td><td>class</td><td>Seeded 2D gradient (Perlin) noise.</td></tr>
+<tr><td><a href="api-TerrainTemplate.html"><code>TerrainTemplate</code></a></td><td>enum</td><td>Ready-made layer stacks to start a <a href="api-TerrainProfile.html"><code>TerrainProfile</code></a> from.</td></tr>
+<tr><td><a href="api-TemplateMode.html"><code>TemplateMode</code></a></td><td>enum</td><td>What <a href="api-TerrainProfile.html#ApplyTemplate"><code>TerrainProfile.ApplyTemplate</code></a> does with the layers already in the profile.</td></tr>
+<tr><td><a href="api-NoiseCombine.html"><code>NoiseCombine</code></a></td><td>enum</td><td>How a noise layer merges with the heights below it.</td></tr>
+<tr><td><a href="api-IslandShape.html"><code>IslandShape</code></a></td><td>enum</td><td>Shape of the land an <a href="api-IslandMaskLayer.html"><code>IslandMaskLayer</code></a> keeps.</td></tr>
+<tr><td><a href="api-RiverEnd.html"><code>RiverEnd</code></a></td><td>enum</td><td>How a river ended.</td></tr>
+<tr><td><a href="api-ExecutionMode.html"><code>ExecutionMode</code></a></td><td>enum</td><td>How terrain generation and texture painting run their per-cell loops.</td></tr>
+</tbody></table></div>
+<h2 id="textures">Textures</h2><div class="table"><table><tbody>
+<tr><td><a href="api-TerrainTexturing.html"><code>TerrainTexturing</code></a></td><td>class</td><td>Code API for painting a terrain&#x27;s textures from a <a href="api-TextureProfile.html"><code>TextureProfile</code></a>.</td></tr>
+<tr><td><a href="api-TextureProfile.html"><code>TextureProfile</code></a></td><td>class</td><td>A reusable look for a terrain: a base <code>TerrainLayer</code> that covers everything and an ordered stack of
+<a href="api-TextureRule.html"><code>TextureRule</code></a>s painted over it.</td></tr>
+<tr><td><a href="api-TextureRule.html"><code>TextureRule</code></a></td><td>class</td><td>One step of a <a href="api-TextureProfile.html"><code>TextureProfile</code></a>: paints its <code>Layer</code> where the ground is inside the height and
+slope ranges, optionally broken up by noise.</td></tr>
+<tr><td><a href="api-HeightReference.html"><code>HeightReference</code></a></td><td>enum</td><td>What a <a href="api-TextureRule.html"><code>TextureRule</code></a>&#x27;s height range is measured from.</td></tr>
+</tbody></table></div>
+<h2 id="areas">Areas</h2><div class="table"><table><tbody>
+<tr><td><a href="api-Area.html"><code>Area</code></a></td><td>class</td><td>A circle or a rectangle on the ground, with a soft edge.</td></tr>
+<tr><td><a href="api-BlockedArea.html"><code>BlockedArea</code></a></td><td>class</td><td>A part of the level that must stay clear: the terrain inside is flattened to <code>Height</code> (with the area&#x27;s soft
+edge), and no islands, river paths or prefabs are placed there.</td></tr>
+<tr><td><a href="api-AreaOfEffect.html"><code>AreaOfEffect</code></a></td><td>class</td><td>Limits a terrain layer to part of the terrain, like a layer mask: the layer only has effect inside its
+<a href="api-Area.html"><code>Area</code></a> (or, with <code>Invert</code>, outside it), fading in and out across the area&#x27;s feather.</td></tr>
+<tr><td><a href="api-AreaShape.html"><code>AreaShape</code></a></td><td>enum</td><td>The shape of an <a href="api-Area.html"><code>Area</code></a>.</td></tr>
+</tbody></table></div>
+    </article>
+    <div class="pager"><a class="previous" href="scripting.html"><span>Previous</span>Scripting</a><a class="next" href="api-LevelDesignerEngine.html"><span>Next</span>LevelDesignerEngine</a></div>
+  </main>
+  
+</div>
+</body>
+</html>

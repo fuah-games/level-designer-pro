@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erosion - FUAH Games Level Designer PRO</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+<header>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="FUAH Games" width="44" height="44">
+    <span><strong>Level Designer PRO</strong><small>Procedural environments for Unity</small></span>
+  </a>
+</header>
+<div class="layout">
+  <nav aria-label="Pages"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li></ul><h2>Placing prefabs</h2><ul><li><a href="placement.html">Prefab placement</a></li><li><a href="palettes.html">Prefab palettes</a></li></ul><h2>Shaping the ground</h2><ul><li><a href="terrain.html">Terrain generation</a></li><li><a href="erosion.html" class="current" aria-current="page">Erosion</a></li><li><a href="rivers.html">Rivers</a></li><li><a href="custom-layers.html">Custom layers</a></li><li><a href="textures.html">Texture painting</a></li></ul><h2>Across features</h2><ul><li><a href="areas.html">Areas</a></li><li><a href="seeds.html">Seeds</a></li><li><a href="scripting.html">Scripting</a></li></ul><h2>API reference</h2><ul><li><a href="api.html">All types</a></li><li><details><summary>Core</summary><ul><li><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></li><li><a href="api-RandomSettings.html">RandomSettings</a></li><li><a href="api-GenerationScope.html">GenerationScope</a></li><li><a href="api-SeededRandom.html">SeededRandom</a></li><li><a href="api-LevelDesignerPro.html">LevelDesignerPro</a></li></ul></details></li><li><details><summary>Placement</summary><ul><li><a href="api-ObjectPlacement.html">ObjectPlacement</a></li><li><a href="api-PrefabPalette.html">PrefabPalette</a></li><li><a href="api-PaletteEntry.html">PaletteEntry</a></li><li><a href="api-PrefabGenerationSettings.html">PrefabGenerationSettings</a></li><li><a href="api-IObjectSpawner.html">IObjectSpawner</a></li><li><a href="api-PoissonDisc.html">PoissonDisc</a></li><li><a href="api-DensityNoise.html">DensityNoise</a></li><li><a href="api-PlacementMode.html">PlacementMode</a></li><li><a href="api-SingleModePick.html">SingleModePick</a></li><li><a href="api-AreaDistribution.html">AreaDistribution</a></li><li><a href="api-EntryAlignment.html">EntryAlignment</a></li><li><a href="api-TiltFallback.html">TiltFallback</a></li></ul></details></li><li><details><summary>Terrain</summary><ul><li><a href="api-TerrainGeneration.html">TerrainGeneration</a></li><li><a href="api-TerrainProfile.html">TerrainProfile</a></li><li><a href="api-HeightLayer.html">HeightLayer</a></li><li><a href="api-HeightContext.html">HeightContext</a></li><li><a href="api-NoiseLayer.html">NoiseLayer</a></li><li><a href="api-RidgedNoiseLayer.html">RidgedNoiseLayer</a></li><li><a href="api-IslandMaskLayer.html">IslandMaskLayer</a></li><li><a href="api-ArchipelagoMaskLayer.html">ArchipelagoMaskLayer</a></li><li><a href="api-HydraulicErosionLayer.html">HydraulicErosionLayer</a></li><li><a href="api-HydraulicErosionAdvanced.html">HydraulicErosionAdvanced</a></li><li><a href="api-ThermalErosionLayer.html">ThermalErosionLayer</a></li><li><a href="api-RiverLayer.html">RiverLayer</a></li><li><a href="api-Island.html">Island</a></li><li><a href="api-River.html">River</a></li><li><a href="api-Lake.html">Lake</a></li><li><a href="api-GradientNoise.html">GradientNoise</a></li><li><a href="api-TerrainTemplate.html">TerrainTemplate</a></li><li><a href="api-TemplateMode.html">TemplateMode</a></li><li><a href="api-NoiseCombine.html">NoiseCombine</a></li><li><a href="api-IslandShape.html">IslandShape</a></li><li><a href="api-RiverEnd.html">RiverEnd</a></li><li><a href="api-ExecutionMode.html">ExecutionMode</a></li></ul></details></li><li><details><summary>Textures</summary><ul><li><a href="api-TerrainTexturing.html">TerrainTexturing</a></li><li><a href="api-TextureProfile.html">TextureProfile</a></li><li><a href="api-TextureRule.html">TextureRule</a></li><li><a href="api-HeightReference.html">HeightReference</a></li></ul></details></li><li><details><summary>Areas</summary><ul><li><a href="api-Area.html">Area</a></li><li><a href="api-BlockedArea.html">BlockedArea</a></li><li><a href="api-AreaOfEffect.html">AreaOfEffect</a></li><li><a href="api-AreaShape.html">AreaShape</a></li></ul></details></li></ul><h2>About</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="license.html">License</a></li><li><a href="third-party-notices.html">Third-party notices</a></li></ul></nav>
+  <main>
+    <article>
+<h1 id="erosion">Erosion</h1>
+<p>Two height layers make terrain look weathered: <strong>Hydraulic Erosion</strong> (water carving valleys) and <strong>Thermal Erosion</strong>
+(steep ground crumbling). Both are <code>HeightLayer</code>s in a <code>TerrainProfile</code>, run in the order of the layer stack, take the
+engine's seed, and have a managed reference implementation and a Burst (jobs) implementation. Neither uses the sea
+level: changing it never changes the eroded terrain.</p>
+<p>Put them after the layers that make the ground (Noise, Ridged Noise) and before the masks (Island Mask, Archipelago
+Mask), so the masks keep a clean coast. The Island, Archipelago, Mountains and Hills templates already include
+Hydraulic Erosion in that position. An erosion layer with nothing above it that adds height shows a warning in the
+Inspector, because the terrain starts flat and there is nothing to erode.</p>
+<h2 id="hydraulic-erosion">Hydraulic Erosion</h2>
+<h3 id="the-concept-droplets">The concept: droplets</h3>
+<p>The layer simulates rain. A <strong>droplet</strong> is one imaginary raindrop, and the layer drops thousands of them on the
+terrain one after another (method after Beyer, and the implementation popularized by Sebastian Lague). Each droplet:</p>
+<ol>
+<li><strong>Lands</strong> at a random position. The positions come from the seed, so the same seed gives the same rain.</li>
+<li><strong>Rolls downhill</strong>, following the slope of the ground. Some inertia keeps it from turning sharply.</li>
+<li><strong>Picks up sediment</strong> while it moves fast down steep ground. This lowers the ground and carves channels.</li>
+<li><strong>Drops sediment</strong> when it slows down (flat ground, or going uphill). This fills hollows and raises valley floors.</li>
+<li><strong>Dies</strong> after <code>Lifetime</code> steps, when it leaves the map, or when it can't move. Its water evaporates a little at
+   every step, so it carries less as it goes.</li>
+</ol>
+<p>One droplet changes almost nothing. Thousands together carve gullies and valleys, because streams keep following and
+deepening the same low paths, and deposition smooths the valley floors.</p>
+<p>The sediment a droplet can carry (its <em>capacity</em>) grows with its speed, its water and the steepness of the slope it is
+on. A droplet carrying more than its capacity deposits the surplus; one carrying less picks up more. Going uphill, it
+fills the hollow it is in up to the new height.</p>
+<p>Heights are processed in <strong>cell units</strong> (height in meters divided by the size of one heightmap cell), so slopes are
+real slopes and a taller terrain erodes more. Speed follows physics (downhill speeds a droplet up, uphill slows it
+down).</p>
+<h3 id="options">Options</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Range</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Droplets</strong> (<code>DropletsPer1000Cells</code>)</td>
+<td>200</td>
+<td>0 and up</td>
+<td>How much rain, per 1000 heightmap cells. It is a density, so a bigger heightmap gets proportionally more droplets and looks alike. More droplets erode more and take longer. The Inspector shows the total (513 x 513 gives 52,634 droplets).</td>
+</tr>
+<tr>
+<td><strong>Erosion</strong></td>
+<td>0.3</td>
+<td>0 - 1</td>
+<td>How quickly droplets pick up sediment from the ground.</td>
+</tr>
+<tr>
+<td><strong>Deposition</strong></td>
+<td>0.3</td>
+<td>0 - 1</td>
+<td>How quickly droplets drop the sediment they carry above their capacity.</td>
+</tr>
+<tr>
+<td><strong>Evaporation</strong></td>
+<td>0.01</td>
+<td>0 - 0.5</td>
+<td>How much of a droplet's water evaporates each step. Higher values give shorter, weaker streams.</td>
+</tr>
+<tr>
+<td><strong>Lifetime</strong></td>
+<td>30</td>
+<td>1 and up</td>
+<td>How many steps a droplet rolls before it disappears. Higher values give longer channels.</td>
+</tr>
+<tr>
+<td><strong>Strength</strong> (every layer)</td>
+<td>1</td>
+<td>0 - 1</td>
+<td>Blend between the original ground (0) and the fully eroded ground (1).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Advanced</strong> (a foldout in the Inspector, good defaults):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Range</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inertia</strong></td>
+<td>0.05</td>
+<td>0 - 0.95</td>
+<td>How much a droplet keeps its heading instead of turning downhill. 0 follows the slope exactly; higher values make straighter, wider channels.</td>
+</tr>
+<tr>
+<td><strong>Capacity</strong></td>
+<td>4</td>
+<td>0.1 and up</td>
+<td>How much sediment a droplet can carry relative to its speed, water and the slope. Higher values carve deeper channels before depositing.</td>
+</tr>
+<tr>
+<td><strong>Min Slope</strong></td>
+<td>0.01</td>
+<td>0 and up</td>
+<td>The least slope that still counts for capacity, so droplets on flat ground still pick up a little.</td>
+</tr>
+<tr>
+<td><strong>Gravity</strong></td>
+<td>4</td>
+<td>0 and up</td>
+<td>How fast droplets speed up going downhill and slow down going uphill.</td>
+</tr>
+<tr>
+<td><strong>Brush Radius</strong></td>
+<td>3</td>
+<td>1 - 8 cells</td>
+<td>Radius of the area a droplet erodes around itself. Larger values give smoother, wider valleys.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="execution-and-results">Execution and results</h3>
+<ul>
+<li>Droplets run one after another, because each one changes the ground the next ones roll over. The Burst version is a
+  single-threaded job.</li>
+<li>Erosion is <strong>chaotic</strong>. Burst and managed code round numbers very slightly differently, and thousands of droplets
+  amplify it. The two modes produce the <strong>same kind of terrain</strong> but <strong>not identical heights</strong>. Each mode always gives the
+  same result for the same seed, and layers below erosion use the same random numbers in both.</li>
+<li>On a 513 x 513 terrain, erosion takes about 320 ms managed and 150 ms with Burst on the development machine, measured in
+  the Editor.</li>
+</ul>
+<h2 id="thermal-erosion">Thermal Erosion</h2>
+<p>Ground steeper than the <strong>Talus Angle</strong> crumbles, and the material slides down to the lower neighbours, so cliffs soften
+into scree slopes and sharp peaks round off. It only limits how steep the ground can be; it does not carve valleys (use
+Hydraulic Erosion for that).</p>
+<p>Each pass, every cell decides how much to send to each lower neighbour (eight directions, diagonals count a longer
+distance): only down slopes steeper than the talus, split in proportion to how far past it each one is, and never more
+than half of the biggest excess in total. Then every cell adds what it receives. Nothing is written while it is read,
+so cells are independent and run in parallel. Material is moved, not lost (the total height is conserved, except where
+clamped to the 0-1 range).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Range</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Talus Angle</strong></td>
+<td>35</td>
+<td>1 - 89 degrees</td>
+<td>The steepest slope, in degrees from flat, the ground keeps. Lower values give gentler terrain.</td>
+</tr>
+<tr>
+<td><strong>Iterations</strong></td>
+<td>50</td>
+<td>1 - 500</td>
+<td>Passes of sliding. Material moves one cell per pass, so large steep terrain needs many. More passes settle the slopes closer to the Talus Angle.</td>
+</tr>
+<tr>
+<td><strong>Strength</strong> (every layer)</td>
+<td>1</td>
+<td>0 - 1</td>
+<td>Blend between the original and the settled ground.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Because material moves one cell per pass, a steep terrain settles gradually. In one test, a 62 degree slope on a 129 x 129
+heightmap with a 20 degree Talus Angle was still at about 40 degrees after 60 passes and 25 degrees after 200.</p>
+<h2 id="from-code">From code</h2>
+<div class="code"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TerrainProfile</span><span class="p">.</span><span class="n">Create</span><span class="p">(</span><span class="n">TerrainTemplate</span><span class="p">.</span><span class="n">Hills</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">erosion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">Add</span><span class="o">&lt;</span><span class="n">HydraulicErosionLayer</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="n">erosion</span><span class="p">.</span><span class="n">DropletsPer1000Cells</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">300f</span><span class="p">;</span>
+<span class="n">erosion</span><span class="p">.</span><span class="n">Advanced</span><span class="p">.</span><span class="n">BrushRadius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="n">profile</span><span class="p">.</span><span class="n">Add</span><span class="o">&lt;</span><span class="n">ThermalErosionLayer</span><span class="o">&gt;</span><span class="p">().</span><span class="n">TalusAngle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">30f</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">droplets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">erosion</span><span class="p">.</span><span class="n">DropletCount</span><span class="p">(</span><span class="mi">513</span><span class="p">);</span><span class="w">                                     </span><span class="c1">// for example, to show the cost</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">heights</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TerrainGeneration</span><span class="p">.</span><span class="n">GenerateHeights</span><span class="p">(</span><span class="n">profile</span><span class="p">,</span><span class="w"> </span><span class="mi">513</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">random</span><span class="p">,</span><span class="w"> </span><span class="n">ExecutionMode</span><span class="p">.</span><span class="n">Burst</span><span class="p">);</span>
+</code></pre></div>
+    </article>
+    <div class="pager"><a class="previous" href="terrain.html"><span>Previous</span>Terrain generation</a><a class="next" href="rivers.html"><span>Next</span>Rivers</a></div>
+  </main>
+  <aside class="toc"><h2>On this page</h2><ul><li><a href="#hydraulic-erosion">Hydraulic Erosion</a><ul><li><a href="#the-concept-droplets">The concept: droplets</a></li><li><a href="#options">Options</a></li><li><a href="#execution-and-results">Execution and results</a></li></ul></li><li><a href="#thermal-erosion">Thermal Erosion</a></li><li><a href="#from-code">From code</a></li></ul></aside>
+</div>
+</body>
+</html>

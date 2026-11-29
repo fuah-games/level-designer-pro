@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DensityNoise - FUAH Games Level Designer PRO</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="api">
+<header>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="FUAH Games" width="44" height="44">
+    <span><strong>Level Designer PRO</strong><small>Procedural environments for Unity</small></span>
+  </a>
+</header>
+<div class="layout">
+  <nav aria-label="Pages"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li></ul><h2>Placing prefabs</h2><ul><li><a href="placement.html">Prefab placement</a></li><li><a href="palettes.html">Prefab palettes</a></li></ul><h2>Shaping the ground</h2><ul><li><a href="terrain.html">Terrain generation</a></li><li><a href="erosion.html">Erosion</a></li><li><a href="rivers.html">Rivers</a></li><li><a href="custom-layers.html">Custom layers</a></li><li><a href="textures.html">Texture painting</a></li></ul><h2>Across features</h2><ul><li><a href="areas.html">Areas</a></li><li><a href="seeds.html">Seeds</a></li><li><a href="scripting.html">Scripting</a></li></ul><h2>API reference</h2><ul><li><a href="api.html">All types</a></li><li><details><summary>Core</summary><ul><li><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></li><li><a href="api-RandomSettings.html">RandomSettings</a></li><li><a href="api-GenerationScope.html">GenerationScope</a></li><li><a href="api-SeededRandom.html">SeededRandom</a></li><li><a href="api-LevelDesignerPro.html">LevelDesignerPro</a></li></ul></details></li><li><details open><summary>Placement</summary><ul><li><a href="api-ObjectPlacement.html">ObjectPlacement</a></li><li><a href="api-PrefabPalette.html">PrefabPalette</a></li><li><a href="api-PaletteEntry.html">PaletteEntry</a></li><li><a href="api-PrefabGenerationSettings.html">PrefabGenerationSettings</a></li><li><a href="api-IObjectSpawner.html">IObjectSpawner</a></li><li><a href="api-PoissonDisc.html">PoissonDisc</a></li><li><a href="api-DensityNoise.html" class="current" aria-current="page">DensityNoise</a><ul class="members"><li><a href="#EdgeSoftness">EdgeSoftness</a></li><li><a href="#Rank">Rank</a></li><li><a href="#KeepChance">KeepChance</a></li></ul></li><li><a href="api-PlacementMode.html">PlacementMode</a></li><li><a href="api-SingleModePick.html">SingleModePick</a></li><li><a href="api-AreaDistribution.html">AreaDistribution</a></li><li><a href="api-EntryAlignment.html">EntryAlignment</a></li><li><a href="api-TiltFallback.html">TiltFallback</a></li></ul></details></li><li><details><summary>Terrain</summary><ul><li><a href="api-TerrainGeneration.html">TerrainGeneration</a></li><li><a href="api-TerrainProfile.html">TerrainProfile</a></li><li><a href="api-HeightLayer.html">HeightLayer</a></li><li><a href="api-HeightContext.html">HeightContext</a></li><li><a href="api-NoiseLayer.html">NoiseLayer</a></li><li><a href="api-RidgedNoiseLayer.html">RidgedNoiseLayer</a></li><li><a href="api-IslandMaskLayer.html">IslandMaskLayer</a></li><li><a href="api-ArchipelagoMaskLayer.html">ArchipelagoMaskLayer</a></li><li><a href="api-HydraulicErosionLayer.html">HydraulicErosionLayer</a></li><li><a href="api-HydraulicErosionAdvanced.html">HydraulicErosionAdvanced</a></li><li><a href="api-ThermalErosionLayer.html">ThermalErosionLayer</a></li><li><a href="api-RiverLayer.html">RiverLayer</a></li><li><a href="api-Island.html">Island</a></li><li><a href="api-River.html">River</a></li><li><a href="api-Lake.html">Lake</a></li><li><a href="api-GradientNoise.html">GradientNoise</a></li><li><a href="api-TerrainTemplate.html">TerrainTemplate</a></li><li><a href="api-TemplateMode.html">TemplateMode</a></li><li><a href="api-NoiseCombine.html">NoiseCombine</a></li><li><a href="api-IslandShape.html">IslandShape</a></li><li><a href="api-RiverEnd.html">RiverEnd</a></li><li><a href="api-ExecutionMode.html">ExecutionMode</a></li></ul></details></li><li><details><summary>Textures</summary><ul><li><a href="api-TerrainTexturing.html">TerrainTexturing</a></li><li><a href="api-TextureProfile.html">TextureProfile</a></li><li><a href="api-TextureRule.html">TextureRule</a></li><li><a href="api-HeightReference.html">HeightReference</a></li></ul></details></li><li><details><summary>Areas</summary><ul><li><a href="api-Area.html">Area</a></li><li><a href="api-BlockedArea.html">BlockedArea</a></li><li><a href="api-AreaOfEffect.html">AreaOfEffect</a></li><li><a href="api-AreaShape.html">AreaShape</a></li></ul></details></li></ul><h2>About</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="license.html">License</a></li><li><a href="third-party-notices.html">Third-party notices</a></li></ul></nav>
+  <main>
+    <article>
+<h1>DensityNoise</h1>
+<p class="namespace">Class in <code>FuahGames.LevelDesignerPro.Placement</code></p>
+<pre class="signature">public static class DensityNoise</pre>
+<p>World-space Perlin noise that decides where Area mode places instances, giving natural patches and clearings.
+The pattern is fixed in the world and shifted by a seed, so the same seed always gives the same patches.</p>
+<p class="remarks">Raw Perlin values cluster around 0.5, so a plain threshold wouldn&#x27;t match the requested coverage. <a href="#Rank"><code>Rank</code></a>
+converts each value to its rank among typical noise values (a lookup table built once), which is close to uniform:
+keeping points whose rank is above <code>1 - coverage</code> covers about that fraction of the ground.</p>
+<section class="member"><div class="about"><h2 id="EdgeSoftness">EdgeSoftness <small>constant</small></h2><div class="overload" data-member="EdgeSoftness" data-params=""><pre class="signature">const float EdgeSoftness = 0.05f</pre><p>Half-width, in rank units, of the soft fade at the edge of each patch.</p></div></div></section>
+<section class="member"><div class="about"><h2 id="Rank">Rank <small>method</small></h2><div class="overload" data-member="Rank" data-params="position,scale,seed"><pre class="signature">static float Rank(
+    Vector3 position,
+    float scale,
+    int seed)</pre><p>The noise at a world position (X and Z), as a rank between 0 and 1 that is close to uniformly distributed.</p><h3>Parameters</h3><dl><dt><strong>position</strong> <code>Vector3</code></dt><dd>World position. Only X and Z are used.</dd><dt><strong>scale</strong> <code>float</code></dt><dd>Size of the patches, in world units.</dd><dt><strong>seed</strong> <code>int</code></dt><dd>Shifts the whole pattern; the same seed always gives the same pattern.</dd></dl><h3>Returns</h3><dl><dt><code>float</code></dt><dd>The rank, from 0 to 1.</dd></dl><h3>Throws</h3><dl><dt><code>ArgumentOutOfRangeException</code></dt><dd><code>scale</code> is 0 or less.</dd></dl></div></div></section>
+<section class="member"><div class="about"><h2 id="KeepChance">KeepChance <small>method</small></h2><div class="overload" data-member="KeepChance" data-params="position,scale,coverage,seed"><pre class="signature">static float KeepChance(
+    Vector3 position,
+    float scale,
+    float coverage,
+    int seed)</pre><p>The chance, from 0 to 1, that a point at <code>position</code> is kept with the given <code>coverage</code>:
+1 inside a patch, 0 in a clearing, and a soft fade between them.</p><h3>Parameters</h3><dl><dt><strong>position</strong> <code>Vector3</code></dt><dd>World position. Only X and Z are used.</dd><dt><strong>scale</strong> <code>float</code></dt><dd>Size of the patches, in world units.</dd><dt><strong>coverage</strong> <code>float</code></dt><dd>Share of the ground the patches cover, from 0 to 1.</dd><dt><strong>seed</strong> <code>int</code></dt><dd>Shifts the whole pattern.</dd></dl><h3>Returns</h3><dl><dt><code>float</code></dt><dd>The chance, from 0 to 1.</dd></dl><h3>Throws</h3><dl><dt><code>ArgumentOutOfRangeException</code></dt><dd><code>scale</code> is 0 or less, with a coverage between
+0 and 1.</dd></dl></div></div><div class="example"><div><h3>Example</h3><div class="code"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">chance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DensityNoise</span><span class="p">.</span><span class="n">KeepChance</span><span class="p">(</span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="p">,</span><span class="w"> </span><span class="mf">25f</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">,</span><span class="w"> </span><span class="n">engine</span><span class="p">.</span><span class="n">Randomness</span><span class="p">.</span><span class="n">Seed</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">chance</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">)</span>
+<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">&quot;Inside a patch&quot;</span><span class="p">);</span>
+</code></pre></div></div></div></section>
+    </article>
+    <div class="pager"><a class="previous" href="api-PoissonDisc.html"><span>Previous</span>PoissonDisc</a><a class="next" href="api-PlacementMode.html"><span>Next</span>PlacementMode</a></div>
+  </main>
+  
+</div>
+</body>
+</html>

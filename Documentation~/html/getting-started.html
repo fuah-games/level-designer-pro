@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started - FUAH Games Level Designer PRO</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+<header>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="FUAH Games" width="44" height="44">
+    <span><strong>Level Designer PRO</strong><small>Procedural environments for Unity</small></span>
+  </a>
+</header>
+<div class="layout">
+  <nav aria-label="Pages"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html" class="current" aria-current="page">Getting started</a></li></ul><h2>Placing prefabs</h2><ul><li><a href="placement.html">Prefab placement</a></li><li><a href="palettes.html">Prefab palettes</a></li></ul><h2>Shaping the ground</h2><ul><li><a href="terrain.html">Terrain generation</a></li><li><a href="erosion.html">Erosion</a></li><li><a href="rivers.html">Rivers</a></li><li><a href="custom-layers.html">Custom layers</a></li><li><a href="textures.html">Texture painting</a></li></ul><h2>Across features</h2><ul><li><a href="areas.html">Areas</a></li><li><a href="seeds.html">Seeds</a></li><li><a href="scripting.html">Scripting</a></li></ul><h2>API reference</h2><ul><li><a href="api.html">All types</a></li><li><details><summary>Core</summary><ul><li><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></li><li><a href="api-RandomSettings.html">RandomSettings</a></li><li><a href="api-GenerationScope.html">GenerationScope</a></li><li><a href="api-SeededRandom.html">SeededRandom</a></li><li><a href="api-LevelDesignerPro.html">LevelDesignerPro</a></li></ul></details></li><li><details><summary>Placement</summary><ul><li><a href="api-ObjectPlacement.html">ObjectPlacement</a></li><li><a href="api-PrefabPalette.html">PrefabPalette</a></li><li><a href="api-PaletteEntry.html">PaletteEntry</a></li><li><a href="api-PrefabGenerationSettings.html">PrefabGenerationSettings</a></li><li><a href="api-IObjectSpawner.html">IObjectSpawner</a></li><li><a href="api-PoissonDisc.html">PoissonDisc</a></li><li><a href="api-DensityNoise.html">DensityNoise</a></li><li><a href="api-PlacementMode.html">PlacementMode</a></li><li><a href="api-SingleModePick.html">SingleModePick</a></li><li><a href="api-AreaDistribution.html">AreaDistribution</a></li><li><a href="api-EntryAlignment.html">EntryAlignment</a></li><li><a href="api-TiltFallback.html">TiltFallback</a></li></ul></details></li><li><details><summary>Terrain</summary><ul><li><a href="api-TerrainGeneration.html">TerrainGeneration</a></li><li><a href="api-TerrainProfile.html">TerrainProfile</a></li><li><a href="api-HeightLayer.html">HeightLayer</a></li><li><a href="api-HeightContext.html">HeightContext</a></li><li><a href="api-NoiseLayer.html">NoiseLayer</a></li><li><a href="api-RidgedNoiseLayer.html">RidgedNoiseLayer</a></li><li><a href="api-IslandMaskLayer.html">IslandMaskLayer</a></li><li><a href="api-ArchipelagoMaskLayer.html">ArchipelagoMaskLayer</a></li><li><a href="api-HydraulicErosionLayer.html">HydraulicErosionLayer</a></li><li><a href="api-HydraulicErosionAdvanced.html">HydraulicErosionAdvanced</a></li><li><a href="api-ThermalErosionLayer.html">ThermalErosionLayer</a></li><li><a href="api-RiverLayer.html">RiverLayer</a></li><li><a href="api-Island.html">Island</a></li><li><a href="api-River.html">River</a></li><li><a href="api-Lake.html">Lake</a></li><li><a href="api-GradientNoise.html">GradientNoise</a></li><li><a href="api-TerrainTemplate.html">TerrainTemplate</a></li><li><a href="api-TemplateMode.html">TemplateMode</a></li><li><a href="api-NoiseCombine.html">NoiseCombine</a></li><li><a href="api-IslandShape.html">IslandShape</a></li><li><a href="api-RiverEnd.html">RiverEnd</a></li><li><a href="api-ExecutionMode.html">ExecutionMode</a></li></ul></details></li><li><details><summary>Textures</summary><ul><li><a href="api-TerrainTexturing.html">TerrainTexturing</a></li><li><a href="api-TextureProfile.html">TextureProfile</a></li><li><a href="api-TextureRule.html">TextureRule</a></li><li><a href="api-HeightReference.html">HeightReference</a></li></ul></details></li><li><details><summary>Areas</summary><ul><li><a href="api-Area.html">Area</a></li><li><a href="api-BlockedArea.html">BlockedArea</a></li><li><a href="api-AreaOfEffect.html">AreaOfEffect</a></li><li><a href="api-AreaShape.html">AreaShape</a></li></ul></details></li></ul><h2>About</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="license.html">License</a></li><li><a href="third-party-notices.html">Third-party notices</a></li></ul></nav>
+  <main>
+    <article>
+<h1 id="getting-started">Getting started</h1>
+<h2 id="install">Install</h2>
+<ol>
+<li>In Unity, open <strong>Window &gt; Package Manager</strong>.</li>
+<li>Click <strong>+</strong> and choose <strong>Install package from git URL</strong>.</li>
+<li>Enter the repository URL: <code>https://github.com/fuah-games/level-designer-pro.git</code></li>
+</ol>
+<p>Burst and Mathematics are installed with it. The package needs Unity 6000.0 or later.</p>
+<h2 id="samples">Samples</h2>
+<p>In <strong>Window &gt; Package Manager</strong>, select the package and open the <strong>Samples</strong> tab. Click <strong>Import</strong> on the ones you want;
+Unity copies them into your project's <code>Assets/Samples/</code> folder.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Sample</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Demo Scene</strong></td>
+<td>A finished island with water and textures. In play mode, <strong>New level</strong> builds another one and shows its seed.</td>
+</tr>
+<tr>
+<td><strong>Build a Level</strong></td>
+<td>A script that generates, paints and fills an archipelago from a single seed.</td>
+</tr>
+<tr>
+<td><strong>Scatter from Code</strong></td>
+<td>The shortest example of the placement API.</td>
+</tr>
+<tr>
+<td><strong>Custom Layer</strong></td>
+<td>A terrace layer, as an example of <a href="custom-layers.html">custom layers</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The scene samples use the Universal Render Pipeline; their materials appear pink in other render pipelines.</p>
+<h2 id="the-level-designer-engine">The Level Designer Engine</h2>
+<p>Everything starts from one component, the <strong>Level Designer Engine</strong>. Create it by right-clicking in the Hierarchy and
+choosing <strong>FUAH Level Designer Pro &gt; Level Designer Engine</strong>.</p>
+<p>The engine holds the settings of every feature, references the assets they use (palette, terrain, profiles) and is the
+parent of the prefabs it places.</p>
+<p><img alt="The engine Inspector: title bar and toolbar" src="../images/inspector-toolbar.png" /></p>
+<h2 id="the-inspector">The Inspector</h2>
+<p>The title bar shows the package version, with <strong>Docs</strong> and <strong>Changelog</strong> links. Under it, a toolbar switches between five
+sections:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What it does</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prefab Generation</strong></td>
+<td>Places prefabs on surfaces</td>
+<td><a href="placement.html">Prefab placement</a></td>
+</tr>
+<tr>
+<td><strong>Terrain Generation</strong></td>
+<td>Shapes a Unity Terrain</td>
+<td><a href="terrain.html">Terrain generation</a></td>
+</tr>
+<tr>
+<td><strong>Texture Painting</strong></td>
+<td>Paints the terrain's materials</td>
+<td><a href="textures.html">Texture painting</a></td>
+</tr>
+<tr>
+<td><strong>Blocked Areas</strong></td>
+<td>Keeps parts of the level clear</td>
+<td><a href="areas.html">Areas</a></td>
+</tr>
+<tr>
+<td><strong>Settings</strong></td>
+<td>Seed and performance, shared by the other sections</td>
+<td><a href="seeds.html">Seeds</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="settings">Settings</h3>
+<ul>
+<li><strong>Seed</strong> card: the seed, <strong>Fixed</strong> (every generation starts from this seed), <strong>New Seed</strong> (pick another random seed and
+  fix it) and <strong>Copy</strong> (put it on the clipboard).</li>
+<li><strong>Performance</strong> card: <strong>Execution</strong> chooses how terrain generation and texture painting run. <strong>Burst (jobs)</strong>, the
+  default, is much faster; <strong>Managed</strong> is plain C#. Prefab placement isn't affected.</li>
+</ul>
+<h2 id="a-first-level">A first level</h2>
+<h3 id="1-terrain">1. Terrain</h3>
+<ol>
+<li>Open <strong>Terrain Generation</strong>.</li>
+<li>Click <strong>New</strong> next to <strong>Terrain</strong> to create a 1000 x 200 x 1000 m terrain and its data asset, or assign one you have.</li>
+<li>Click <strong>New</strong> next to <strong>Profile</strong>. The new profile starts from the Island template.</li>
+<li>Click <strong>Generate Terrain</strong>.</li>
+</ol>
+<h3 id="2-textures">2. Textures</h3>
+<ol>
+<li>Open <strong>Texture Painting</strong>.</li>
+<li>Click <strong>New</strong> next to <strong>Profile</strong> and give it a <strong>Base Layer</strong> (a Unity Terrain Layer).</li>
+<li>Add rules with <strong>+</strong>, for example a rock layer with <strong>Min Slope</strong> 35.</li>
+<li>Click <strong>Paint Textures</strong>.</li>
+</ol>
+<h3 id="3-prefabs">3. Prefabs</h3>
+<ol>
+<li>Open <strong>Prefab Generation</strong>.</li>
+<li>Set <strong>Mode</strong> to <strong>Area</strong> under <strong>How to Place</strong>.</li>
+<li>Click <strong>New</strong> next to <strong>Palette</strong>, click <strong>+</strong> and choose a <strong>Prefab</strong> for the entry.</li>
+<li>Click <strong>Place in Scene</strong> and left-click on the terrain.</li>
+</ol>
+<p>To keep trees out of the water, set <strong>Min Height</strong> under <strong>Surface Filters</strong> to the sea level height shown in the Terrain
+Generation section.</p>
+<h3 id="4-repeat-a-result">4. Repeat a result</h3>
+<p>In <strong>Settings</strong>, tick <strong>Fixed</strong>: the same seed and settings now give the same result. See <a href="seeds.html">Seeds</a>.</p>
+<h2 id="starting-over">Starting over</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Where</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Clear Placed Objects</strong></td>
+<td>The engine component's context menu (the ⋮ button)</td>
+<td>Deletes every child of the engine</td>
+</tr>
+<tr>
+<td><strong>Reset Terrain</strong></td>
+<td>Terrain Generation, or the context menu</td>
+<td>Flattens the terrain to height 0</td>
+</tr>
+<tr>
+<td><strong>Reset Textures</strong></td>
+<td>Texture Painting</td>
+<td>Covers the terrain with the Base Layer only</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each one is a single Undo step.</p>
+    </article>
+    <div class="pager"><a class="previous" href="index.html"><span>Previous</span>Overview</a><a class="next" href="placement.html"><span>Next</span>Prefab placement</a></div>
+  </main>
+  <aside class="toc"><h2>On this page</h2><ul><li><a href="#install">Install</a></li><li><a href="#samples">Samples</a></li><li><a href="#the-level-designer-engine">The Level Designer Engine</a></li><li><a href="#the-inspector">The Inspector</a><ul><li><a href="#settings">Settings</a></li></ul></li><li><a href="#a-first-level">A first level</a><ul><li><a href="#1-terrain">1. Terrain</a></li><li><a href="#2-textures">2. Textures</a></li><li><a href="#3-prefabs">3. Prefabs</a></li><li><a href="#4-repeat-a-result">4. Repeat a result</a></li></ul></li><li><a href="#starting-over">Starting over</a></li></ul></aside>
+</div>
+</body>
+</html>

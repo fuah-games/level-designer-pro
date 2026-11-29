@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom layers - FUAH Games Level Designer PRO</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+<header>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="FUAH Games" width="44" height="44">
+    <span><strong>Level Designer PRO</strong><small>Procedural environments for Unity</small></span>
+  </a>
+</header>
+<div class="layout">
+  <nav aria-label="Pages"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li></ul><h2>Placing prefabs</h2><ul><li><a href="placement.html">Prefab placement</a></li><li><a href="palettes.html">Prefab palettes</a></li></ul><h2>Shaping the ground</h2><ul><li><a href="terrain.html">Terrain generation</a></li><li><a href="erosion.html">Erosion</a></li><li><a href="rivers.html">Rivers</a></li><li><a href="custom-layers.html" class="current" aria-current="page">Custom layers</a></li><li><a href="textures.html">Texture painting</a></li></ul><h2>Across features</h2><ul><li><a href="areas.html">Areas</a></li><li><a href="seeds.html">Seeds</a></li><li><a href="scripting.html">Scripting</a></li></ul><h2>API reference</h2><ul><li><a href="api.html">All types</a></li><li><details><summary>Core</summary><ul><li><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></li><li><a href="api-RandomSettings.html">RandomSettings</a></li><li><a href="api-GenerationScope.html">GenerationScope</a></li><li><a href="api-SeededRandom.html">SeededRandom</a></li><li><a href="api-LevelDesignerPro.html">LevelDesignerPro</a></li></ul></details></li><li><details><summary>Placement</summary><ul><li><a href="api-ObjectPlacement.html">ObjectPlacement</a></li><li><a href="api-PrefabPalette.html">PrefabPalette</a></li><li><a href="api-PaletteEntry.html">PaletteEntry</a></li><li><a href="api-PrefabGenerationSettings.html">PrefabGenerationSettings</a></li><li><a href="api-IObjectSpawner.html">IObjectSpawner</a></li><li><a href="api-PoissonDisc.html">PoissonDisc</a></li><li><a href="api-DensityNoise.html">DensityNoise</a></li><li><a href="api-PlacementMode.html">PlacementMode</a></li><li><a href="api-SingleModePick.html">SingleModePick</a></li><li><a href="api-AreaDistribution.html">AreaDistribution</a></li><li><a href="api-EntryAlignment.html">EntryAlignment</a></li><li><a href="api-TiltFallback.html">TiltFallback</a></li></ul></details></li><li><details><summary>Terrain</summary><ul><li><a href="api-TerrainGeneration.html">TerrainGeneration</a></li><li><a href="api-TerrainProfile.html">TerrainProfile</a></li><li><a href="api-HeightLayer.html">HeightLayer</a></li><li><a href="api-HeightContext.html">HeightContext</a></li><li><a href="api-NoiseLayer.html">NoiseLayer</a></li><li><a href="api-RidgedNoiseLayer.html">RidgedNoiseLayer</a></li><li><a href="api-IslandMaskLayer.html">IslandMaskLayer</a></li><li><a href="api-ArchipelagoMaskLayer.html">ArchipelagoMaskLayer</a></li><li><a href="api-HydraulicErosionLayer.html">HydraulicErosionLayer</a></li><li><a href="api-HydraulicErosionAdvanced.html">HydraulicErosionAdvanced</a></li><li><a href="api-ThermalErosionLayer.html">ThermalErosionLayer</a></li><li><a href="api-RiverLayer.html">RiverLayer</a></li><li><a href="api-Island.html">Island</a></li><li><a href="api-River.html">River</a></li><li><a href="api-Lake.html">Lake</a></li><li><a href="api-GradientNoise.html">GradientNoise</a></li><li><a href="api-TerrainTemplate.html">TerrainTemplate</a></li><li><a href="api-TemplateMode.html">TemplateMode</a></li><li><a href="api-NoiseCombine.html">NoiseCombine</a></li><li><a href="api-IslandShape.html">IslandShape</a></li><li><a href="api-RiverEnd.html">RiverEnd</a></li><li><a href="api-ExecutionMode.html">ExecutionMode</a></li></ul></details></li><li><details><summary>Textures</summary><ul><li><a href="api-TerrainTexturing.html">TerrainTexturing</a></li><li><a href="api-TextureProfile.html">TextureProfile</a></li><li><a href="api-TextureRule.html">TextureRule</a></li><li><a href="api-HeightReference.html">HeightReference</a></li></ul></details></li><li><details><summary>Areas</summary><ul><li><a href="api-Area.html">Area</a></li><li><a href="api-BlockedArea.html">BlockedArea</a></li><li><a href="api-AreaOfEffect.html">AreaOfEffect</a></li><li><a href="api-AreaShape.html">AreaShape</a></li></ul></details></li></ul><h2>About</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="license.html">License</a></li><li><a href="third-party-notices.html">Third-party notices</a></li></ul></nav>
+  <main>
+    <article>
+<h1 id="custom-layers">Custom layers</h1>
+<p>A terrain layer receives the heightmap left by the layers above it and changes it. You can write your own in your project,
+without modifying the package.</p>
+<h2 id="example-terraces">Example: terraces</h2>
+<p>Create <code>TerraceLayer.cs</code> in your project, outside any <code>Editor</code> folder:</p>
+<div class="code"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">FuahGames.LevelDesignerPro</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">FuahGames.LevelDesignerPro.Terrains</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine</span><span class="p">;</span>
+
+<span class="na">[Serializable]</span>
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">TerraceLayer</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">HeightLayer</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="na">[SerializeField, Min(0.5f)]</span>
+<span class="w">    </span><span class="na">[Tooltip(&quot;Height of each step, in meters.&quot;)]</span>
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">stepHeight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">5f</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">DisplayName</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;Terraces&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Summary</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;flat steps&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">SettingsSummary</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">$&quot;{Short(stepHeight)} m&quot;</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Apply</span><span class="p">(</span><span class="kt">float</span><span class="p">[,]</span><span class="w"> </span><span class="n">heights</span><span class="p">,</span><span class="w"> </span><span class="n">HeightContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">SeededRandom</span><span class="w"> </span><span class="n">random</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stepHeight</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">Size</span><span class="p">.</span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="c1">// meters to a fraction of the terrain&#39;s height</span>
+
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">Resolution</span><span class="p">;</span><span class="w"> </span><span class="n">y</span><span class="o">++</span><span class="p">)</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">Resolution</span><span class="p">;</span><span class="w"> </span><span class="n">x</span><span class="o">++</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">heights</span><span class="p">[</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">];</span>
+<span class="w">            </span><span class="kt">var</span><span class="w"> </span><span class="n">terraced</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Mathf</span><span class="p">.</span><span class="n">Floor</span><span class="p">(</span><span class="n">height</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">step</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">step</span><span class="p">;</span>
+<span class="w">            </span><span class="n">heights</span><span class="p">[</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Mathf</span><span class="p">.</span><span class="n">Lerp</span><span class="p">(</span><span class="n">height</span><span class="p">,</span><span class="w"> </span><span class="n">terraced</span><span class="p">,</span><span class="w"> </span><span class="n">Strength</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>After Unity compiles it, <strong>Terraces - flat steps</strong> appears under <strong>Custom</strong> in the profile's <strong>+</strong> menu. There is nothing
+to register. If your scripts use an assembly definition, make it reference <code>FuahGames.LevelDesignerPro</code>.</p>
+<p><img alt="The Add Layer menu showing the Custom group" src="../images/custom-layer.png" /></p>
+<p>The <strong>Custom Layer</strong> <a href="getting-started.html#samples">sample</a> has a fuller version with a ramp between steps and its own
+warning.</p>
+<h2 id="rules">Rules</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add <code>[Serializable]</code> and keep a constructor without parameters</td>
+<td>The profile saves the layer, and the menu creates it</td>
+</tr>
+<tr>
+<td><code>heights</code> is indexed <code>[row, column]</code>, from 0 to 1</td>
+<td>It is a fraction of the terrain's height</td>
+</tr>
+<tr>
+<td>Apply <strong>Strength</strong> yourself</td>
+<td>The package doesn't; without it the slider does nothing</td>
+</tr>
+<tr>
+<td>Take randomness only from <code>random</code></td>
+<td>The same seed then gives the same terrain</td>
+</tr>
+<tr>
+<td>Don't derive heights from <code>context.SeaLevel</code></td>
+<td>The sea level is only the water line and never moves the terrain</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="heightcontext">HeightContext</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Resolution</code></td>
+<td>Samples per side of the heightmap</td>
+</tr>
+<tr>
+<td><code>Size</code></td>
+<td>Terrain size in meters; Y is the maximum height</td>
+</tr>
+<tr>
+<td><code>SeaLevel</code></td>
+<td>The water line, from 0 to 1</td>
+</tr>
+<tr>
+<td><code>WorldX(x)</code>, <code>WorldZ(y)</code></td>
+<td>Position of a sample, in meters from the terrain's corner</td>
+</tr>
+<tr>
+<td><code>Normalized(index)</code></td>
+<td>Position of a sample across the terrain, from 0 to 1</td>
+</tr>
+<tr>
+<td><code>OffsetFromCenter(x, y)</code></td>
+<td>Position in meters from the terrain's center</td>
+</tr>
+<tr>
+<td><code>BlockedAreas</code>, <code>IsBlocked(x, y)</code></td>
+<td>The engine's <a href="areas.html">blocked areas</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Use meters, through <code>WorldX</code> and <code>WorldZ</code>, so your layer looks the same at any heightmap resolution. For seeded noise,
+create a <code>GradientNoise</code> from <code>random</code>.</p>
+<h2 id="what-you-get-without-extra-code">What you get without extra code</h2>
+<ul>
+<li>Saving in the profile, Undo, <strong>Duplicate</strong> and copying from profiles.</li>
+<li>Your serialized fields in the Inspector, below <strong>Strength</strong>.</li>
+<li>A custom name, the on/off checkbox and an <a href="areas.html#area-of-effect-of-a-terrain-layer">area of effect</a>.</li>
+<li>Blocked area flattening, which runs after all the layers.</li>
+</ul>
+<h2 id="optional-members">Optional members</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DisplayName</code></td>
+<td>Name in the menu and the layer list</td>
+</tr>
+<tr>
+<td><code>Summary</code></td>
+<td>A few words next to the name in the menu</td>
+</tr>
+<tr>
+<td><code>Description</code></td>
+<td>Text under <strong>About this layer</strong></td>
+</tr>
+<tr>
+<td><code>SettingsSummary</code></td>
+<td>Main settings on the layer's row</td>
+</tr>
+<tr>
+<td><code>GetInfo(resolution)</code></td>
+<td>A line of information under the fields</td>
+</tr>
+<tr>
+<td><code>Warning</code>, <code>GetWarning(stack, index)</code></td>
+<td>Warn about the settings or the position in the stack</td>
+</tr>
+<tr>
+<td><code>RaisesHeights</code></td>
+<td>Return <code>true</code> if the layer creates ground, so that masks, erosion and rivers below don't warn that there's nothing to work on</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>No Burst:</strong> custom layers always run as regular C#, even with <strong>Execution</strong> set to Burst, and can be much slower on
+  large terrains.</li>
+<li><strong>Renaming:</strong> profiles store the class name, namespace and assembly. If you change one, add Unity's
+  <code>[UnityEngine.Scripting.APIUpdating.MovedFrom]</code> attribute, or saved layers are lost.</li>
+<li><strong>Inspector layout:</strong> you can't define your own field headings.</li>
+</ul>
+    </article>
+    <div class="pager"><a class="previous" href="rivers.html"><span>Previous</span>Rivers</a><a class="next" href="textures.html"><span>Next</span>Texture painting</a></div>
+  </main>
+  <aside class="toc"><h2>On this page</h2><ul><li><a href="#example-terraces">Example: terraces</a></li><li><a href="#rules">Rules</a></li><li><a href="#heightcontext">HeightContext</a></li><li><a href="#what-you-get-without-extra-code">What you get without extra code</a></li><li><a href="#optional-members">Optional members</a></li><li><a href="#limitations">Limitations</a></li></ul></aside>
+</div>
+</body>
+</html>

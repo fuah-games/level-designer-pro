@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Areas - FUAH Games Level Designer PRO</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+<header>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="FUAH Games" width="44" height="44">
+    <span><strong>Level Designer PRO</strong><small>Procedural environments for Unity</small></span>
+  </a>
+</header>
+<div class="layout">
+  <nav aria-label="Pages"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li></ul><h2>Placing prefabs</h2><ul><li><a href="placement.html">Prefab placement</a></li><li><a href="palettes.html">Prefab palettes</a></li></ul><h2>Shaping the ground</h2><ul><li><a href="terrain.html">Terrain generation</a></li><li><a href="erosion.html">Erosion</a></li><li><a href="rivers.html">Rivers</a></li><li><a href="custom-layers.html">Custom layers</a></li><li><a href="textures.html">Texture painting</a></li></ul><h2>Across features</h2><ul><li><a href="areas.html" class="current" aria-current="page">Areas</a></li><li><a href="seeds.html">Seeds</a></li><li><a href="scripting.html">Scripting</a></li></ul><h2>API reference</h2><ul><li><a href="api.html">All types</a></li><li><details><summary>Core</summary><ul><li><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></li><li><a href="api-RandomSettings.html">RandomSettings</a></li><li><a href="api-GenerationScope.html">GenerationScope</a></li><li><a href="api-SeededRandom.html">SeededRandom</a></li><li><a href="api-LevelDesignerPro.html">LevelDesignerPro</a></li></ul></details></li><li><details><summary>Placement</summary><ul><li><a href="api-ObjectPlacement.html">ObjectPlacement</a></li><li><a href="api-PrefabPalette.html">PrefabPalette</a></li><li><a href="api-PaletteEntry.html">PaletteEntry</a></li><li><a href="api-PrefabGenerationSettings.html">PrefabGenerationSettings</a></li><li><a href="api-IObjectSpawner.html">IObjectSpawner</a></li><li><a href="api-PoissonDisc.html">PoissonDisc</a></li><li><a href="api-DensityNoise.html">DensityNoise</a></li><li><a href="api-PlacementMode.html">PlacementMode</a></li><li><a href="api-SingleModePick.html">SingleModePick</a></li><li><a href="api-AreaDistribution.html">AreaDistribution</a></li><li><a href="api-EntryAlignment.html">EntryAlignment</a></li><li><a href="api-TiltFallback.html">TiltFallback</a></li></ul></details></li><li><details><summary>Terrain</summary><ul><li><a href="api-TerrainGeneration.html">TerrainGeneration</a></li><li><a href="api-TerrainProfile.html">TerrainProfile</a></li><li><a href="api-HeightLayer.html">HeightLayer</a></li><li><a href="api-HeightContext.html">HeightContext</a></li><li><a href="api-NoiseLayer.html">NoiseLayer</a></li><li><a href="api-RidgedNoiseLayer.html">RidgedNoiseLayer</a></li><li><a href="api-IslandMaskLayer.html">IslandMaskLayer</a></li><li><a href="api-ArchipelagoMaskLayer.html">ArchipelagoMaskLayer</a></li><li><a href="api-HydraulicErosionLayer.html">HydraulicErosionLayer</a></li><li><a href="api-HydraulicErosionAdvanced.html">HydraulicErosionAdvanced</a></li><li><a href="api-ThermalErosionLayer.html">ThermalErosionLayer</a></li><li><a href="api-RiverLayer.html">RiverLayer</a></li><li><a href="api-Island.html">Island</a></li><li><a href="api-River.html">River</a></li><li><a href="api-Lake.html">Lake</a></li><li><a href="api-GradientNoise.html">GradientNoise</a></li><li><a href="api-TerrainTemplate.html">TerrainTemplate</a></li><li><a href="api-TemplateMode.html">TemplateMode</a></li><li><a href="api-NoiseCombine.html">NoiseCombine</a></li><li><a href="api-IslandShape.html">IslandShape</a></li><li><a href="api-RiverEnd.html">RiverEnd</a></li><li><a href="api-ExecutionMode.html">ExecutionMode</a></li></ul></details></li><li><details><summary>Textures</summary><ul><li><a href="api-TerrainTexturing.html">TerrainTexturing</a></li><li><a href="api-TextureProfile.html">TextureProfile</a></li><li><a href="api-TextureRule.html">TextureRule</a></li><li><a href="api-HeightReference.html">HeightReference</a></li></ul></details></li><li><details><summary>Areas</summary><ul><li><a href="api-Area.html">Area</a></li><li><a href="api-BlockedArea.html">BlockedArea</a></li><li><a href="api-AreaOfEffect.html">AreaOfEffect</a></li><li><a href="api-AreaShape.html">AreaShape</a></li></ul></details></li></ul><h2>About</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="license.html">License</a></li><li><a href="third-party-notices.html">Third-party notices</a></li></ul></nav>
+  <main>
+    <article>
+<h1 id="areas">Areas</h1>
+<p>An <strong>area</strong> is a circle or a rectangle on the ground with a soft edge. Positions are in <strong>meters from the center of the
+terrain</strong> (X, then Z): (0, 0) is the middle of the terrain, so an area at the default position sits in the middle of the
+level whatever the terrain's size or where it is in the world. Areas are used for <strong>blocked areas</strong> and for the <strong>area of effect</strong> of terrain layers, both described on this page.</p>
+<h2 id="the-area-type">The <code>Area</code> type</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shape</strong></td>
+<td>Circle</td>
+<td><code>AreaShape.Circle</code> or <code>AreaShape.Rectangle</code>.</td>
+</tr>
+<tr>
+<td><strong>Center</strong></td>
+<td>(0, 0)</td>
+<td>Where the area is, in meters from the center of the terrain.</td>
+</tr>
+<tr>
+<td><strong>Radius</strong></td>
+<td>50 m</td>
+<td>Radius of a circle.</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>100 x 100 m</td>
+<td>Width (X) and depth (Z) of a rectangle.</td>
+</tr>
+<tr>
+<td><strong>Feather</strong></td>
+<td>20 m</td>
+<td>Meters <strong>beyond the edge</strong> over which the area fades out (0 gives a hard edge).</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>Area.SignedDistance(offset)</code> is negative inside the shape, zero on the edge and positive outside (a circle is
+  <code>|p - center| - radius</code>; a rectangle uses the box signed distance, so its corners are exact).</li>
+<li><code>Area.Influence(offset)</code> is <strong>1 inside the shape and falls smoothly (smoothstep) to 0 over the feather outside it</strong>. The
+  feather lies outside the shape, so the radius or size you set is fully covered (the same outward blend the texture rules
+  use).</li>
+<li><code>Area.Contains(offset)</code> is <code>SignedDistance &lt;= 0</code> (the feather is not included).</li>
+<li>From code: <code>Area.Circle(center, radius, feather)</code> and <code>Area.Rectangle(center, size, feather)</code>.</li>
+</ul>
+<h2 id="blocked-areas">Blocked areas</h2>
+<p>A <strong>blocked area</strong> is a part of the level that must stay clear, for example the middle of a pirate map where the player's
+boat appears. Each one has a <strong>Name</strong>, an <strong>Area</strong> and a <strong>Height</strong> (0-1, a fraction of the terrain's height, default 0).
+They live on the engine (<code>LevelDesignerEngine.BlockedAreas</code>), in the <strong>Blocked Areas</strong> section of its Inspector (the fourth
+icon). A new area starts at the center of the terrain; the list can be reordered (areas lower in the list are flattened
+later, so they win where they overlap) and the Height is shown in meters next to the field, to compare it with the Sea Level.</p>
+<p>A blocked area does four things, and <strong>each can be switched off per area</strong> (all are on by default):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>Default</th>
+<th>Effect when on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flatten Terrain</strong> (<code>FlattensTerrain</code>)</td>
+<td>on</td>
+<td>The ground inside is flattened to <strong>Height</strong> once all the layers have run (the Height field only shows while this is on).</td>
+</tr>
+<tr>
+<td><strong>Keep Islands Out</strong> (<code>BlocksIslands</code>)</td>
+<td>on</td>
+<td>The Archipelago Mask plans its islands clear of the area and its feather.</td>
+</tr>
+<tr>
+<td><strong>Keep Rivers Out</strong> (<code>BlocksRivers</code>)</td>
+<td>on</td>
+<td>River sources are never inside, and rivers don't run through it.</td>
+</tr>
+<tr>
+<td><strong>Block Prefabs</strong> (<code>BlocksPlacement</code>)</td>
+<td>on</td>
+<td>Prefab placement skips the area.</td>
+</tr>
+</tbody>
+</table></div>
+<p>An area can also be switched off as a whole with the checkbox on its row (<code>BlockedArea.Enabled</code>, on by default): it keeps its settings, but flattens and blocks nothing, and the Scene view draws it gray, labelled "(off)".</p>
+<p>For example, an area with only <strong>Block Prefabs</strong> on is a spot where no prefabs go but the terrain is untouched (a path or
+a building site); with only <strong>Flatten Terrain</strong> on it is a plateau that islands, rivers and prefabs may still use. The
+four effects:</p>
+<ol>
+<li><strong>Flattens the terrain.</strong> Once all the layers have run, the ground inside is blended towards the area's Height:
+   <code>height = lerp(height, area.Height, area.Influence)</code>. Below your Sea Level the area is open water for the boat; above it,
+   a flat plateau (a spawn arena). The pass runs once on the finished heights, the same way in both execution modes.</li>
+<li><strong>Keeps islands out.</strong> The Archipelago Mask plans its islands outside the areas: an island (with its coast noise) is
+   rejected if its distance to the area is less than its reach plus the area's feather, so no island is cut in half by the
+   flattening.</li>
+<li><strong>Keeps rivers out.</strong> River sources are never inside an area, and a river takes the next best way down instead of running
+   into one. If every way down leads into an area the river stops there with <code>RiverEnd.Blocked</code>. Pits and lakes treat the
+   area as a wall.</li>
+<li>
+<p><strong>Blocks prefab placement.</strong> Nothing is placed inside the shape (the feather band is not blocked):</p>
+<ul>
+<li>Single mode: <code>ObjectPlacement.IsAllowedAt</code> is false, <code>Place</code> and <code>Generate</code> place nothing, the seed is kept and no Undo
+  step is recorded (like the slope and height filters).</li>
+<li>Area mode (Random, Even Spacing and the count-limit passes): points inside are skipped before any random number is
+  drawn.</li>
+<li>The placement tool's disc turns red over a blocked area, in both modes.</li>
+</ul>
+<p>Textures are not affected.</p>
+</li>
+</ol>
+<p><code>LevelDesignerEngine.IsBlockedAt(worldPoint)</code> answers whether a world position is inside an area that blocks prefabs (areas
+with Block Prefabs off don't count; always false without a Terrain, because areas are measured from its center).</p>
+<p><img alt="A blocked area with its handles in the Scene view" src="../images/blocked-areas.png" /></p>
+<h3 id="scene-view">Scene view</h3>
+<p>While the engine is selected, every blocked area is drawn as a translucent shape at the height the ground is flattened to,
+with its feather outline and a label ("Boat (10 m)"). An area that doesn't flatten the terrain is drawn at the height of the
+ground at its center and labelled "(not flattened)". While the Blocked Areas section is open, the selected area also has
+handles: drag its center on the ground plane, and its radius (circle) or width and depth (rectangle). Every drag is one Undo
+step. The handles are hidden while the placement tool is active, like the sea level arrow.</p>
+<h3 id="from-code">From code</h3>
+<div class="code"><pre><span></span><code><span class="n">engine</span><span class="p">.</span><span class="n">BlockedAreas</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">BlockedArea</span><span class="p">(</span><span class="s">&quot;Boat&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Area</span><span class="p">.</span><span class="n">Circle</span><span class="p">(</span><span class="n">Vector2</span><span class="p">.</span><span class="n">zero</span><span class="p">,</span><span class="w"> </span><span class="mf">80f</span><span class="p">,</span><span class="w"> </span><span class="n">feather</span><span class="p">:</span><span class="w"> </span><span class="mf">40f</span><span class="p">),</span><span class="w"> </span><span class="n">height</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05f</span><span class="p">));</span>
+<span class="n">engine</span><span class="p">.</span><span class="n">BlockedAreas</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">BlockedArea</span><span class="p">(</span><span class="s">&quot;Camp&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Area</span><span class="p">.</span><span class="n">Circle</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector2</span><span class="p">(</span><span class="mf">200f</span><span class="p">,</span><span class="w"> </span><span class="mf">0f</span><span class="p">),</span><span class="w"> </span><span class="mf">30f</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">FlattensTerrain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">,</span><span class="w"> </span><span class="n">BlocksRivers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="w"> </span><span class="p">});</span><span class="w"> </span><span class="c1">// only keeps islands and prefabs out</span>
+<span class="n">TerrainGeneration</span><span class="p">.</span><span class="n">Generate</span><span class="p">(</span><span class="n">engine</span><span class="p">);</span><span class="w">                 </span><span class="c1">// flattens it, keeps islands and rivers out</span>
+<span class="n">ObjectPlacement</span><span class="p">.</span><span class="n">PlaceInArea</span><span class="p">(</span><span class="n">engine</span><span class="p">,</span><span class="w"> </span><span class="n">center</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="p">.</span><span class="n">up</span><span class="p">);</span><span class="w">   </span><span class="c1">// nothing is placed inside</span>
+
+<span class="c1">// Without an engine: GenerateHeights takes the areas too.</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">heights</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TerrainGeneration</span><span class="p">.</span><span class="n">GenerateHeights</span><span class="p">(</span><span class="n">profile</span><span class="p">,</span><span class="w"> </span><span class="mi">513</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="n">random</span><span class="p">,</span><span class="w"> </span><span class="n">ExecutionMode</span><span class="p">.</span><span class="n">Burst</span><span class="p">,</span><span class="w"> </span><span class="n">engine</span><span class="p">.</span><span class="n">BlockedAreas</span><span class="p">);</span>
+</code></pre></div>
+
+<h2 id="area-of-effect-of-a-terrain-layer">Area of effect of a terrain layer</h2>
+<p>Every terrain layer can be limited to an area, like a layer mask in an image editor: the layer only has effect inside the
+area (or, with <strong>Invert</strong>, outside it), fading in and out across the area's feather. Use it to put mountains on one side of
+the terrain and plains on the other, to limit an island mask to a region, or to cut rivers only in one part. It is the
+<strong>Area of Effect</strong> foldout at the bottom of the layer's box (its title says "(limited)" when it is on).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Limit to an Area</strong> (<code>Limit</code>)</td>
+<td>off</td>
+<td>Off: the layer acts on the whole terrain, exactly as before. On: the layer is limited to the area.</td>
+</tr>
+<tr>
+<td><strong>Shape</strong>, <strong>Center</strong>, <strong>Radius</strong> or <strong>Size</strong>, <strong>Feather</strong></td>
+<td>circle, 200 m, feather 80 m</td>
+<td>The area, in meters from the center of the terrain (see <em>The <code>Area</code> type</em>).</td>
+</tr>
+<tr>
+<td><strong>Invert</strong> (<code>Invert</code>)</td>
+<td>off</td>
+<td>Apply the layer everywhere except inside the area.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="how-it-works">How it works</h3>
+<p>The terrain generation applies the weight around each limited layer, so no layer needs to support it and custom layers get it too: <code>result = lerp(before the layer, after the layer, weight)</code>, where the weight is the area's influence (1 inside, a
+smooth fade over the feather, 0 beyond; one minus that with Invert). Because the layer's own <strong>Strength</strong> is already inside
+"after the layer", the two multiply: Strength 0.5 inside an area is half the layer, fading out over the feather.</p>
+<ul>
+<li>A layer's random numbers are drawn exactly as before, so switching a layer's limit on or off never changes the other layers.</li>
+<li>A disabled layer ignores its area. Blocked areas still flatten the terrain after all the layers.</li>
+<li>Limiting a layer costs very little in either execution mode.</li>
+<li>
+<p>Every layer's result is blended by the weight, so it is exact for all of them. The layers that <strong>choose where things go</strong>
+  also plan inside their area (when it is not inverted), so they don't waste work or get cut by its edge:</p>
+<ul>
+<li><strong>Archipelago Mask:</strong> islands are planned inside the area, each one entirely within it (with Invert, entirely beyond its
+  feather), so none is cut by the edge and the count is spread over the area. If the islands are too big for the area you
+  get fewer of them, never an error (50 islands of the default size do not fit in a 200 m circle).</li>
+<li><strong>Island Mask:</strong> the island is centered on the area and fits its size, instead of being centered on the terrain: Radius and
+  Falloff become fractions of the area's own size, and the rest of the terrain is left alone. (Without a limit, or with Invert,
+  it works on the whole terrain as before.)</li>
+<li><strong>Rivers:</strong> sources are picked inside the area, and the rivers only cut the ground there.</li>
+<li><strong>Hydraulic Erosion:</strong> droplets fall in and around the area (it reaches as far as a droplet can travel, so the erosion near
+  the border is as it would be on the whole terrain), at the same density per cell, so fewer droplets are dropped in total.</li>
+<li>Thermal Erosion and the noise layers have nothing to plan: the blend is all they need.</li>
+<li><strong>A mask only cuts ground away.</strong> The Island and Archipelago masks (and erosion, rivers and Subtract noise) need land to work on:
+  limiting a layer that makes the land (a Noise or Ridged Noise) removes the land outside its area, and nothing else will bring
+  it back. To get an island in one place and an archipelago in another, give each place its own land layer (limit a Ridged
+  Noise to each area) and limit each mask to its area. A limited mask, river or erosion layer shows a warning in its box when no
+  enabled layer above it adds height where it acts.</li>
+<li>The area belongs to the layer, so it travels with the Terrain Profile asset, and is copied by templates, <strong>From Profile</strong>
+  and <code>Clone()</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="removing-the-area">Removing the area</h3>
+<p>Untick <strong>Limit to an Area</strong> to turn it off and keep the settings, or press <strong>Remove Area of Effect</strong> (inside the foldout while
+the layer is limited) to turn it off and put the area back to its defaults. Both are Undo steps.</p>
+<p><img alt="A layer limited to an area, drawn in blue" src="../images/area-of-effect.png" /></p>
+<h3 id="scene-view_1">Scene view</h3>
+<p>While a limited layer is selected in the Terrain Generation section, its area is drawn in blue (blocked areas are red) at the
+height of the terrain under its center, with a label ("Ridged Noise: area of effect", or "... everywhere except here" when
+inverted). While that section is open you can drag its center and radius (or width and depth); each drag is one Undo step
+on the profile asset.</p>
+<h3 id="from-code_1">From code</h3>
+<div class="code"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">ridges</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">Add</span><span class="o">&lt;</span><span class="n">RidgedNoiseLayer</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="n">ridges</span><span class="p">.</span><span class="n">AreaOfEffect</span><span class="p">.</span><span class="n">Limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="n">ridges</span><span class="p">.</span><span class="n">AreaOfEffect</span><span class="p">.</span><span class="n">Area</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Area</span><span class="p">.</span><span class="n">Rectangle</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector2</span><span class="p">(</span><span class="o">-</span><span class="mf">250f</span><span class="p">,</span><span class="w"> </span><span class="mf">0f</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector2</span><span class="p">(</span><span class="mf">500f</span><span class="p">,</span><span class="w"> </span><span class="mf">1000f</span><span class="p">),</span><span class="w"> </span><span class="n">feather</span><span class="p">:</span><span class="w"> </span><span class="mf">120f</span><span class="p">);</span><span class="w"> </span><span class="c1">// the west half</span>
+<span class="c1">// ridges.AreaOfEffect.Invert = true;  // ... or everywhere except there</span>
+</code></pre></div>
+
+<h3 id="an-archipelago-in-one-place-and-an-island-in-another">An archipelago in one place and an island in another</h3>
+<ol>
+<li>Add a <strong>Ridged Noise</strong> (Combine = Max) limited to a west area, and another limited to an east area. They make the land.</li>
+<li>Add an <strong>Archipelago Mask</strong> limited to the west area: it plans its islands there.</li>
+<li>Add an <strong>Island Mask</strong> limited to the east area: it shapes that land into one island centred on the area.</li>
+</ol>
+<p>The rest of the terrain stays under water.</p>
+    </article>
+    <div class="pager"><a class="previous" href="textures.html"><span>Previous</span>Texture painting</a><a class="next" href="seeds.html"><span>Next</span>Seeds</a></div>
+  </main>
+  <aside class="toc"><h2>On this page</h2><ul><li><a href="#the-area-type">The Area type</a></li><li><a href="#blocked-areas">Blocked areas</a><ul><li><a href="#scene-view">Scene view</a></li><li><a href="#from-code">From code</a></li></ul></li><li><a href="#area-of-effect-of-a-terrain-layer">Area of effect of a terrain layer</a><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#removing-the-area">Removing the area</a></li><li><a href="#scene-view_1">Scene view</a></li><li><a href="#from-code_1">From code</a></li><li><a href="#an-archipelago-in-one-place-and-an-island-in-another">An archipelago in one place and an island in another</a></li></ul></li></ul></aside>
+</div>
+</body>
+</html>

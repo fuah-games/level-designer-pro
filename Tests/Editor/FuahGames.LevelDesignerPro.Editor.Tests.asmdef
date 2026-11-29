@@ -1,0 +1,21 @@
+{
+  "name": "FuahGames.LevelDesignerPro.Editor.Tests",
+  "rootNamespace": "FuahGames.LevelDesignerPro.Editor.Tests",
+  "references": [
+    "FuahGames.LevelDesignerPro",
+    "FuahGames.LevelDesignerPro.Editor",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ]
+}

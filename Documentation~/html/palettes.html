@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prefab palettes - FUAH Games Level Designer PRO</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+<header>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="FUAH Games" width="44" height="44">
+    <span><strong>Level Designer PRO</strong><small>Procedural environments for Unity</small></span>
+  </a>
+</header>
+<div class="layout">
+  <nav aria-label="Pages"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li></ul><h2>Placing prefabs</h2><ul><li><a href="placement.html">Prefab placement</a></li><li><a href="palettes.html" class="current" aria-current="page">Prefab palettes</a></li></ul><h2>Shaping the ground</h2><ul><li><a href="terrain.html">Terrain generation</a></li><li><a href="erosion.html">Erosion</a></li><li><a href="rivers.html">Rivers</a></li><li><a href="custom-layers.html">Custom layers</a></li><li><a href="textures.html">Texture painting</a></li></ul><h2>Across features</h2><ul><li><a href="areas.html">Areas</a></li><li><a href="seeds.html">Seeds</a></li><li><a href="scripting.html">Scripting</a></li></ul><h2>API reference</h2><ul><li><a href="api.html">All types</a></li><li><details><summary>Core</summary><ul><li><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></li><li><a href="api-RandomSettings.html">RandomSettings</a></li><li><a href="api-GenerationScope.html">GenerationScope</a></li><li><a href="api-SeededRandom.html">SeededRandom</a></li><li><a href="api-LevelDesignerPro.html">LevelDesignerPro</a></li></ul></details></li><li><details><summary>Placement</summary><ul><li><a href="api-ObjectPlacement.html">ObjectPlacement</a></li><li><a href="api-PrefabPalette.html">PrefabPalette</a></li><li><a href="api-PaletteEntry.html">PaletteEntry</a></li><li><a href="api-PrefabGenerationSettings.html">PrefabGenerationSettings</a></li><li><a href="api-IObjectSpawner.html">IObjectSpawner</a></li><li><a href="api-PoissonDisc.html">PoissonDisc</a></li><li><a href="api-DensityNoise.html">DensityNoise</a></li><li><a href="api-PlacementMode.html">PlacementMode</a></li><li><a href="api-SingleModePick.html">SingleModePick</a></li><li><a href="api-AreaDistribution.html">AreaDistribution</a></li><li><a href="api-EntryAlignment.html">EntryAlignment</a></li><li><a href="api-TiltFallback.html">TiltFallback</a></li></ul></details></li><li><details><summary>Terrain</summary><ul><li><a href="api-TerrainGeneration.html">TerrainGeneration</a></li><li><a href="api-TerrainProfile.html">TerrainProfile</a></li><li><a href="api-HeightLayer.html">HeightLayer</a></li><li><a href="api-HeightContext.html">HeightContext</a></li><li><a href="api-NoiseLayer.html">NoiseLayer</a></li><li><a href="api-RidgedNoiseLayer.html">RidgedNoiseLayer</a></li><li><a href="api-IslandMaskLayer.html">IslandMaskLayer</a></li><li><a href="api-ArchipelagoMaskLayer.html">ArchipelagoMaskLayer</a></li><li><a href="api-HydraulicErosionLayer.html">HydraulicErosionLayer</a></li><li><a href="api-HydraulicErosionAdvanced.html">HydraulicErosionAdvanced</a></li><li><a href="api-ThermalErosionLayer.html">ThermalErosionLayer</a></li><li><a href="api-RiverLayer.html">RiverLayer</a></li><li><a href="api-Island.html">Island</a></li><li><a href="api-River.html">River</a></li><li><a href="api-Lake.html">Lake</a></li><li><a href="api-GradientNoise.html">GradientNoise</a></li><li><a href="api-TerrainTemplate.html">TerrainTemplate</a></li><li><a href="api-TemplateMode.html">TemplateMode</a></li><li><a href="api-NoiseCombine.html">NoiseCombine</a></li><li><a href="api-IslandShape.html">IslandShape</a></li><li><a href="api-RiverEnd.html">RiverEnd</a></li><li><a href="api-ExecutionMode.html">ExecutionMode</a></li></ul></details></li><li><details><summary>Textures</summary><ul><li><a href="api-TerrainTexturing.html">TerrainTexturing</a></li><li><a href="api-TextureProfile.html">TextureProfile</a></li><li><a href="api-TextureRule.html">TextureRule</a></li><li><a href="api-HeightReference.html">HeightReference</a></li></ul></details></li><li><details><summary>Areas</summary><ul><li><a href="api-Area.html">Area</a></li><li><a href="api-BlockedArea.html">BlockedArea</a></li><li><a href="api-AreaOfEffect.html">AreaOfEffect</a></li><li><a href="api-AreaShape.html">AreaShape</a></li></ul></details></li></ul><h2>About</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="license.html">License</a></li><li><a href="third-party-notices.html">Third-party notices</a></li></ul></nav>
+  <main>
+    <article>
+<h1 id="prefab-palettes">Prefab palettes</h1>
+<p>A <strong>palette</strong> is a reusable asset that lists the prefabs to place. Create one with <strong>New</strong> in the Prefab Generation
+section, or with <strong>Create &gt; FUAH Level Designer Pro &gt; Prefab Palette</strong>. The same editor appears in the engine Inspector
+and in the palette asset's own Inspector. Engines that share a palette keep their own selected entry.</p>
+<p><img alt="The palette grid and the selected entry with an override on" src="../images/palette.png" /></p>
+<h2 id="entries">Entries</h2>
+<p>Click <strong>+</strong> to add an entry and <strong>-</strong> to remove the selected one. Click a thumbnail to select it.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prefab</strong></td>
+<td>None</td>
+<td>What the entry places.</td>
+</tr>
+<tr>
+<td><strong>Enabled</strong></td>
+<td>On</td>
+<td>Disabled entries are never placed.</td>
+</tr>
+<tr>
+<td><strong>Weight</strong></td>
+<td>1</td>
+<td>Relative chance in random picks. Weights 3, 2 and 1 give about 50%, 33% and 17%. 0 excludes the entry from random picks, but you can still place it when selected.</td>
+</tr>
+<tr>
+<td><strong>Limit Count</strong></td>
+<td>Off</td>
+<td>Shows <strong>Min Count</strong> and <strong>Max Count</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="count-limits-area-mode">Count limits (Area mode)</h3>
+<p>Weight sets proportions on average; counts are hard limits, for pieces such as "at most one chest" or "at least two
+shrines".</p>
+<ul>
+<li>The minimum is placed first, where the entry's filters allow it, and counts toward Density. It is best-effort: there
+  may not be enough suitable ground.</li>
+<li>Once the maximum is reached, the entry isn't picked again.</li>
+<li>Limits apply to each click or call, or to a whole <a href="seeds.html#generation-scopes">generation scope</a> from code.</li>
+<li>Single mode ignores them.</li>
+</ul>
+<h2 id="overrides">Overrides</h2>
+<p>Overrides are the exceptions to the engine's <a href="placement.html#default-rules">default rules</a> for one entry. A group's header
+counts the active ones, and an override that is off shows the value it inherits.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Override</th>
+<th>Entry default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alignment</strong></td>
+<td>Use Engine</td>
+<td>Or <strong>Align To Surface Normal</strong>, or <strong>Keep Upright</strong>.</td>
+</tr>
+<tr>
+<td><strong>Override Tilt Limit</strong></td>
+<td>Off (30)</td>
+<td>Its own <strong>Max Tilt</strong>, <strong>On Steeper Ground</strong> and <strong>Fade Until</strong>, for entries that follow the ground.</td>
+</tr>
+<tr>
+<td><strong>Override Rotation</strong></td>
+<td>Off (-180 to 180)</td>
+<td>Its own rotation range.</td>
+</tr>
+<tr>
+<td><strong>Override Scale</strong></td>
+<td>Off (0.8 to 1.2)</td>
+<td>Its own scale range.</td>
+</tr>
+<tr>
+<td><strong>Override Slope</strong></td>
+<td>Off (0 to 30)</td>
+<td>Its own allowed slope.</td>
+</tr>
+<tr>
+<td><strong>Override Height</strong></td>
+<td>Off (0 to 100)</td>
+<td>Its own allowed world height.</td>
+</tr>
+<tr>
+<td><strong>Override Noise</strong></td>
+<td>Off (scale 10, coverage 0.5)</td>
+<td>Its own patches in Area mode, even when the engine's Noise is off.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The values in brackets are what an override starts with when you turn it on.</p>
+<p>When picking an entry for a point, only the entries that accept that point take part, by weight. This lets one palette
+describe a whole biome:</p>
+<ul>
+<li>trees with <strong>Override Slope</strong>, so they stay on gentle ground;</li>
+<li>palms that follow the ground up to 25 degrees (<strong>Override Tilt Limit</strong>, <strong>Stand upright</strong>);</li>
+<li>trees with <strong>Override Noise</strong> and grass without it, so trees grow in groves and grass grows everywhere. Entries with the
+  same Noise Scale share the same patches.</li>
+</ul>
+    </article>
+    <div class="pager"><a class="previous" href="placement.html"><span>Previous</span>Prefab placement</a><a class="next" href="terrain.html"><span>Next</span>Terrain generation</a></div>
+  </main>
+  <aside class="toc"><h2>On this page</h2><ul><li><a href="#entries">Entries</a><ul><li><a href="#count-limits-area-mode">Count limits (Area mode)</a></li></ul></li><li><a href="#overrides">Overrides</a></li></ul></aside>
+</div>
+</body>
+</html>

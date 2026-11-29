@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1c58252cdae2440793ee59b51204549, type: 3}
+  m_Name: Palette
+  m_EditorClassIdentifier: FuahGames.LevelDesignerPro::FuahGames.LevelDesignerPro.Placement.PrefabPalette
+  entries:
+  - prefab: {fileID: 2954936055814843423, guid: 89ac8fec5dae54d40a99a0b2c38e9949, type: 3}
+    enabled: 1
+    weight: 3
+    overrideRotation: 0
+    minRotation: -180
+    maxRotation: 180
+    overrideScale: 0
+    minScale: 0.8
+    maxScale: 1.2
+    overrideSlope: 1
+    minSlope: 0
+    maxSlope: 28
+    overrideHeight: 1
+    minHeight: 7.8
+    maxHeight: 15
+    overrideNoise: 0
+    noiseScale: 10
+    coverage: 0.5
+    limitCount: 0
+    minCount: 0
+    maxCount: 1
+    alignment: 0
+    overrideTilt: 0
+    maxTilt: 30
+    tiltFallback: 0
+    fadeUntil: 45
+  - prefab: {fileID: 3756840247676538422, guid: 03b225e94a210488f970d5d91d1b7cf7, type: 3}
+    enabled: 1
+    weight: 3
+    overrideRotation: 0
+    minRotation: -180
+    maxRotation: 180
+    overrideScale: 0
+    minScale: 0.8
+    maxScale: 1.2
+    overrideSlope: 1
+    minSlope: 0
+    maxSlope: 32
+    overrideHeight: 1
+    minHeight: 13
+    maxHeight: 1000
+    overrideNoise: 0
+    noiseScale: 10
+    coverage: 0.5
+    limitCount: 0
+    minCount: 0
+    maxCount: 1
+    alignment: 0
+    overrideTilt: 0
+    maxTilt: 30
+    tiltFallback: 0
+    fadeUntil: 45
+  - prefab: {fileID: 8322462509400001643, guid: af0169ade46ca427d89588845a33b1e3, type: 3}
+    enabled: 1
+    weight: 1.5
+    overrideRotation: 0
+    minRotation: -180
+    maxRotation: 180
+    overrideScale: 1
+    minScale: 0.7
+    maxScale: 2.2
+    overrideSlope: 0
+    minSlope: 0
+    maxSlope: 30
+    overrideHeight: 0
+    minHeight: 0
+    maxHeight: 100
+    overrideNoise: 0
+    noiseScale: 10
+    coverage: 0.5
+    limitCount: 0
+    minCount: 0
+    maxCount: 1
+    alignment: 1
+    overrideTilt: 0
+    maxTilt: 30
+    tiltFallback: 0
+    fadeUntil: 45
+  - prefab: {fileID: 8058942078470146638, guid: bfa1cdc483b574fcdb0ceb29e0733e92, type: 3}
+    enabled: 1
+    weight: 3
+    overrideRotation: 0
+    minRotation: -180
+    maxRotation: 180
+    overrideScale: 0
+    minScale: 0.8
+    maxScale: 1.2
+    overrideSlope: 1
+    minSlope: 0
+    maxSlope: 40
+    overrideHeight: 0
+    minHeight: 0
+    maxHeight: 100
+    overrideNoise: 0
+    noiseScale: 10
+    coverage: 0.5
+    limitCount: 0
+    minCount: 0
+    maxCount: 1
+    alignment: 0
+    overrideTilt: 0
+    maxTilt: 30
+    tiltFallback: 0
+    fadeUntil: 45

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texture painting - FUAH Games Level Designer PRO</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+<header>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="FUAH Games" width="44" height="44">
+    <span><strong>Level Designer PRO</strong><small>Procedural environments for Unity</small></span>
+  </a>
+</header>
+<div class="layout">
+  <nav aria-label="Pages"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li></ul><h2>Placing prefabs</h2><ul><li><a href="placement.html">Prefab placement</a></li><li><a href="palettes.html">Prefab palettes</a></li></ul><h2>Shaping the ground</h2><ul><li><a href="terrain.html">Terrain generation</a></li><li><a href="erosion.html">Erosion</a></li><li><a href="rivers.html">Rivers</a></li><li><a href="custom-layers.html">Custom layers</a></li><li><a href="textures.html" class="current" aria-current="page">Texture painting</a></li></ul><h2>Across features</h2><ul><li><a href="areas.html">Areas</a></li><li><a href="seeds.html">Seeds</a></li><li><a href="scripting.html">Scripting</a></li></ul><h2>API reference</h2><ul><li><a href="api.html">All types</a></li><li><details><summary>Core</summary><ul><li><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></li><li><a href="api-RandomSettings.html">RandomSettings</a></li><li><a href="api-GenerationScope.html">GenerationScope</a></li><li><a href="api-SeededRandom.html">SeededRandom</a></li><li><a href="api-LevelDesignerPro.html">LevelDesignerPro</a></li></ul></details></li><li><details><summary>Placement</summary><ul><li><a href="api-ObjectPlacement.html">ObjectPlacement</a></li><li><a href="api-PrefabPalette.html">PrefabPalette</a></li><li><a href="api-PaletteEntry.html">PaletteEntry</a></li><li><a href="api-PrefabGenerationSettings.html">PrefabGenerationSettings</a></li><li><a href="api-IObjectSpawner.html">IObjectSpawner</a></li><li><a href="api-PoissonDisc.html">PoissonDisc</a></li><li><a href="api-DensityNoise.html">DensityNoise</a></li><li><a href="api-PlacementMode.html">PlacementMode</a></li><li><a href="api-SingleModePick.html">SingleModePick</a></li><li><a href="api-AreaDistribution.html">AreaDistribution</a></li><li><a href="api-EntryAlignment.html">EntryAlignment</a></li><li><a href="api-TiltFallback.html">TiltFallback</a></li></ul></details></li><li><details><summary>Terrain</summary><ul><li><a href="api-TerrainGeneration.html">TerrainGeneration</a></li><li><a href="api-TerrainProfile.html">TerrainProfile</a></li><li><a href="api-HeightLayer.html">HeightLayer</a></li><li><a href="api-HeightContext.html">HeightContext</a></li><li><a href="api-NoiseLayer.html">NoiseLayer</a></li><li><a href="api-RidgedNoiseLayer.html">RidgedNoiseLayer</a></li><li><a href="api-IslandMaskLayer.html">IslandMaskLayer</a></li><li><a href="api-ArchipelagoMaskLayer.html">ArchipelagoMaskLayer</a></li><li><a href="api-HydraulicErosionLayer.html">HydraulicErosionLayer</a></li><li><a href="api-HydraulicErosionAdvanced.html">HydraulicErosionAdvanced</a></li><li><a href="api-ThermalErosionLayer.html">ThermalErosionLayer</a></li><li><a href="api-RiverLayer.html">RiverLayer</a></li><li><a href="api-Island.html">Island</a></li><li><a href="api-River.html">River</a></li><li><a href="api-Lake.html">Lake</a></li><li><a href="api-GradientNoise.html">GradientNoise</a></li><li><a href="api-TerrainTemplate.html">TerrainTemplate</a></li><li><a href="api-TemplateMode.html">TemplateMode</a></li><li><a href="api-NoiseCombine.html">NoiseCombine</a></li><li><a href="api-IslandShape.html">IslandShape</a></li><li><a href="api-RiverEnd.html">RiverEnd</a></li><li><a href="api-ExecutionMode.html">ExecutionMode</a></li></ul></details></li><li><details><summary>Textures</summary><ul><li><a href="api-TerrainTexturing.html">TerrainTexturing</a></li><li><a href="api-TextureProfile.html">TextureProfile</a></li><li><a href="api-TextureRule.html">TextureRule</a></li><li><a href="api-HeightReference.html">HeightReference</a></li></ul></details></li><li><details><summary>Areas</summary><ul><li><a href="api-Area.html">Area</a></li><li><a href="api-BlockedArea.html">BlockedArea</a></li><li><a href="api-AreaOfEffect.html">AreaOfEffect</a></li><li><a href="api-AreaShape.html">AreaShape</a></li></ul></details></li></ul><h2>About</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="license.html">License</a></li><li><a href="third-party-notices.html">Third-party notices</a></li></ul></nav>
+  <main>
+    <article>
+<h1 id="texture-painting">Texture painting</h1>
+<p>The <strong>Texture Painting</strong> section paints a terrain's materials from a <strong>Texture Profile</strong>, a reusable asset, so one terrain
+shape can have several looks.</p>
+<p><img alt="Texture Painting: rule list and selected rule" src="../images/textures-inspector.png" /></p>
+<h2 id="paint-a-terrain">Paint a terrain</h2>
+<ol>
+<li>Assign a <strong>Profile</strong>, or click <strong>New</strong>. Profiles are also under <strong>Create &gt; FUAH Level Designer Pro &gt; Texture Profile</strong>.</li>
+<li>Give it a <strong>Base Layer</strong>: the Unity Terrain Layer painted wherever no rule paints.</li>
+<li>Add <strong>rules</strong> with <strong>+</strong>.</li>
+<li>Click <strong>Paint Textures</strong>.</li>
+</ol>
+<p>Painting reads the terrain's current heights, replaces the terrain's layers with the profile's, and is one Undo step. It
+doesn't change heights or placed objects. The engine's seed only matters for rules with noise.</p>
+<ul>
+<li><strong>Paint After Generating Terrain</strong> also paints each time you click <strong>Generate Terrain</strong>, in the same Undo step.</li>
+<li><strong>Reset Textures</strong> covers the terrain with the Base Layer only.</li>
+</ul>
+<p>In play mode, painting writes to a copy of the terrain data.</p>
+<h2 id="rules">Rules</h2>
+<p>Each rule paints one <strong>Layer</strong> where the ground fits its conditions. Rules run from top to bottom, each painting over the
+ones above. Reorder them with the arrows, turn them off with the checkbox, copy one with <strong>Duplicate</strong>, and type a
+<strong>Name</strong> to tell them apart.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strength</strong></td>
+<td>1</td>
+<td>How much the rule covers what is under it.</td>
+</tr>
+<tr>
+<td><strong>Measured From</strong></td>
+<td>Terrain</td>
+<td>Heights are measured from the <strong>Terrain</strong> (its bottom) or from the <strong>Sea Level</strong> (negative under water).</td>
+</tr>
+<tr>
+<td><strong>Min/Max Height</strong></td>
+<td>-1000 / 1000</td>
+<td>Height range, in meters.</td>
+</tr>
+<tr>
+<td>Height <strong>Blend</strong></td>
+<td>2 m</td>
+<td>Fade distance outside the height range. 0 gives a hard edge.</td>
+</tr>
+<tr>
+<td><strong>Min/Max Slope</strong></td>
+<td>0 / 90</td>
+<td>Slope range, in degrees from flat.</td>
+</tr>
+<tr>
+<td>Slope <strong>Blend</strong></td>
+<td>5</td>
+<td>Fade distance outside the slope range.</td>
+</tr>
+<tr>
+<td><strong>Near Rivers</strong></td>
+<td>Off</td>
+<td>Paint only close to <a href="rivers.html">rivers</a>.</td>
+</tr>
+<tr>
+<td><strong>River Distance</strong></td>
+<td>30 m</td>
+<td>Distance from a river's center line that is painted.</td>
+</tr>
+<tr>
+<td><strong>River Blend</strong></td>
+<td>15 m</td>
+<td>Fade distance beyond it.</td>
+</tr>
+<tr>
+<td><strong>Noise Amount</strong></td>
+<td>0</td>
+<td>Breaks the rule into patches.</td>
+</tr>
+<tr>
+<td><strong>Noise Scale</strong></td>
+<td>20 m</td>
+<td>Size of the patches.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The defaults cover every height and slope, so a rule is only restricted by what you narrow.</p>
+<p><strong>Near Rivers</strong> uses the rivers of the last <strong>Generate Terrain</strong>. Without them, the rule paints nothing.</p>
+<h2 id="examples">Examples</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Beach sand</td>
+<td>Measured From Sea Level, Min -5, Max 2</td>
+</tr>
+<tr>
+<td>Rock on cliffs</td>
+<td>Min Slope 35</td>
+</tr>
+<tr>
+<td>Snow on peaks</td>
+<td>Min Height near the top of the terrain, Blend 10</td>
+</tr>
+<tr>
+<td>River mud</td>
+<td>Near Rivers, River Distance 12</td>
+</tr>
+</tbody>
+</table></div>
+<p>Changing the sea level never moves the terrain, so you can change it and repaint to move the beaches.</p>
+<h2 id="from-code">From code</h2>
+<p>See <a href="scripting.html#textures">Scripting</a>.</p>
+    </article>
+    <div class="pager"><a class="previous" href="custom-layers.html"><span>Previous</span>Custom layers</a><a class="next" href="areas.html"><span>Next</span>Areas</a></div>
+  </main>
+  <aside class="toc"><h2>On this page</h2><ul><li><a href="#paint-a-terrain">Paint a terrain</a></li><li><a href="#rules">Rules</a></li><li><a href="#examples">Examples</a></li><li><a href="#from-code">From code</a></li></ul></aside>
+</div>
+</body>
+</html>

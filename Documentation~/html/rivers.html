@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rivers - FUAH Games Level Designer PRO</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+<header>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="FUAH Games" width="44" height="44">
+    <span><strong>Level Designer PRO</strong><small>Procedural environments for Unity</small></span>
+  </a>
+</header>
+<div class="layout">
+  <nav aria-label="Pages"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li></ul><h2>Placing prefabs</h2><ul><li><a href="placement.html">Prefab placement</a></li><li><a href="palettes.html">Prefab palettes</a></li></ul><h2>Shaping the ground</h2><ul><li><a href="terrain.html">Terrain generation</a></li><li><a href="erosion.html">Erosion</a></li><li><a href="rivers.html" class="current" aria-current="page">Rivers</a></li><li><a href="custom-layers.html">Custom layers</a></li><li><a href="textures.html">Texture painting</a></li></ul><h2>Across features</h2><ul><li><a href="areas.html">Areas</a></li><li><a href="seeds.html">Seeds</a></li><li><a href="scripting.html">Scripting</a></li></ul><h2>API reference</h2><ul><li><a href="api.html">All types</a></li><li><details><summary>Core</summary><ul><li><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></li><li><a href="api-RandomSettings.html">RandomSettings</a></li><li><a href="api-GenerationScope.html">GenerationScope</a></li><li><a href="api-SeededRandom.html">SeededRandom</a></li><li><a href="api-LevelDesignerPro.html">LevelDesignerPro</a></li></ul></details></li><li><details><summary>Placement</summary><ul><li><a href="api-ObjectPlacement.html">ObjectPlacement</a></li><li><a href="api-PrefabPalette.html">PrefabPalette</a></li><li><a href="api-PaletteEntry.html">PaletteEntry</a></li><li><a href="api-PrefabGenerationSettings.html">PrefabGenerationSettings</a></li><li><a href="api-IObjectSpawner.html">IObjectSpawner</a></li><li><a href="api-PoissonDisc.html">PoissonDisc</a></li><li><a href="api-DensityNoise.html">DensityNoise</a></li><li><a href="api-PlacementMode.html">PlacementMode</a></li><li><a href="api-SingleModePick.html">SingleModePick</a></li><li><a href="api-AreaDistribution.html">AreaDistribution</a></li><li><a href="api-EntryAlignment.html">EntryAlignment</a></li><li><a href="api-TiltFallback.html">TiltFallback</a></li></ul></details></li><li><details><summary>Terrain</summary><ul><li><a href="api-TerrainGeneration.html">TerrainGeneration</a></li><li><a href="api-TerrainProfile.html">TerrainProfile</a></li><li><a href="api-HeightLayer.html">HeightLayer</a></li><li><a href="api-HeightContext.html">HeightContext</a></li><li><a href="api-NoiseLayer.html">NoiseLayer</a></li><li><a href="api-RidgedNoiseLayer.html">RidgedNoiseLayer</a></li><li><a href="api-IslandMaskLayer.html">IslandMaskLayer</a></li><li><a href="api-ArchipelagoMaskLayer.html">ArchipelagoMaskLayer</a></li><li><a href="api-HydraulicErosionLayer.html">HydraulicErosionLayer</a></li><li><a href="api-HydraulicErosionAdvanced.html">HydraulicErosionAdvanced</a></li><li><a href="api-ThermalErosionLayer.html">ThermalErosionLayer</a></li><li><a href="api-RiverLayer.html">RiverLayer</a></li><li><a href="api-Island.html">Island</a></li><li><a href="api-River.html">River</a></li><li><a href="api-Lake.html">Lake</a></li><li><a href="api-GradientNoise.html">GradientNoise</a></li><li><a href="api-TerrainTemplate.html">TerrainTemplate</a></li><li><a href="api-TemplateMode.html">TemplateMode</a></li><li><a href="api-NoiseCombine.html">NoiseCombine</a></li><li><a href="api-IslandShape.html">IslandShape</a></li><li><a href="api-RiverEnd.html">RiverEnd</a></li><li><a href="api-ExecutionMode.html">ExecutionMode</a></li></ul></details></li><li><details><summary>Textures</summary><ul><li><a href="api-TerrainTexturing.html">TerrainTexturing</a></li><li><a href="api-TextureProfile.html">TextureProfile</a></li><li><a href="api-TextureRule.html">TextureRule</a></li><li><a href="api-HeightReference.html">HeightReference</a></li></ul></details></li><li><details><summary>Areas</summary><ul><li><a href="api-Area.html">Area</a></li><li><a href="api-BlockedArea.html">BlockedArea</a></li><li><a href="api-AreaOfEffect.html">AreaOfEffect</a></li><li><a href="api-AreaShape.html">AreaShape</a></li></ul></details></li></ul><h2>About</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="license.html">License</a></li><li><a href="third-party-notices.html">Third-party notices</a></li></ul></nav>
+  <main>
+    <article>
+<h1 id="rivers">Rivers</h1>
+<p>The <strong>Rivers</strong> height layer carves rivers into the ground below it, from the high ground down to the coast, and records
+where they ended up (rivers and lakes) so texture rules and placement can use them. It is a <code>HeightLayer</code> in a
+<code>TerrainProfile</code> (<code>RiverLayer</code>), takes the engine's seed, and has a managed reference implementation and a Burst
+implementation. It never reads the profile's <strong>Sea Level</strong>: the layer has its own <strong>River Mouth Height</strong>, so changing
+the sea level can never move the terrain (the same rule as the masks' Base Height).</p>
+<p>Put it after the layers that make the ground and after the masks, so the rivers cut the final shape. The Island,
+Archipelago and Mountains templates include it. It shows a warning when no layer above it adds height (nothing to
+carve) or when Count is 0.</p>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li><strong>Sources.</strong> The highest point of the terrain is found. The <em>source line</em> is a fraction (<code>SourceMinHeight</code>) of the way
+   from the River Mouth Height up to that highest point. Cells above the line (not on the border) are eligible. Each
+   source is the highest of four random eligible cells (a uniform pick would start most rivers on the low ground near
+   the coast, where they come out short). Every attempt draws its numbers from the layer's <code>SeededRandom</code>.</li>
+<li>
+<p><strong>Tracing.</strong> Each river follows the steepest way down over the eight neighbours, on the heights as they were before
+   any carving. It stops when it</p>
+<ul>
+<li>comes down to the River Mouth Height (<code>RiverEnd.Mouth</code>, the coast),</li>
+<li>reaches the edge of the terrain (<code>RiverEnd.Edge</code>),</li>
+<li>reaches a cell of another river (<code>RiverEnd.Joined</code>), or</li>
+<li>runs into a pit with no way down (see <em>Lakes</em>).</li>
+</ul>
+</li>
+<li>
+<p><strong>Short rivers are dropped.</strong> A river shorter than <code>MinLength</code> is discarded and another source is tried (ten attempts
+   per requested river, plus ten). A terrain with little high ground can therefore end with fewer rivers than <code>Count</code>.</p>
+</li>
+<li><strong>The channel.</strong> The cell path is smoothed (two rounds of corner cutting, which removes the grid staircase) and
+   bent sideways with a slow noise wave (<code>Meander</code>), fading to nothing at both ends so a river still starts and ends
+   where it was traced. The bed is the lowest the ground has been so far along the river, minus the depth, so
+   <strong>the bed never rises downstream</strong>. The channel starts at 70% of its width and 60% of its depth and grows to the full
+   values at the end.</li>
+<li><strong>Carving.</strong> Every segment of the channel lowers the cells around it towards the bed with a smoothstep cross-section
+   (full depth along the middle, fading to the banks). A segment only ever lowers a cell, so the result doesn't depend
+   on the order, and rivers never raise the terrain. <strong>Strength</strong> blends between the original and the carved ground.</li>
+</ol>
+<h3 id="lakes">Lakes</h3>
+<p>When a river reaches a cell with no lower neighbour, the pit is flooded (a priority flood, capped at 60,000 cells) until
+the water finds a way out, which gives the pit's depth.</p>
+<ul>
+<li>If the pit is shallower than <code>MinLakeDepth</code> it is just a dent: the river crosses it along the cheapest route to the
+  outlet and carries on.</li>
+<li>Otherwise the river ends in a <strong>lake</strong> (<code>RiverEnd.Lake</code>). The terrain keeps its basin; the lake is recorded with its
+  centre, its water level (the height where the basin would spill) and its area, for placing a water plane or reeds.
+  Several rivers that end in the same basin share one lake. A lake is only recorded if the river that found it is kept.</li>
+</ul>
+<h2 id="options">Options</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Range</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Count</strong></td>
+<td>3</td>
+<td>0 and up</td>
+<td>How many rivers the layer tries to make (per terrain). Rivers shorter than Min Length are dropped, so there can be fewer.</td>
+</tr>
+<tr>
+<td><strong>Source Min Height</strong></td>
+<td>0.6</td>
+<td>0 - 1</td>
+<td>Where sources can be: a fraction of the way from the River Mouth Height up to the highest point. 0 allows sources anywhere above the mouth; 1 only at the very top.</td>
+</tr>
+<tr>
+<td><strong>River Mouth Height</strong></td>
+<td>0.15</td>
+<td>0 - 1</td>
+<td>Height (fraction of the terrain's height) where rivers stop, and where the source range starts. Set it near your Sea Level so rivers end at the coast. The Sea Level is not used.</td>
+</tr>
+<tr>
+<td><strong>Width</strong></td>
+<td>12 m</td>
+<td>1 and up</td>
+<td>Width of the channel.</td>
+</tr>
+<tr>
+<td><strong>Depth</strong></td>
+<td>4 m</td>
+<td>0 and up</td>
+<td>How deep the channel is cut below the ground.</td>
+</tr>
+<tr>
+<td><strong>Meander</strong></td>
+<td>0.3</td>
+<td>0 - 1</td>
+<td>How much the river winds from side to side (the sideways amplitude is <code>Meander x 3 x Width</code>). 0 follows the steepest path exactly.</td>
+</tr>
+<tr>
+<td><strong>Min Length</strong></td>
+<td>150 m</td>
+<td>0 and up</td>
+<td>Rivers shorter than this are dropped.</td>
+</tr>
+<tr>
+<td><strong>Min Lake Depth</strong></td>
+<td>3 m</td>
+<td>0 and up</td>
+<td>A basin shallower than this is crossed; a deeper one ends the river in a lake.</td>
+</tr>
+<tr>
+<td><strong>Strength</strong> (every layer)</td>
+<td>1</td>
+<td>0 - 1</td>
+<td>Blend between the original ground and the carved ground.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The templates use Count 3 (Island) or 4 (Archipelago, Mountains), Source Min Height 0.4, a River Mouth Height equal to
+the template's sea level, Width 14 m, Depth 6 m and Min Length 100 m (80 m for Mountains).</p>
+<h2 id="results">Results</h2>
+<p>After a generation the layer instance holds (not serialized, like the Archipelago's <code>LastIslands</code>):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LastRivers</code></td>
+<td><code>River</code> structs: <code>Points</code> (the bed of the channel, terrain-local meters: X and Z from the terrain's corner, Y above its bottom), <code>Width</code>, <code>End</code> (<code>RiverEnd</code>), <code>Length</code>, and <code>WorldPoint(terrain, i)</code>.</td>
+</tr>
+<tr>
+<td><code>LastLakes</code></td>
+<td><code>Lake</code> structs: <code>Center</code> (X, Z local), <code>Level</code> (meters above the terrain's bottom), <code>Area</code> (m2), <code>Radius</code>, and <code>WorldCenter(terrain)</code>.</td>
+</tr>
+<tr>
+<td><code>PlanRivers(heights, context, random)</code></td>
+<td>The same rivers and lakes for some heights, without changing them.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Inspector shows "Last generation: 3 rivers, 0 lakes" under the layer's fields.</p>
+<h2 id="texture-rules-along-rivers">Texture rules along rivers</h2>
+<p>A texture rule can paint only near the rivers. In the rule, tick <strong>Near Rivers</strong> and set <strong>River Distance</strong> (meters from a
+river's centre line, default 30) and <strong>River Blend</strong> (meters over which the paint fades out beyond it, default 15). The
+paint then goes only within that distance of the rivers of the last <strong>Generate Terrain</strong> (all enabled Rivers layers of
+the engine's Terrain Profile), combined with the rule's other ranges. With no rivers, a rule with Near Rivers paints
+nothing. The distance to the nearest river is computed once per painting, in plain C#, and shared by both execution modes.</p>
+<h2 id="execution">Execution</h2>
+<ul>
+<li>Rivers and lakes are planned the same way in both execution modes; only the carving runs as a Burst job.</li>
+<li>Rivers pick their sources and paths by comparing heights, so the tiny differences between Burst and managed terrain can
+  move a river. On the same ground, both modes carve the same rivers.</li>
+<li>On a 513 x 513 Island, the layer takes about 7 ms with Burst and 10 ms managed on the development machine.</li>
+</ul>
+<h2 id="how-many-to-expect">How many to expect</h2>
+<p>Some terrains give fewer rivers than <strong>Count</strong>, or none, when the high ground is small or sits near the edge. In ten test
+seeds, the Island template averaged 2.9 of 3 rivers, the Archipelago 2.4 of 4 and the Mountains 1.6 of 4. Try another
+seed, a lower <strong>Source Min Height</strong> or a shorter <strong>Min Length</strong>. Island rivers tend to be short because the ground drops
+steeply to the coast.</p>
+<h2 id="from-code">From code</h2>
+<div class="code"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TerrainProfile</span><span class="p">.</span><span class="n">Create</span><span class="p">(</span><span class="n">TerrainTemplate</span><span class="p">.</span><span class="n">Hills</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">rivers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">profile</span><span class="p">.</span><span class="n">Add</span><span class="o">&lt;</span><span class="n">RiverLayer</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="n">rivers</span><span class="p">.</span><span class="n">Count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="n">rivers</span><span class="p">.</span><span class="n">RiverMouthHeight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1f</span><span class="p">;</span><span class="w">          </span><span class="c1">// not the profile&#39;s sea level: rivers never read it</span>
+<span class="n">rivers</span><span class="p">.</span><span class="n">Width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">16f</span><span class="p">;</span>
+
+<span class="n">TerrainGeneration</span><span class="p">.</span><span class="n">Generate</span><span class="p">(</span><span class="n">engine</span><span class="p">);</span><span class="w">       </span><span class="c1">// engine.TerrainProfile = profile</span>
+<span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">river</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">rivers</span><span class="p">.</span><span class="n">LastRivers</span><span class="p">)</span>
+<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;{river.End}, {river.Length} m, starts at {river.WorldPoint(engine.Terrain, 0)}&quot;</span><span class="p">);</span>
+<span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">lake</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">rivers</span><span class="p">.</span><span class="n">LastLakes</span><span class="p">)</span>
+<span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;lake at {lake.WorldCenter(engine.Terrain)}, radius {lake.Radius} m&quot;</span><span class="p">);</span>
+</code></pre></div>
+    </article>
+    <div class="pager"><a class="previous" href="erosion.html"><span>Previous</span>Erosion</a><a class="next" href="custom-layers.html"><span>Next</span>Custom layers</a></div>
+  </main>
+  <aside class="toc"><h2>On this page</h2><ul><li><a href="#how-it-works">How it works</a><ul><li><a href="#lakes">Lakes</a></li></ul></li><li><a href="#options">Options</a></li><li><a href="#results">Results</a></li><li><a href="#texture-rules-along-rivers">Texture rules along rivers</a></li><li><a href="#execution">Execution</a></li><li><a href="#how-many-to-expect">How many to expect</a></li><li><a href="#from-code">From code</a></li></ul></aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,368 @@
+/*
+ * Shared look of the Level Designer PRO Inspectors: one accent color, the same card for every details box, the same
+ * group headers, banner and primary buttons. Colors are translucent so they read on both the light and the dark Editor skin.
+ * The helper that attaches this sheet is LdpStyle.cs; the class names are constants there.
+ */
+
+.ldp {
+    --ldp-accent: rgb(227, 194, 216);
+    --ldp-accent-hover: rgb(240, 212, 230);
+    --ldp-accent-soft: rgba(227, 194, 216, 0.28);
+    --ldp-accent-strong: rgba(227, 194, 216, 0.45);
+    --ldp-card-background: rgba(0, 0, 0, 0.08);
+    --ldp-card-border: rgba(0, 0, 0, 0.30);
+    --ldp-muted: rgba(128, 128, 128, 0.9);
+}
+
+/* ---------- Cards: the box under a list (selected layer, rule, area, palette entry) ---------- */
+
+.ldp-card {
+    margin-top: 4px;
+    margin-bottom: 8px;
+    padding: 4px 6px 6px 6px;
+    background-color: var(--ldp-card-background);
+    border-width: 1px;
+    border-color: var(--ldp-card-border);
+    border-radius: 3px;
+}
+
+.ldp-card__title {
+    -unity-font-style: bold;
+    margin-bottom: 4px;
+}
+
+.ldp-card__heading {
+    align-self: flex-start;
+    font-size: 13px;
+    margin-top: 2px;
+    margin-bottom: 8px;
+    padding-left: 0;
+    padding-bottom: 2px;
+    border-bottom-width: 2px;
+    border-bottom-color: var(--ldp-accent);
+}
+
+.ldp .ldp-flat > .ldp-card {
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.ldp .ldp-flat > .ldp-card.ldp-divided {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top-width: 1px;
+    border-top-color: var(--ldp-card-border);
+}
+
+/* ---------- List rows ---------- */
+
+.ldp-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 2px 2px 2px 4px;
+    border-left-width: 3px;
+    border-left-color: rgba(0, 0, 0, 0);
+}
+
+.ldp-row--selected {
+    background-color: var(--ldp-accent-soft);
+    border-left-color: var(--ldp-accent);
+}
+
+.ldp-row > .unity-toggle {
+    margin-right: 6px;
+}
+
+.ldp-row__name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ldp-row__swatch {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+    border-width: 1px;
+    border-color: var(--ldp-card-border);
+    flex-shrink: 0;
+}
+
+.ldp-row__summary {
+    margin-left: 6px;
+    font-size: 11px;
+    opacity: 0.65;
+    flex-shrink: 0;
+}
+
+.ldp-badge {
+    margin-left: 6px;
+    padding: 0 4px;
+    font-size: 10px;
+    border-width: 1px;
+    border-color: var(--ldp-muted);
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.ldp-row__icon {
+    width: 14px;
+    height: 14px;
+    margin-left: 6px;
+    flex-shrink: 0;
+}
+
+/* ---------- Headings over always-open groups of fields ---------- */
+
+.ldp-subheading {
+    -unity-font-style: bold;
+    font-size: 10px;
+    margin-top: 18px;
+    margin-bottom: 4px;
+    padding-left: 3px;
+    opacity: 0.65;
+}
+
+.ldp .ldp-group.ldp-group--spaced {
+    margin-top: 14px;
+}
+
+.ldp-list-buttons {
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-top: 6px;
+}
+
+/* Any foldout inside a card keeps its arrow within the border. */
+.ldp .ldp-card .unity-foldout > .unity-foldout__toggle {
+    margin-left: 0;
+}
+
+/* ---------- Groups of options (foldouts) ---------- */
+
+.ldp-group {
+    margin-top: 2px;
+}
+
+/* Unity pulls foldout arrows to the left of their container; inside a card they must stay within its border. */
+.ldp-group > .unity-foldout__toggle {
+    -unity-font-style: bold;
+    margin-left: 0;
+}
+
+/* Unity turns a focused foldout's header and arrow blue; keep them in the normal text color. */
+.ldp .ldp-card .unity-foldout > .unity-foldout__toggle:focus .unity-toggle__text,
+.ldp .ldp-card .unity-foldout > .unity-foldout__toggle:focus .unity-foldout__text {
+    color: var(--unity-colors-label-text);
+}
+
+.ldp .ldp-card .unity-foldout > .unity-foldout__toggle:focus .unity-toggle__checkmark {
+    -unity-background-image-tint-color: var(--unity-colors-label-text);
+}
+
+/* ---------- A palette entry's overrides ---------- */
+
+.ldp-override-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.ldp-inherited {
+    margin-left: 8px;
+    opacity: 0.9;
+    font-size: 11px;
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---------- Thumbnails (the prefab palette) ---------- */
+
+.ldp-tile {
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 3px;
+}
+
+.ldp-tile--selected {
+    background-color: var(--ldp-accent-soft);
+    border-color: var(--ldp-accent);
+}
+
+/* ---------- Section title and toolbar ---------- */
+
+/*
+ * The section's name ranks above the card headings by size, its centered place under the tabs and a full-width line.
+ * It has no accent: pink is for the brand, selections and actions.
+ */
+.ldp-section-title {
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    font-size: 16px;
+    margin-top: 2px;
+    margin-bottom: 8px;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0 0 5px 0;
+    border-bottom-width: 1px;
+    border-bottom-color: var(--ldp-muted);
+}
+
+.ldp-toolbar {
+    align-self: center;
+    margin-top: 6px;
+    margin-bottom: 14px;
+}
+
+/* The icons are drawn for 20 px (their files are twice that, for high-density screens). */
+.ldp-toolbar .unity-button {
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.ldp-toolbar .unity-button .unity-image {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+}
+
+/* The class is repeated to outrank the Editor theme's own style for the selected button of a group. */
+.ldp .ldp-toolbar.ldp-toolbar .unity-button.unity-button:checked {
+    background-color: var(--ldp-accent-strong);
+    border-bottom-width: 3px;
+    border-bottom-color: var(--ldp-accent);
+}
+
+/* Unity outlines a focused button in blue; keep the toolbar in the accent's colors. */
+.ldp .ldp-toolbar.ldp-toolbar .unity-button.unity-button:focus {
+    border-color: var(--ldp-card-border);
+}
+
+.ldp .ldp-toolbar.ldp-toolbar .unity-button.unity-button:checked:focus {
+    border-color: var(--ldp-card-border);
+    border-bottom-color: var(--ldp-accent);
+}
+
+/* ---------- The main action of a section: Generate / Place / Paint ---------- */
+
+.ldp-primary {
+    height: 26px;
+    margin-top: 8px;
+    margin-left: 0;
+    margin-right: 0;
+    background-color: var(--ldp-accent);
+    color: rgb(30, 20, 28);
+    -unity-font-style: bold;
+    border-width: 0;
+    border-radius: 3px;
+}
+
+.ldp-primary:hover {
+    background-color: var(--ldp-accent-hover);
+}
+
+.ldp-primary:disabled {
+    background-color: var(--ldp-card-border);
+    color: var(--ldp-muted);
+}
+
+.ldp-actions {
+    flex-direction: row;
+}
+
+.ldp-actions > .ldp-primary {
+    flex-grow: 1;
+}
+
+.ldp-secondary {
+    height: 26px;
+    margin-top: 8px;
+    margin-left: 4px;
+    margin-right: 0;
+    border-radius: 3px;
+}
+
+.ldp-note {
+    margin-top: 4px;
+    padding-left: 3px;
+    font-size: 11px;
+    opacity: 0.7;
+    white-space: normal;
+}
+
+.ldp-seed-line {
+    margin-top: 6px;
+    -unity-text-align: middle-center;
+    font-size: 11px;
+    opacity: 0.75;
+}
+
+/* ---------- Help boxes keep a little air around them ---------- */
+
+.ldp-help {
+    margin-top: 4px;
+}
+
+/* ---------- Title bar at the top of the engine Inspector ---------- */
+
+.ldp-banner {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+    padding: 6px 8px;
+    background-color: var(--ldp-card-background);
+    border-left-width: 4px;
+    border-left-color: var(--ldp-accent);
+    border-radius: 3px;
+}
+
+.ldp-banner__icon {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+    border-radius: 4px;
+}
+
+.ldp-banner__text {
+    flex-grow: 1;
+}
+
+.ldp-banner__title {
+    -unity-font-style: bold;
+    font-size: 13px;
+}
+
+.ldp-banner__subtitle {
+    opacity: 0.75;
+    font-size: 10px;
+}
+
+.ldp-banner__side {
+    align-items: flex-end;
+}
+
+.ldp-banner__version {
+    opacity: 0.75;
+    font-size: 10px;
+}
+
+.ldp-banner__links {
+    flex-direction: row;
+}
+
+.ldp-banner__link {
+    margin: 0;
+    padding: 0 4px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--ldp-accent);
+    font-size: 10px;
+}
+
+.ldp-banner__link:hover {
+    color: var(--ldp-accent-hover);
+}

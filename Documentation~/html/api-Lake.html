@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lake - FUAH Games Level Designer PRO</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="api">
+<header>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="FUAH Games" width="44" height="44">
+    <span><strong>Level Designer PRO</strong><small>Procedural environments for Unity</small></span>
+  </a>
+</header>
+<div class="layout">
+  <nav aria-label="Pages"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li></ul><h2>Placing prefabs</h2><ul><li><a href="placement.html">Prefab placement</a></li><li><a href="palettes.html">Prefab palettes</a></li></ul><h2>Shaping the ground</h2><ul><li><a href="terrain.html">Terrain generation</a></li><li><a href="erosion.html">Erosion</a></li><li><a href="rivers.html">Rivers</a></li><li><a href="custom-layers.html">Custom layers</a></li><li><a href="textures.html">Texture painting</a></li></ul><h2>Across features</h2><ul><li><a href="areas.html">Areas</a></li><li><a href="seeds.html">Seeds</a></li><li><a href="scripting.html">Scripting</a></li></ul><h2>API reference</h2><ul><li><a href="api.html">All types</a></li><li><details><summary>Core</summary><ul><li><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></li><li><a href="api-RandomSettings.html">RandomSettings</a></li><li><a href="api-GenerationScope.html">GenerationScope</a></li><li><a href="api-SeededRandom.html">SeededRandom</a></li><li><a href="api-LevelDesignerPro.html">LevelDesignerPro</a></li></ul></details></li><li><details><summary>Placement</summary><ul><li><a href="api-ObjectPlacement.html">ObjectPlacement</a></li><li><a href="api-PrefabPalette.html">PrefabPalette</a></li><li><a href="api-PaletteEntry.html">PaletteEntry</a></li><li><a href="api-PrefabGenerationSettings.html">PrefabGenerationSettings</a></li><li><a href="api-IObjectSpawner.html">IObjectSpawner</a></li><li><a href="api-PoissonDisc.html">PoissonDisc</a></li><li><a href="api-DensityNoise.html">DensityNoise</a></li><li><a href="api-PlacementMode.html">PlacementMode</a></li><li><a href="api-SingleModePick.html">SingleModePick</a></li><li><a href="api-AreaDistribution.html">AreaDistribution</a></li><li><a href="api-EntryAlignment.html">EntryAlignment</a></li><li><a href="api-TiltFallback.html">TiltFallback</a></li></ul></details></li><li><details open><summary>Terrain</summary><ul><li><a href="api-TerrainGeneration.html">TerrainGeneration</a></li><li><a href="api-TerrainProfile.html">TerrainProfile</a></li><li><a href="api-HeightLayer.html">HeightLayer</a></li><li><a href="api-HeightContext.html">HeightContext</a></li><li><a href="api-NoiseLayer.html">NoiseLayer</a></li><li><a href="api-RidgedNoiseLayer.html">RidgedNoiseLayer</a></li><li><a href="api-IslandMaskLayer.html">IslandMaskLayer</a></li><li><a href="api-ArchipelagoMaskLayer.html">ArchipelagoMaskLayer</a></li><li><a href="api-HydraulicErosionLayer.html">HydraulicErosionLayer</a></li><li><a href="api-HydraulicErosionAdvanced.html">HydraulicErosionAdvanced</a></li><li><a href="api-ThermalErosionLayer.html">ThermalErosionLayer</a></li><li><a href="api-RiverLayer.html">RiverLayer</a></li><li><a href="api-Island.html">Island</a></li><li><a href="api-River.html">River</a></li><li><a href="api-Lake.html" class="current" aria-current="page">Lake</a><ul class="members"><li><a href="#Center">Center</a></li><li><a href="#Level">Level</a></li><li><a href="#Area">Area</a></li><li><a href="#Radius">Radius</a></li><li><a href="#WorldCenter">WorldCenter</a></li></ul></li><li><a href="api-GradientNoise.html">GradientNoise</a></li><li><a href="api-TerrainTemplate.html">TerrainTemplate</a></li><li><a href="api-TemplateMode.html">TemplateMode</a></li><li><a href="api-NoiseCombine.html">NoiseCombine</a></li><li><a href="api-IslandShape.html">IslandShape</a></li><li><a href="api-RiverEnd.html">RiverEnd</a></li><li><a href="api-ExecutionMode.html">ExecutionMode</a></li></ul></details></li><li><details><summary>Textures</summary><ul><li><a href="api-TerrainTexturing.html">TerrainTexturing</a></li><li><a href="api-TextureProfile.html">TextureProfile</a></li><li><a href="api-TextureRule.html">TextureRule</a></li><li><a href="api-HeightReference.html">HeightReference</a></li></ul></details></li><li><details><summary>Areas</summary><ul><li><a href="api-Area.html">Area</a></li><li><a href="api-BlockedArea.html">BlockedArea</a></li><li><a href="api-AreaOfEffect.html">AreaOfEffect</a></li><li><a href="api-AreaShape.html">AreaShape</a></li></ul></details></li></ul><h2>About</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="license.html">License</a></li><li><a href="third-party-notices.html">Third-party notices</a></li></ul></nav>
+  <main>
+    <article>
+<h1>Lake</h1>
+<p class="namespace">Struct in <code>FuahGames.LevelDesignerPro.Terrains</code></p>
+<pre class="signature">public readonly struct Lake</pre>
+<p>A basin where a river ended: a place for water, reeds or a water plane. Positions are terrain-local meters.</p>
+<section class="member"><div class="about"><h2 id="Lake">Constructor <small>constructor</small></h2><div class="overload" data-member="Lake" data-params="center,level,area"><pre class="signature">Lake(
+    Vector2 center,
+    float level,
+    float area)</pre><p>Creates a lake description.</p><h3>Parameters</h3><dl><dt><strong>center</strong> <code>Vector2</code></dt><dd>Center in meters from the terrain&#x27;s corner (X, Z).</dd><dt><strong>level</strong> <code>float</code></dt><dd>Water height in meters above the bottom of the terrain.</dd><dt><strong>area</strong> <code>float</code></dt><dd>Surface in square meters.</dd></dl></div></div></section>
+<section class="member"><div class="about"><h2 id="Center">Center <small>property</small></h2><div class="overload" data-member="Center" data-params=""><pre class="signature">Vector2 Center { get; }</pre><p>Center of the basin: X and Z in meters from the terrain&#x27;s corner.</p></div></div></section>
+<section class="member"><div class="about"><h2 id="Level">Level <small>property</small></h2><div class="overload" data-member="Level" data-params=""><pre class="signature">float Level { get; }</pre><p>Height of the water surface in meters above the bottom of the terrain (where the basin would spill).</p></div></div></section>
+<section class="member"><div class="about"><h2 id="Area">Area <small>property</small></h2><div class="overload" data-member="Area" data-params=""><pre class="signature">float Area { get; }</pre><p>Surface of the basin in square meters.</p></div></div></section>
+<section class="member"><div class="about"><h2 id="Radius">Radius <small>property</small></h2><div class="overload" data-member="Radius" data-params=""><pre class="signature">float Radius { get; }</pre><p>Radius of a circle with the lake&#x27;s area, in meters.</p></div></div></section>
+<section class="member"><div class="about"><h2 id="WorldCenter">WorldCenter <small>method</small></h2><div class="overload" data-member="WorldCenter" data-params="terrain"><pre class="signature">Vector3 WorldCenter(
+    Terrain terrain)</pre><p>World position of the middle of the water surface.</p><h3>Parameters</h3><dl><dt><strong>terrain</strong> <code>Terrain</code></dt><dd>The terrain the lake was generated on.</dd></dl><h3>Returns</h3><dl><dt><code>Vector3</code></dt><dd>The position in world space.</dd></dl><h3>Throws</h3><dl><dt><code>ArgumentNullException</code></dt><dd><code>terrain</code> is null.</dd></dl></div></div></section>
+    </article>
+    <div class="pager"><a class="previous" href="api-River.html"><span>Previous</span>River</a><a class="next" href="api-GradientNoise.html"><span>Next</span>GradientNoise</a></div>
+  </main>
+  
+</div>
+</body>
+</html>

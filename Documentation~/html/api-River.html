@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River - FUAH Games Level Designer PRO</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="api">
+<header>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="FUAH Games" width="44" height="44">
+    <span><strong>Level Designer PRO</strong><small>Procedural environments for Unity</small></span>
+  </a>
+</header>
+<div class="layout">
+  <nav aria-label="Pages"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li></ul><h2>Placing prefabs</h2><ul><li><a href="placement.html">Prefab placement</a></li><li><a href="palettes.html">Prefab palettes</a></li></ul><h2>Shaping the ground</h2><ul><li><a href="terrain.html">Terrain generation</a></li><li><a href="erosion.html">Erosion</a></li><li><a href="rivers.html">Rivers</a></li><li><a href="custom-layers.html">Custom layers</a></li><li><a href="textures.html">Texture painting</a></li></ul><h2>Across features</h2><ul><li><a href="areas.html">Areas</a></li><li><a href="seeds.html">Seeds</a></li><li><a href="scripting.html">Scripting</a></li></ul><h2>API reference</h2><ul><li><a href="api.html">All types</a></li><li><details><summary>Core</summary><ul><li><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></li><li><a href="api-RandomSettings.html">RandomSettings</a></li><li><a href="api-GenerationScope.html">GenerationScope</a></li><li><a href="api-SeededRandom.html">SeededRandom</a></li><li><a href="api-LevelDesignerPro.html">LevelDesignerPro</a></li></ul></details></li><li><details><summary>Placement</summary><ul><li><a href="api-ObjectPlacement.html">ObjectPlacement</a></li><li><a href="api-PrefabPalette.html">PrefabPalette</a></li><li><a href="api-PaletteEntry.html">PaletteEntry</a></li><li><a href="api-PrefabGenerationSettings.html">PrefabGenerationSettings</a></li><li><a href="api-IObjectSpawner.html">IObjectSpawner</a></li><li><a href="api-PoissonDisc.html">PoissonDisc</a></li><li><a href="api-DensityNoise.html">DensityNoise</a></li><li><a href="api-PlacementMode.html">PlacementMode</a></li><li><a href="api-SingleModePick.html">SingleModePick</a></li><li><a href="api-AreaDistribution.html">AreaDistribution</a></li><li><a href="api-EntryAlignment.html">EntryAlignment</a></li><li><a href="api-TiltFallback.html">TiltFallback</a></li></ul></details></li><li><details open><summary>Terrain</summary><ul><li><a href="api-TerrainGeneration.html">TerrainGeneration</a></li><li><a href="api-TerrainProfile.html">TerrainProfile</a></li><li><a href="api-HeightLayer.html">HeightLayer</a></li><li><a href="api-HeightContext.html">HeightContext</a></li><li><a href="api-NoiseLayer.html">NoiseLayer</a></li><li><a href="api-RidgedNoiseLayer.html">RidgedNoiseLayer</a></li><li><a href="api-IslandMaskLayer.html">IslandMaskLayer</a></li><li><a href="api-ArchipelagoMaskLayer.html">ArchipelagoMaskLayer</a></li><li><a href="api-HydraulicErosionLayer.html">HydraulicErosionLayer</a></li><li><a href="api-HydraulicErosionAdvanced.html">HydraulicErosionAdvanced</a></li><li><a href="api-ThermalErosionLayer.html">ThermalErosionLayer</a></li><li><a href="api-RiverLayer.html">RiverLayer</a></li><li><a href="api-Island.html">Island</a></li><li><a href="api-River.html" class="current" aria-current="page">River</a><ul class="members"><li><a href="#Points">Points</a></li><li><a href="#Width">Width</a></li><li><a href="#End">End</a></li><li><a href="#Length">Length</a></li><li><a href="#WorldPoint">WorldPoint</a></li></ul></li><li><a href="api-Lake.html">Lake</a></li><li><a href="api-GradientNoise.html">GradientNoise</a></li><li><a href="api-TerrainTemplate.html">TerrainTemplate</a></li><li><a href="api-TemplateMode.html">TemplateMode</a></li><li><a href="api-NoiseCombine.html">NoiseCombine</a></li><li><a href="api-IslandShape.html">IslandShape</a></li><li><a href="api-RiverEnd.html">RiverEnd</a></li><li><a href="api-ExecutionMode.html">ExecutionMode</a></li></ul></details></li><li><details><summary>Textures</summary><ul><li><a href="api-TerrainTexturing.html">TerrainTexturing</a></li><li><a href="api-TextureProfile.html">TextureProfile</a></li><li><a href="api-TextureRule.html">TextureRule</a></li><li><a href="api-HeightReference.html">HeightReference</a></li></ul></details></li><li><details><summary>Areas</summary><ul><li><a href="api-Area.html">Area</a></li><li><a href="api-BlockedArea.html">BlockedArea</a></li><li><a href="api-AreaOfEffect.html">AreaOfEffect</a></li><li><a href="api-AreaShape.html">AreaShape</a></li></ul></details></li></ul><h2>About</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="license.html">License</a></li><li><a href="third-party-notices.html">Third-party notices</a></li></ul></nav>
+  <main>
+    <article>
+<h1>River</h1>
+<p class="namespace">Struct in <code>FuahGames.LevelDesignerPro.Terrains</code></p>
+<pre class="signature">public readonly struct River</pre>
+<p>A river after a <a href="api-RiverLayer.html"><code>RiverLayer</code></a> generation. Positions are local to the terrain: X and Z in meters from its
+corner, Y in meters above the bottom of the terrain, along the bed of the channel (heights never rise downstream).</p>
+<section class="member"><div class="about"><h2 id="River">Constructor <small>constructor</small></h2><div class="overload" data-member="River" data-params="points,width,end,length"><pre class="signature">River(
+    Vector3[] points,
+    float width,
+    RiverEnd end,
+    float length)</pre><p>Creates a river description.</p><h3>Parameters</h3><dl><dt><strong>points</strong> <code>Vector3[]</code></dt><dd>Bed of the channel from source to end, in terrain-local meters.</dd><dt><strong>width</strong> <code>float</code></dt><dd>Width in meters.</dd><dt><strong>end</strong> <code><a href="api-RiverEnd.html">RiverEnd</a></code></dt><dd>How the river ended.</dd><dt><strong>length</strong> <code>float</code></dt><dd>Length in meters.</dd></dl><h3>Throws</h3><dl><dt><code>ArgumentNullException</code></dt><dd><code>points</code> is null.</dd></dl></div></div></section>
+<section class="member"><div class="about"><h2 id="Points">Points <small>property</small></h2><div class="overload" data-member="Points" data-params=""><pre class="signature">IReadOnlyList&lt;Vector3&gt; Points { get; }</pre><p>The bed of the channel from the source to the end, in terrain-local meters.</p></div></div></section>
+<section class="member"><div class="about"><h2 id="Width">Width <small>property</small></h2><div class="overload" data-member="Width" data-params=""><pre class="signature">float Width { get; }</pre><p>Width of the channel in meters.</p></div></div></section>
+<section class="member"><div class="about"><h2 id="End">End <small>property</small></h2><div class="overload" data-member="End" data-params=""><pre class="signature">RiverEnd End { get; }</pre><p>How the river ended.</p></div></div></section>
+<section class="member"><div class="about"><h2 id="Length">Length <small>property</small></h2><div class="overload" data-member="Length" data-params=""><pre class="signature">float Length { get; }</pre><p>Length in meters, measured along the cells the river flowed through.</p></div></div></section>
+<section class="member"><div class="about"><h2 id="WorldPoint">WorldPoint <small>method</small></h2><div class="overload" data-member="WorldPoint" data-params="terrain,index"><pre class="signature">Vector3 WorldPoint(
+    Terrain terrain,
+    int index)</pre><p>World position of point <code>index</code>: the terrain&#x27;s position plus the local point.</p><h3>Parameters</h3><dl><dt><strong>terrain</strong> <code>Terrain</code></dt><dd>The terrain the river was generated on.</dd><dt><strong>index</strong> <code>int</code></dt><dd>Index in <a href="#Points"><code>Points</code></a>.</dd></dl><h3>Returns</h3><dl><dt><code>Vector3</code></dt><dd>The position in world space.</dd></dl><h3>Throws</h3><dl><dt><code>ArgumentNullException</code></dt><dd><code>terrain</code> is null.</dd></dl></div></div></section>
+    </article>
+    <div class="pager"><a class="previous" href="api-Island.html"><span>Previous</span>Island</a><a class="next" href="api-Lake.html"><span>Next</span>Lake</a></div>
+  </main>
+  
+</div>
+</body>
+</html>
