@@ -33,6 +33,10 @@ namespace FuahGames.LevelDesignerPro.Placement
         private bool enabled = true;
 
         [SerializeField]
+        [Tooltip("Place this entry as a terrain tree, drawn by the engine's Terrain, instead of a GameObject. The prefab must be usable as a terrain tree (a mesh on its root, or an LOD Group). Trees stand upright and only go on the engine's Terrain.")]
+        private bool placeAsTerrainTree;
+
+        [SerializeField]
         [Min(0f)]
         [Tooltip("Relative chance of this entry in weighted random picks. 0 excludes it from random picks.")]
         private float weight = 1f;
@@ -64,6 +68,18 @@ namespace FuahGames.LevelDesignerPro.Placement
         [Min(0.01f)]
         [Tooltip("Each instance's scale is multiplied by a random uniform factor between Min and Max. Set both to the same value for a fixed factor.")]
         private float maxScale = 1.2f;
+
+        [SerializeField]
+        [Tooltip("Pick a separate random factor for each axis, between Min Axis Scale and Max Axis Scale, instead of one uniform factor. A terrain tree takes X as its width and Y as its height.")]
+        private bool scalePerAxis;
+
+        [SerializeField]
+        [Tooltip("Lowest scale factor per axis. Each axis is picked on its own; equal values give a fixed factor.")]
+        private Vector3 minAxisScale = new Vector3(0.8f, 0.8f, 0.8f);
+
+        [SerializeField]
+        [Tooltip("Highest scale factor per axis.")]
+        private Vector3 maxAxisScale = new Vector3(1.2f, 1.2f, 1.2f);
 
         [SerializeField]
         [Tooltip("Use this entry's slope range instead of the engine's, for example to keep trees on fairly flat ground.")]
@@ -169,6 +185,18 @@ namespace FuahGames.LevelDesignerPro.Placement
             set => enabled = value;
         }
 
+        /// <summary>
+        /// Whether the entry is placed as a terrain tree on the engine's <see cref="LevelDesignerEngine.Terrain"/> instead of
+        /// as a GameObject (see <see cref="TerrainTrees"/>). Trees stand upright (alignment and tilt are ignored), take the
+        /// rotation range and the scale range (as the tree's width and height scale, not multiplied by the prefab's), and
+        /// only go on the engine's terrain. Off by default.
+        /// </summary>
+        public bool PlaceAsTerrainTree
+        {
+            get => placeAsTerrainTree;
+            set => placeAsTerrainTree = value;
+        }
+
         /// <summary>Relative chance in weighted random picks; 0 excludes the entry from them. Negative values become
         /// 0.</summary>
         public float Weight
@@ -223,6 +251,30 @@ namespace FuahGames.LevelDesignerPro.Placement
         {
             get => maxScale;
             set => maxScale = Mathf.Max(0.01f, value);
+        }
+
+        /// <summary>
+        /// With <see cref="OverrideScale"/>, pick each axis on its own between <see cref="MinAxisScale"/> and
+        /// <see cref="MaxAxisScale"/> instead of one uniform factor. A terrain tree takes X as its width and Y as its height.
+        /// </summary>
+        public bool ScalePerAxis
+        {
+            get => scalePerAxis;
+            set => scalePerAxis = value;
+        }
+
+        /// <summary>With <see cref="ScalePerAxis"/>, the lowest factor of each axis (at least 0.01).</summary>
+        public Vector3 MinAxisScale
+        {
+            get => minAxisScale;
+            set => minAxisScale = Vector3.Max(value, Vector3.one * 0.01f);
+        }
+
+        /// <summary>With <see cref="ScalePerAxis"/>, the highest factor of each axis (at least 0.01).</summary>
+        public Vector3 MaxAxisScale
+        {
+            get => maxAxisScale;
+            set => maxAxisScale = Vector3.Max(value, Vector3.one * 0.01f);
         }
 
         /// <summary>Whether <see cref="MinSlope"/> and <see cref="MaxSlope"/> replace the engine's slope range.</summary>
@@ -443,7 +495,7 @@ namespace FuahGames.LevelDesignerPro.Placement
         // With Don't place, an entry that follows the ground doesn't accept a surface steeper than its Max Tilt.
         private bool AcceptsTilt(PrefabGenerationSettings settings, float slope)
         {
-            if (!AlignsToSurface(settings))
+            if (placeAsTerrainTree || !AlignsToSurface(settings))
                 return true;
 
             ResolveTilt(settings, out var limit, out var fallback, out _);

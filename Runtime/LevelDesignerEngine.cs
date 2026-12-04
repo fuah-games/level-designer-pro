@@ -58,6 +58,13 @@ namespace FuahGames.LevelDesignerPro
         [SerializeField]
         private List<BlockedArea> blockedAreas = new List<BlockedArea>();
 
+        // Prefabs this engine has placed as terrain trees, so clearing can remove exactly those.
+        [SerializeField]
+        [HideInInspector]
+        private List<GameObject> treePrefabs = new List<GameObject>();
+
+        internal List<GameObject> TreePrefabs => treePrefabs;
+
         // In play mode, the copy of the terrain's data that generation writes to, so the asset on disk stays untouched.
         private TerrainData runtimeTerrainData;
 

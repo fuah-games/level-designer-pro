@@ -39,7 +39,7 @@ LOGO = PACKAGE / "Editor" / "Icons" / "FuahGamesLogo.png"
 # The API reference: every public type of Runtime, grouped (the build fails if one is missing here).
 API_GROUPS = {
     "Core": ["LevelDesignerEngine", "RandomSettings", "GenerationScope", "SeededRandom", "LevelDesignerPro"],
-    "Placement": ["ObjectPlacement", "PrefabPalette", "PaletteEntry", "PrefabGenerationSettings", "IObjectSpawner",
+    "Placement": ["ObjectPlacement", "TerrainTrees", "PrefabPalette", "PaletteEntry", "PrefabGenerationSettings", "IObjectSpawner",
                   "PoissonDisc", "DensityNoise", "PlacementMode", "SingleModePick", "AreaDistribution",
                   "EntryAlignment", "TiltFallback"],
     "Terrain": ["TerrainGeneration", "TerrainProfile", "HeightLayer", "HeightContext", "NoiseLayer",

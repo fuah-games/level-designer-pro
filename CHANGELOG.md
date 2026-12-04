@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Terrain trees: a palette entry with **Place as Terrain Tree** is drawn by the engine's Terrain instead of becoming a
+  GameObject. `TerrainTrees` counts and clears them, and **Clear Placed Objects** removes them.
+- Per-axis scale: **Override Scale** on a palette entry can pick X, Y and Z separately (**Per Axis**).
+
 ## [1.0.0] - 2026-11-29
 
 First public release.

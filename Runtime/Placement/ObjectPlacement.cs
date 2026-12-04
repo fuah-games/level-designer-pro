@@ -156,10 +156,10 @@ namespace FuahGames.LevelDesignerPro.Placement
 
             var settings = engine.PrefabGeneration;
             if (settings.SingleModePick == SingleModePick.WeightedRandom)
-                return palette.Entries.Exists(entry => entry != null && entry.IsPickable && entry.AcceptsSurface(settings, position, normal));
+                return palette.Entries.Exists(entry => entry != null && entry.IsPickable && Accepts(engine, entry, position, normal));
 
             var selected = engine.SelectedEntry;
-            return selected != null && selected.IsPlaceable && selected.AcceptsSurface(settings, position, normal);
+            return selected != null && selected.IsPlaceable && Accepts(engine, selected, position, normal);
         }
 
         /// <summary>
@@ -169,7 +169,8 @@ namespace FuahGames.LevelDesignerPro.Placement
         /// <remarks>One generation: it uses the engine's seed, or joins an open generation scope. A single Undo step in edit mode.</remarks>
         /// <param name="engine">The engine that supplies the palette, settings and seed, and parents the instance.</param>
         /// <param name="position">Where to place it, in world space.</param>
-        /// <returns>The instance, or null when a filter or a blocked area rejects the point.</returns>
+        /// <returns>The instance, or null when a filter or a blocked area rejects the point, or when the entry placed a
+        /// terrain tree (see <see cref="PaletteEntry.PlaceAsTerrainTree"/>).</returns>
         /// <exception cref="ArgumentNullException"><paramref name="engine"/> is null.</exception>
         /// <exception cref="InvalidOperationException">The engine has no palette, or nothing in it can be placed.</exception>
         public static GameObject Place(LevelDesignerEngine engine, Vector3 position)
@@ -189,7 +190,8 @@ namespace FuahGames.LevelDesignerPro.Placement
         /// <param name="engine">The engine that supplies the palette, settings and seed, and parents the instance.</param>
         /// <param name="position">The surface point, in world space.</param>
         /// <param name="normal">The surface normal at that point.</param>
-        /// <returns>The instance, or null when a filter or a blocked area rejects the point.</returns>
+        /// <returns>The instance, or null when a filter or a blocked area rejects the point, or when the entry placed a
+        /// terrain tree (see <see cref="PaletteEntry.PlaceAsTerrainTree"/>).</returns>
         /// <exception cref="ArgumentNullException"><paramref name="engine"/> is null.</exception>
         /// <exception cref="InvalidOperationException">The engine has no palette, or nothing in it can be placed.</exception>
         public static GameObject Place(LevelDesignerEngine engine, Vector3 position, Vector3 normal)
@@ -204,9 +206,8 @@ namespace FuahGames.LevelDesignerPro.Placement
                 if (!IsAllowedAt(engine, position, normal))
                     return null;
 
-                var settings = engine.PrefabGeneration;
-                return InGeneration(engine, "Place Prefab", random => PlaceEntry(engine,
-                    palette.PickWeighted(random, entry => entry.AcceptsSurface(settings, position, normal)), position, normal, random));
+                return InGeneration(engine, "Place Prefab", random => PlaceOne(engine,
+                    palette.PickWeighted(random, entry => Accepts(engine, entry, position, normal)), position, normal, random));
             }
 
             var entry = engine.SelectedEntry ?? throw new InvalidOperationException("No palette entry selected to place.");
@@ -224,7 +225,8 @@ namespace FuahGames.LevelDesignerPro.Placement
         /// <param name="prefab">The prefab to place.</param>
         /// <param name="position">The surface point, in world space.</param>
         /// <param name="normal">The surface normal at that point.</param>
-        /// <returns>The instance, or null when a filter or a blocked area rejects the point.</returns>
+        /// <returns>The instance, or null when a filter or a blocked area rejects the point, or when the entry placed a
+        /// terrain tree (see <see cref="PaletteEntry.PlaceAsTerrainTree"/>).</returns>
         /// <exception cref="ArgumentNullException"><paramref name="engine"/> or <paramref name="prefab"/> is null.</exception>
         public static GameObject Place(LevelDesignerEngine engine, GameObject prefab, Vector3 position, Vector3 normal)
         {
@@ -247,7 +249,8 @@ namespace FuahGames.LevelDesignerPro.Placement
         /// <param name="entry">The entry to place. Its weight and count limits are ignored.</param>
         /// <param name="position">The surface point, in world space.</param>
         /// <param name="normal">The surface normal at that point.</param>
-        /// <returns>The instance, or null when a filter or a blocked area rejects the point.</returns>
+        /// <returns>The instance, or null when a filter or a blocked area rejects the point, or when the entry placed a
+        /// terrain tree (see <see cref="PaletteEntry.PlaceAsTerrainTree"/>).</returns>
         /// <exception cref="ArgumentNullException"><paramref name="engine"/> or <paramref name="entry"/> is null.</exception>
         /// <exception cref="InvalidOperationException">The entry is disabled or has no prefab.</exception>
         public static GameObject Place(LevelDesignerEngine engine, PaletteEntry entry, Vector3 position, Vector3 normal)
@@ -259,10 +262,10 @@ namespace FuahGames.LevelDesignerPro.Placement
             if (!entry.IsPlaceable)
                 throw new InvalidOperationException("The palette entry is disabled or has no prefab.");
             // Checked before the generation starts, so a filtered point keeps the seed and records no Undo step.
-            if (engine.IsBlockedAt(position) || !entry.AcceptsSurface(engine.PrefabGeneration, position, normal))
+            if (engine.IsBlockedAt(position) || !Accepts(engine, entry, position, normal))
                 return null;
 
-            return InGeneration(engine, $"Place {entry.Prefab.name}", random => PlaceEntry(engine, entry, position, normal, random));
+            return InGeneration(engine, $"Place {entry.Prefab.name}", random => PlaceOne(engine, entry, position, normal, random));
         }
 
         /// <summary>
@@ -279,7 +282,7 @@ namespace FuahGames.LevelDesignerPro.Placement
         /// <param name="center">Center of the area, on or near the surface, in world space.</param>
         /// <param name="normal">Direction the area faces, usually the surface normal at the center.</param>
         /// <param name="layerMask">Narrows the layers that count as ground, together with the engine's Surface Layers.</param>
-        /// <returns>The instances placed, possibly none.</returns>
+        /// <returns>The instances placed, possibly none. Terrain trees count toward Density but aren't in the list.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="engine"/> is null.</exception>
         /// <exception cref="InvalidOperationException">The engine has no palette, or no entry can be picked.</exception>
         public static IReadOnlyList<GameObject> PlaceInArea(LevelDesignerEngine engine, Vector3 center, Vector3 normal, int layerMask = Physics.DefaultRaycastLayers)
@@ -335,7 +338,20 @@ namespace FuahGames.LevelDesignerPro.Placement
                 return generate(engine.StartGeneration());
         }
 
-        private static GameObject PlaceEntry(LevelDesignerEngine engine, PaletteEntry entry, Vector3 position, Vector3 normal, SeededRandom random)
+        // The entry's surface filters, plus what a terrain tree needs: a spot on the engine's terrain.
+        private static bool Accepts(LevelDesignerEngine engine, PaletteEntry entry, Vector3 position, Vector3 normal) =>
+            entry.AcceptsSurface(engine.PrefabGeneration, position, normal) && (!entry.PlaceAsTerrainTree || TerrainTrees.CanHost(engine, position));
+
+        private static GameObject PlaceOne(LevelDesignerEngine engine, PaletteEntry entry, Vector3 position, Vector3 normal, SeededRandom random)
+        {
+            var trees = new TreeBatch(engine);
+            var instance = PlaceEntry(engine, entry, position, normal, random, trees);
+            trees.Write();
+            return instance;
+        }
+
+        // Places one instance: a GameObject, returned, or a terrain tree added to the batch (null).
+        private static GameObject PlaceEntry(LevelDesignerEngine engine, PaletteEntry entry, Vector3 position, Vector3 normal, SeededRandom random, TreeBatch trees)
         {
             var settings = engine.PrefabGeneration;
             var prefab = entry.Prefab;
@@ -354,12 +370,28 @@ namespace FuahGames.LevelDesignerPro.Placement
             // Spin around world up first, then tilt onto the surface, so the spin ends up around the normal.
             var rotation = Quaternion.FromToRotation(Vector3.up, up) * Quaternion.AngleAxis(angle, Vector3.up) * prefab.transform.rotation;
 
-            var scale = entry.OverrideScale
-                ? RandomInRange(random, entry.MinScale, entry.MaxScale)
-                : RandomInRange(random, settings.MinScale, settings.MaxScale);
+            Vector3 scale;
+            if (entry.OverrideScale && entry.ScalePerAxis)
+            {
+                scale.x = RandomInRange(random, entry.MinAxisScale.x, entry.MaxAxisScale.x);
+                scale.y = RandomInRange(random, entry.MinAxisScale.y, entry.MaxAxisScale.y);
+                scale.z = RandomInRange(random, entry.MinAxisScale.z, entry.MaxAxisScale.z);
+            }
+            else
+            {
+                scale = Vector3.one * (entry.OverrideScale
+                    ? RandomInRange(random, entry.MinScale, entry.MaxScale)
+                    : RandomInRange(random, settings.MinScale, settings.MaxScale));
+            }
+
+            if (entry.PlaceAsTerrainTree)
+            {
+                trees.Add(prefab, position, angle, scale.x, scale.y);
+                return null;
+            }
 
             var instance = Spawn(engine, prefab, position, rotation);
-            instance.transform.localScale = prefab.transform.localScale * scale;
+            instance.transform.localScale = Vector3.Scale(prefab.transform.localScale, scale);
             return instance;
         }
 
@@ -372,6 +404,9 @@ namespace FuahGames.LevelDesignerPro.Placement
             var height = settings.AreaRadius + 1f;
 
             var placed = new List<GameObject>(settings.Density);
+            var trees = new TreeBatch(engine);
+            // Objects and terrain trees both count toward Density.
+            int PlacedCount() => placed.Count + trees.Count;
             // Points dropped by the noise count toward Density, so clearings stay clear instead of being refilled.
             var droppedByNoise = 0;
 
@@ -387,9 +422,15 @@ namespace FuahGames.LevelDesignerPro.Placement
                 return TryGetSurfacePoint(engine, new Ray(origin, -axis), out hit, height * 2f, layerMask) && !engine.IsBlockedAt(hit.point);
             }
 
+            bool AcceptsHit(PaletteEntry candidate, RaycastHit hit) =>
+                candidate.AcceptsSurface(settings, hit.point, hit.normal)
+                && (!candidate.PlaceAsTerrainTree || TerrainTrees.IsOwnTerrain(engine, hit.collider));
+
             void Add(PaletteEntry entry, RaycastHit hit)
             {
-                placed.Add(PlaceEntry(engine, entry, hit.point, hit.normal, random));
+                var instance = PlaceEntry(engine, entry, hit.point, hit.normal, random, trees);
+                if (instance != null)
+                    placed.Add(instance);
                 if (entry.LimitCount)
                     counts[entry] = CountOf(entry) + 1;
             }
@@ -415,7 +456,7 @@ namespace FuahGames.LevelDesignerPro.Placement
 
                 // No entry accepts this point's slope or height (or has room under its Max Count): skip it
                 // (Even Spacing then tries the next point).
-                bool Fits(PaletteEntry candidate) => UnderMax(candidate) && candidate.AcceptsSurface(settings, hit.point, hit.normal);
+                bool Fits(PaletteEntry candidate) => UnderMax(candidate) && AcceptsHit(candidate, hit);
                 var anyFits = false;
                 foreach (var candidate in candidates)
                     anyFits |= Fits(candidate);
@@ -451,7 +492,7 @@ namespace FuahGames.LevelDesignerPro.Placement
                     // by the next ones; points dropped by the noise are not.
                     var spaced = PoissonDisc.SampleDisc(settings.AreaRadius, settings.MinDistance, random);
                     PoissonDisc.Shuffle(spaced, random);
-                    for (var i = 0; i < spaced.Count && placed.Count + droppedByNoise < settings.Density; i++)
+                    for (var i = 0; i < spaced.Count && PlacedCount() + droppedByNoise < settings.Density; i++)
                         TryPlace(spaced[i]);
                 }
                 else
@@ -460,6 +501,7 @@ namespace FuahGames.LevelDesignerPro.Placement
                         TryPlace(random.InsideUnitCircle() * settings.AreaRadius);
                 }
 
+                trees.Write();
                 return placed;
             }
 
@@ -484,7 +526,7 @@ namespace FuahGames.LevelDesignerPro.Placement
             var remaining = new List<Vector2>(points.Count);
             foreach (var point in points)
             {
-                if (outstanding == 0 || placed.Count >= settings.Density)
+                if (outstanding == 0 || PlacedCount() >= settings.Density)
                 {
                     remaining.Add(point);
                     continue;
@@ -495,7 +537,7 @@ namespace FuahGames.LevelDesignerPro.Placement
 
                 bool NeedsMore(PaletteEntry candidate) =>
                     CountOf(candidate) < candidate.EffectiveMinCount && UnderMax(candidate)
-                    && candidate.AcceptsSurface(settings, hit.point, hit.normal);
+                    && AcceptsHit(candidate, hit);
 
                 var entry = PickKept(hit, NeedsMore);
                 if (entry == null)
@@ -511,17 +553,18 @@ namespace FuahGames.LevelDesignerPro.Placement
             // Then the rest by weight, as without limits, skipping entries at their Max Count.
             if (settings.Distribution == AreaDistribution.EvenSpacing)
             {
-                for (var i = 0; i < remaining.Count && placed.Count + droppedByNoise < settings.Density; i++)
+                for (var i = 0; i < remaining.Count && PlacedCount() + droppedByNoise < settings.Density; i++)
                     TryPlace(remaining[i]);
             }
             else
             {
                 // Random mode makes one attempt per point: Density in all, the minimums included.
-                var attempts = Mathf.Max(0, settings.Density - placed.Count);
+                var attempts = Mathf.Max(0, settings.Density - PlacedCount());
                 for (var i = 0; i < attempts && i < remaining.Count; i++)
                     TryPlace(remaining[i]);
             }
 
+            trees.Write();
             return placed;
         }
 
@@ -545,13 +588,16 @@ namespace FuahGames.LevelDesignerPro.Placement
             return Mathf.Approximately(min, max) ? min : random.Range(min, max);
         }
 
-        /// <summary>Destroys every object placed under the engine, that is, all of its children.</summary>
+        /// <summary>
+        /// Destroys every object placed under the engine, that is, all of its children, and removes the terrain trees it
+        /// placed (see <see cref="TerrainTrees.Clear"/>).
+        /// </summary>
         /// <remarks>
         /// Not a generation: the seed isn't used. In edit mode it is a single Undo step (part of the scope's step inside a
         /// generation scope). In play mode the objects are destroyed at the end of the frame.
         /// </remarks>
         /// <param name="engine">The engine to clear.</param>
-        /// <returns>The number of objects destroyed.</returns>
+        /// <returns>The number of objects destroyed plus terrain trees removed.</returns>
         /// <exception cref="ArgumentNullException"><paramref name="engine"/> is null.</exception>
         public static int ClearPlaced(LevelDesignerEngine engine)
         {
@@ -564,6 +610,7 @@ namespace FuahGames.LevelDesignerPro.Placement
                 children.Add(child.gameObject);
 
             // Inside a generation scope, the clear is part of the scope's Undo step.
+            int treesRemoved;
             using (engine.ActiveGeneration == null ? EditorBeginBatch?.Invoke($"Clear {engine.name}") : null)
             {
                 foreach (var child in children)
@@ -575,9 +622,11 @@ namespace FuahGames.LevelDesignerPro.Placement
                     else
                         UnityEngine.Object.DestroyImmediate(child);
                 }
+
+                treesRemoved = TerrainTrees.Clear(engine);
             }
 
-            return children.Count;
+            return children.Count + treesRemoved;
         }
 
         /// <summary>

@@ -67,7 +67,16 @@ if (ObjectPlacement.TryGetSurfacePoint(engine, new Ray(origin, Vector3.down), ou
 | `CanGenerate(engine, out problem)` | Whether the palette has something to place |
 | `IsAllowedAt(engine, position, normal)` | Whether a single placement would place something there |
 | `TryGetSurfacePoint(engine, ray, out hit)` | Raycast to the ground, honoring Surface Layers and Ignore Placed Objects |
-| `ClearPlaced(engine)` | Destroy everything placed under the engine and return the count |
+| `ClearPlaced(engine)` | Destroy everything placed under the engine, and its terrain trees, and return the count |
+
+Entries with `PlaceAsTerrainTree` become [terrain trees](palettes.md#terrain-trees): placement returns no GameObject for
+them. `TerrainTrees.Count(engine)` and `TerrainTrees.Clear(engine)` count and remove them.
+
+```csharp
+palette.Entries[0].PlaceAsTerrainTree = true;
+ObjectPlacement.PlaceInArea(engine, center, Vector3.up);
+Debug.Log($"{TerrainTrees.Count(engine)} trees");
+```
 
 `Place` returns null when the filters or a blocked area reject the point. The placement methods throw
 `InvalidOperationException` when there is nothing to place.

@@ -1,3 +1,4 @@
+using FuahGames.LevelDesignerPro.Placement;
 using System.Linq;
 using FuahGames.LevelDesignerPro.Editor.Areas;
 using FuahGames.LevelDesignerPro.Editor.Terrains;
@@ -88,6 +89,31 @@ namespace FuahGames.LevelDesignerPro.Editor.Tests
 
             Undo.PerformUndo();
             Assert.That(AnyAbove(Heights(), 0f), Is.False);
+        }
+
+        [Test]
+        public void PlacingTerrainTrees_InEditMode_IsOneUndoStep()
+        {
+            var pine = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            pine.transform.position = new Vector3(0f, -1000f, 0f);
+            var palette = PrefabPalette.Create(pine);
+            palette.Entries[0].PlaceAsTerrainTree = true;
+            engine.Palette = palette;
+            engine.PrefabGeneration.Density = 10;
+            engine.PrefabGeneration.AreaRadius = 5f;
+            engine.Randomness.SetFixedSeed(5);
+            Physics.SyncTransforms();
+            var terrain = engine.Terrain;
+            var center = terrain.transform.position + new Vector3(terrain.terrainData.size.x / 2f, 0f, terrain.terrainData.size.z / 2f);
+            Undo.IncrementCurrentGroup();
+
+            ObjectPlacement.PlaceInArea(engine, center, Vector3.up);
+            Assert.That(terrain.terrainData.treeInstanceCount, Is.GreaterThan(0));
+
+            Undo.PerformUndo();
+            Assert.That(terrain.terrainData.treeInstanceCount, Is.Zero);
+            Object.DestroyImmediate(pine);
+            Object.DestroyImmediate(palette);
         }
 
         [Test]

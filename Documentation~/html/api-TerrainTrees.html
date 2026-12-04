@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TerrainTrees - FUAH Games Level Designer PRO</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="api">
+<header>
+  <a class="brand" href="index.html">
+    <img src="logo.png" alt="FUAH Games" width="44" height="44">
+    <span><strong>Level Designer PRO</strong><small>Procedural environments for Unity</small></span>
+  </a>
+</header>
+<div class="layout">
+  <nav aria-label="Pages"><h2>Start here</h2><ul><li><a href="index.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li></ul><h2>Placing prefabs</h2><ul><li><a href="placement.html">Prefab placement</a></li><li><a href="palettes.html">Prefab palettes</a></li></ul><h2>Shaping the ground</h2><ul><li><a href="terrain.html">Terrain generation</a></li><li><a href="erosion.html">Erosion</a></li><li><a href="rivers.html">Rivers</a></li><li><a href="custom-layers.html">Custom layers</a></li><li><a href="textures.html">Texture painting</a></li></ul><h2>Across features</h2><ul><li><a href="areas.html">Areas</a></li><li><a href="seeds.html">Seeds</a></li><li><a href="scripting.html">Scripting</a></li></ul><h2>API reference</h2><ul><li><a href="api.html">All types</a></li><li><details><summary>Core</summary><ul><li><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></li><li><a href="api-RandomSettings.html">RandomSettings</a></li><li><a href="api-GenerationScope.html">GenerationScope</a></li><li><a href="api-SeededRandom.html">SeededRandom</a></li><li><a href="api-LevelDesignerPro.html">LevelDesignerPro</a></li></ul></details></li><li><details open><summary>Placement</summary><ul><li><a href="api-ObjectPlacement.html">ObjectPlacement</a></li><li><a href="api-TerrainTrees.html" class="current" aria-current="page">TerrainTrees</a><ul class="members"><li><a href="#Count">Count</a></li><li><a href="#Clear">Clear</a></li></ul></li><li><a href="api-PrefabPalette.html">PrefabPalette</a></li><li><a href="api-PaletteEntry.html">PaletteEntry</a></li><li><a href="api-PrefabGenerationSettings.html">PrefabGenerationSettings</a></li><li><a href="api-IObjectSpawner.html">IObjectSpawner</a></li><li><a href="api-PoissonDisc.html">PoissonDisc</a></li><li><a href="api-DensityNoise.html">DensityNoise</a></li><li><a href="api-PlacementMode.html">PlacementMode</a></li><li><a href="api-SingleModePick.html">SingleModePick</a></li><li><a href="api-AreaDistribution.html">AreaDistribution</a></li><li><a href="api-EntryAlignment.html">EntryAlignment</a></li><li><a href="api-TiltFallback.html">TiltFallback</a></li></ul></details></li><li><details><summary>Terrain</summary><ul><li><a href="api-TerrainGeneration.html">TerrainGeneration</a></li><li><a href="api-TerrainProfile.html">TerrainProfile</a></li><li><a href="api-HeightLayer.html">HeightLayer</a></li><li><a href="api-HeightContext.html">HeightContext</a></li><li><a href="api-NoiseLayer.html">NoiseLayer</a></li><li><a href="api-RidgedNoiseLayer.html">RidgedNoiseLayer</a></li><li><a href="api-IslandMaskLayer.html">IslandMaskLayer</a></li><li><a href="api-ArchipelagoMaskLayer.html">ArchipelagoMaskLayer</a></li><li><a href="api-HydraulicErosionLayer.html">HydraulicErosionLayer</a></li><li><a href="api-HydraulicErosionAdvanced.html">HydraulicErosionAdvanced</a></li><li><a href="api-ThermalErosionLayer.html">ThermalErosionLayer</a></li><li><a href="api-RiverLayer.html">RiverLayer</a></li><li><a href="api-Island.html">Island</a></li><li><a href="api-River.html">River</a></li><li><a href="api-Lake.html">Lake</a></li><li><a href="api-GradientNoise.html">GradientNoise</a></li><li><a href="api-TerrainTemplate.html">TerrainTemplate</a></li><li><a href="api-TemplateMode.html">TemplateMode</a></li><li><a href="api-NoiseCombine.html">NoiseCombine</a></li><li><a href="api-IslandShape.html">IslandShape</a></li><li><a href="api-RiverEnd.html">RiverEnd</a></li><li><a href="api-ExecutionMode.html">ExecutionMode</a></li></ul></details></li><li><details><summary>Textures</summary><ul><li><a href="api-TerrainTexturing.html">TerrainTexturing</a></li><li><a href="api-TextureProfile.html">TextureProfile</a></li><li><a href="api-TextureRule.html">TextureRule</a></li><li><a href="api-HeightReference.html">HeightReference</a></li></ul></details></li><li><details><summary>Areas</summary><ul><li><a href="api-Area.html">Area</a></li><li><a href="api-BlockedArea.html">BlockedArea</a></li><li><a href="api-AreaOfEffect.html">AreaOfEffect</a></li><li><a href="api-AreaShape.html">AreaShape</a></li></ul></details></li></ul><h2>About</h2><ul><li><a href="changelog.html">Changelog</a></li><li><a href="license.html">License</a></li><li><a href="third-party-notices.html">Third-party notices</a></li></ul></nav>
+  <main>
+    <article>
+<h1>TerrainTrees</h1>
+<p class="namespace">Class in <code>FuahGames.LevelDesignerPro.Placement</code></p>
+<pre class="signature">public static class TerrainTrees</pre>
+<p>The terrain trees placed by palette entries with <a href="api-PaletteEntry.html#PlaceAsTerrainTree"><code>PaletteEntry.PlaceAsTerrainTree</code></a> on: trees drawn by
+the engine&#x27;s <a href="api-LevelDesignerEngine.html#Terrain"><code>LevelDesignerEngine.Terrain</code></a> instead of GameObjects. In play mode they are written to a
+copy of the terrain data, so the asset on disk is never modified.</p>
+<section class="member"><div class="about"><h2 id="Count">Count <small>method</small></h2><div class="overload" data-member="Count" data-params="engine"><pre class="signature">static int Count(
+    LevelDesignerEngine engine)</pre><p>The number of trees on the engine&#x27;s terrain that came from this engine&#x27;s tree prefabs.</p><h3>Parameters</h3><dl><dt><strong>engine</strong> <code><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></code></dt><dd>The engine to check.</dd></dl><h3>Returns</h3><dl><dt><code>int</code></dt><dd>The count; 0 without a terrain.</dd></dl><h3>Throws</h3><dl><dt><code>System.ArgumentNullException</code></dt><dd><code>engine</code> is null.</dd></dl></div></div><div class="example"><div><h3>Example</h3><div class="code"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="p">(</span><span class="n">engine</span><span class="p">.</span><span class="n">BeginGeneration</span><span class="p">())</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">ObjectPlacement</span><span class="p">.</span><span class="n">ClearPlaced</span><span class="p">(</span><span class="n">engine</span><span class="p">);</span><span class="w"> </span><span class="c1">// also removes the trees of the previous generation</span>
+<span class="w">    </span><span class="n">TerrainGeneration</span><span class="p">.</span><span class="n">Generate</span><span class="p">(</span><span class="n">engine</span><span class="p">);</span>
+<span class="w">    </span><span class="n">ObjectPlacement</span><span class="p">.</span><span class="n">PlaceInArea</span><span class="p">(</span><span class="n">engine</span><span class="p">,</span><span class="w"> </span><span class="n">center</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="p">.</span><span class="n">up</span><span class="p">);</span><span class="w"> </span><span class="c1">// entries with PlaceAsTerrainTree become trees</span>
+<span class="p">}</span>
+
+<span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">$&quot;{TerrainTrees.Count(engine)} trees&quot;</span><span class="p">);</span>
+</code></pre></div></div></div></section>
+<section class="member"><div class="about"><h2 id="Clear">Clear <small>method</small></h2><div class="overload" data-member="Clear" data-params="engine"><pre class="signature">static int Clear(
+    LevelDesignerEngine engine)</pre><p>Removes from the engine&#x27;s terrain every tree of a prefab this engine has placed as a terrain tree (including
+trees of the same prefab painted by hand). Trees of other prefabs stay. <a href="api-ObjectPlacement.html#ClearPlaced"><code>ObjectPlacement.ClearPlaced</code></a>
+calls it. In edit mode it is one Undo step.</p><h3>Parameters</h3><dl><dt><strong>engine</strong> <code><a href="api-LevelDesignerEngine.html">LevelDesignerEngine</a></code></dt><dd>The engine to clear.</dd></dl><h3>Returns</h3><dl><dt><code>int</code></dt><dd>The number of trees removed.</dd></dl><h3>Throws</h3><dl><dt><code>System.ArgumentNullException</code></dt><dd><code>engine</code> is null.</dd></dl></div></div><div class="example"><div><h3>Example</h3><div class="code"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">removed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TerrainTrees</span><span class="p">.</span><span class="n">Clear</span><span class="p">(</span><span class="n">engine</span><span class="p">);</span>
+</code></pre></div></div></div></section>
+    </article>
+    <div class="pager"><a class="previous" href="api-ObjectPlacement.html"><span>Previous</span>ObjectPlacement</a><a class="next" href="api-PrefabPalette.html"><span>Next</span>PrefabPalette</a></div>
+  </main>
+  
+</div>
+</body>
+</html>

@@ -67,6 +67,9 @@ namespace FuahGames.LevelDesignerPro.Editor.Placement
         private VisualElement tiltOverride;
         private VisualElement tiltRange;
         private VisualElement tiltFade;
+        private VisualElement alignmentRow;
+        private VisualElement uniformScale;
+        private VisualElement axisScale;
         private Foldout orientationGroup;
         private Foldout surfaceGroup;
         private Foldout noiseGroup;
@@ -305,6 +308,7 @@ namespace FuahGames.LevelDesignerPro.Editor.Placement
                 detailsFields.Add(Field(entry, "prefab", "Prefab", typeof(GameObject)));
                 detailsFields.Add(Field(entry, "enabled", "Enabled"));
                 detailsFields.Add(Field(entry, "weight", "Weight"));
+                detailsFields.Add(Field(entry, "placeAsTerrainTree", "Place as Terrain Tree"));
 
                 detailsFields.Add(Field(entry, "limitCount", "Limit Count"));
                 countRange = Indented(Field(entry, "minCount", "Min Count"), Field(entry, "maxCount", "Max Count"));
@@ -335,8 +339,10 @@ namespace FuahGames.LevelDesignerPro.Editor.Placement
 
             alignmentDefault = DefaultLabel(AlignmentDefaultName);
             alignmentDefault.style.marginLeft = IndentWidth;
-            orientationGroup.Add(Field(entry, "alignment", "Alignment"));
-            orientationGroup.Add(alignmentDefault);
+            alignmentRow = new VisualElement();
+            alignmentRow.Add(Field(entry, "alignment", "Alignment"));
+            alignmentRow.Add(alignmentDefault);
+            orientationGroup.Add(alignmentRow);
 
             // The tilt limit only matters for entries that follow the ground, so it hides for Keep Upright.
             tiltFade = Indented(Field(entry, "fadeUntil", "Fade Until"));
@@ -354,7 +360,11 @@ namespace FuahGames.LevelDesignerPro.Editor.Placement
             orientationGroup.Add(rotationRange);
 
             orientationGroup.Add(OverrideRow(entry, "overrideScale", "Override Scale", ScaleDefaultName, out scaleDefault));
-            scaleRange = Indented(Field(entry, "minScale", "Min Scale"), Field(entry, "maxScale", "Max Scale"));
+            uniformScale = Indented(Field(entry, "minScale", "Min Scale"), Field(entry, "maxScale", "Max Scale"));
+            axisScale = Indented(Field(entry, "minAxisScale", "Min Axis Scale"), Field(entry, "maxAxisScale", "Max Axis Scale"));
+            scaleRange = Indented(Field(entry, "scalePerAxis", "Per Axis"), uniformScale, axisScale);
+            uniformScale.style.marginLeft = 0;
+            axisScale.style.marginLeft = 0;
             scaleRange.name = ScaleRangeName;
             orientationGroup.Add(scaleRange);
 
@@ -380,7 +390,12 @@ namespace FuahGames.LevelDesignerPro.Editor.Placement
 
         private void RefreshEntryState(PaletteEntry selected)
         {
-            var aligns = selected.Alignment != EntryAlignment.KeepUpright;
+            // Terrain trees always stand upright, so alignment and tilt don't apply to them.
+            var tree = selected.PlaceAsTerrainTree;
+            var aligns = !tree && selected.Alignment != EntryAlignment.KeepUpright;
+            alignmentRow.style.display = Display(!tree);
+            uniformScale.style.display = Display(!selected.ScalePerAxis);
+            axisScale.style.display = Display(selected.ScalePerAxis);
             rotationRange.style.display = Display(selected.OverrideRotation);
             scaleRange.style.display = Display(selected.OverrideScale);
             slopeRange.style.display = Display(selected.OverrideSlope);
@@ -392,7 +407,7 @@ namespace FuahGames.LevelDesignerPro.Editor.Placement
             tiltFade.style.display = Display(selected.TiltFallback == TiltFallback.FadeToUpright);
 
             // A closed group must not hide an exception, so its header counts them.
-            orientationGroup.text = GroupTitle("Orientation", Active(selected.Alignment != EntryAlignment.UseEngine,
+            orientationGroup.text = GroupTitle("Orientation", Active(!tree && selected.Alignment != EntryAlignment.UseEngine,
                 aligns && selected.OverrideTilt, selected.OverrideRotation, selected.OverrideScale));
             surfaceGroup.text = GroupTitle("Surface Filters", Active(selected.OverrideSlope, selected.OverrideHeight));
             noiseGroup.text = GroupTitle("Noise", Active(selected.OverrideNoise));

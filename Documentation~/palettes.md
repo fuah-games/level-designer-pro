@@ -15,6 +15,7 @@ Click **+** to add an entry and **-** to remove the selected one. Click a thumbn
 | **Prefab** | None | What the entry places. |
 | **Enabled** | On | Disabled entries are never placed. |
 | **Weight** | 1 | Relative chance in random picks. Weights 3, 2 and 1 give about 50%, 33% and 17%. 0 excludes the entry from random picks, but you can still place it when selected. |
+| **Place as Terrain Tree** | Off | The entry becomes [terrain trees](#terrain-trees) instead of GameObjects. |
 | **Limit Count** | Off | Shows **Min Count** and **Max Count**. |
 
 ### Count limits (Area mode)
@@ -28,6 +29,21 @@ shrines".
 - Limits apply to each click or call, or to a whole [generation scope](seeds.md#generation-scopes) from code.
 - Single mode ignores them.
 
+## Terrain trees
+
+With **Place as Terrain Tree** on, the entry's instances are drawn by the engine's **Terrain** instead of being
+GameObjects, which is much cheaper for forests. The prefab must work as a terrain tree: a mesh on its root, or an LOD
+Group.
+
+- Trees only go on the engine's Terrain; a point on a rock or another mesh is skipped.
+- Weights, filters, blocked areas, spacing, noise and count limits work as for objects, and trees count toward Density.
+- Trees always stand upright, so alignment and tilt don't apply. Rotation turns them, and the scale range is their width and
+  height scale (not multiplied by the prefab's). With **Per Axis**, X is the width and Y the height.
+- Placing them returns no GameObjects. **Clear Placed Objects** removes every tree of the prefabs this engine has placed
+  as trees; trees of other prefabs stay.
+- Like **Generate Terrain**, they are one Undo step in edit mode, and in play mode they go into a copy of the terrain data.
+- Reshaping the terrain doesn't move them: clear and place again.
+
 ## Overrides
 
 Overrides are the exceptions to the engine's [default rules](placement.md#default-rules) for one entry. A group's header
@@ -38,7 +54,7 @@ counts the active ones, and an override that is off shows the value it inherits.
 | **Alignment** | Use Engine | Or **Align To Surface Normal**, or **Keep Upright**. |
 | **Override Tilt Limit** | Off (30) | Its own **Max Tilt**, **On Steeper Ground** and **Fade Until**, for entries that follow the ground. |
 | **Override Rotation** | Off (-180 to 180) | Its own rotation range. |
-| **Override Scale** | Off (0.8 to 1.2) | Its own scale range. |
+| **Override Scale** | Off (0.8 to 1.2) | Its own scale range. **Per Axis** picks X, Y and Z separately, between **Min Axis Scale** and **Max Axis Scale**. |
 | **Override Slope** | Off (0 to 30) | Its own allowed slope. |
 | **Override Height** | Off (0 to 100) | Its own allowed world height. |
 | **Override Noise** | Off (scale 10, coverage 0.5) | Its own patches in Area mode, even when the engine's Noise is off. |

@@ -87,7 +87,8 @@ Nothing is placed inside a [blocked area](areas.md) that has **Block Prefabs** o
 
 ## Clearing
 
-**Clear Placed Objects**, in the engine component's context menu (⋮), deletes every child of the engine as one Undo step.
+**Clear Placed Objects**, in the engine component's context menu (⋮), deletes every child of the engine and the
+[terrain trees](palettes.md#terrain-trees) it placed, as one Undo step.
 
 ## From code
 
