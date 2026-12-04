@@ -25,6 +25,9 @@
 <h2 id="values">Values</h2><dl class="values">
 <dt id="Random" data-member="Random" data-params=""><code>Random</code></dt><dd>Independent random points: fast, but instances can clump or overlap.</dd>
 <dt id="EvenSpacing" data-member="EvenSpacing" data-params=""><code>EvenSpacing</code></dt><dd>Poisson disc sampling: no two instances closer than <a href="api-PrefabGenerationSettings.html#MinDistance"><code>PrefabGenerationSettings.MinDistance</code></a>.</dd>
+<dt id="SpacedRandom" data-member="SpacedRandom" data-params=""><code>SpacedRandom</code></dt><dd>Random points, keeping only those at least <a href="api-PrefabGenerationSettings.html#MinDistance"><code>PrefabGenerationSettings.MinDistance</code></a> from the instances
+already placed, until <a href="api-PrefabGenerationSettings.html#Density"><code>PrefabGenerationSettings.Density</code></a> are placed or the attempts run out. Unlike
+Even Spacing, it keeps looking when the filters accept little of the area, such as a narrow shore band.</dd>
 </dl>
     </article>
     <div class="pager"><a class="previous" href="api-SingleModePick.html"><span>Previous</span>SingleModePick</a><a class="next" href="api-EntryAlignment.html"><span>Next</span>EntryAlignment</a></div>

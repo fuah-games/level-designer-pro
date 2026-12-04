@@ -63,10 +63,10 @@ blocked area, when the palette has nothing to place, or, in Single mode, on a sp
 <tr>
 <td><strong>Distribution</strong> (Area)</td>
 <td>Random</td>
-<td><strong>Random</strong> points can clump or overlap. <strong>Even Spacing</strong> (Poisson disc sampling) keeps instances apart.</td>
+<td><strong>Random</strong> points can clump or overlap. <strong>Even Spacing</strong> (Poisson disc sampling) keeps instances apart. <strong>Spaced Random</strong> keeps them apart too, and keeps trying until Density are placed.</td>
 </tr>
 <tr>
-<td><strong>Min Distance</strong> (Even Spacing)</td>
+<td><strong>Min Distance</strong> (Even Spacing, Spaced Random)</td>
 <td>1</td>
 <td>Smallest distance between two instances of the same click.</td>
 </tr>
@@ -74,6 +74,9 @@ blocked area, when the palette has nothing to place, or, in Single mode, on a sp
 </table></div>
 <p>With Even Spacing, <strong>Density</strong> is a maximum: a small area with a large Min Distance places fewer instances. Points that
 miss every collider are replaced by others. Spacing applies within one click, not against objects placed earlier.</p>
+<p>Even Spacing picks its points from one even fill of the disc, so when the filters accept only a small part of it (a shore
+band, a cliff top) few of those points qualify. <strong>Spaced Random</strong> draws random points instead, up to 100 per instance
+asked for, and keeps those far enough from the ones already placed, so it fills such bands.</p>
 <h2 id="default-rules">Default Rules</h2>
 <p>These apply to every prefab unless its palette entry overrides them.</p>
 <h3 id="orientation">Orientation</h3>
@@ -177,7 +180,7 @@ miss every collider are replaced by others. Spacing applies within one click, no
 </tr>
 </tbody>
 </table></div>
-<p>In Area mode, rejected points are skipped (with Even Spacing, replaced by others). In Single mode, a click on a rejected
+<p>In Area mode, rejected points are skipped (with Even Spacing or Spaced Random, replaced by others). In Single mode, a click on a rejected
 spot places nothing.</p>
 <p><strong>Water planes and invisible walls:</strong> a placement raycast stops at the first collider it meets. Put such objects on their
 own layer and uncheck it in <strong>Surface Layers</strong>. Triggers and the Ignore Raycast layer are always skipped, so you can also

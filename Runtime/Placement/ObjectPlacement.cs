@@ -426,8 +426,45 @@ namespace FuahGames.LevelDesignerPro.Placement
                 candidate.AcceptsSurface(settings, hit.point, hit.normal)
                 && (!candidate.PlaceAsTerrainTree || TerrainTrees.IsOwnTerrain(engine, hit.collider));
 
-            void Add(PaletteEntry entry, RaycastHit hit)
+            // Spaced Random keeps each point this far from the ones that already got an instance, measured across the disc.
+            var spacedRandom = settings.Distribution == AreaDistribution.SpacedRandom;
+            var taken = new List<Vector2>();
+            bool TooClose(Vector2 point)
             {
+                if (!spacedRandom)
+                    return false;
+
+                foreach (var other in taken)
+                {
+                    if ((point - other).sqrMagnitude < settings.MinDistance * settings.MinDistance)
+                        return true;
+                }
+
+                return false;
+            }
+
+            // The points of the distributions that walk a list until Density is reached: Even Spacing's shuffled fill of the
+            // whole disc (stopping the fill early would bunch the points around the first one), or plenty of random points
+            // for Spaced Random to choose from.
+            List<Vector2> FillPoints()
+            {
+                if (spacedRandom)
+                {
+                    var drawn = new List<Vector2>(settings.Density * SpacedAttempts);
+                    for (var i = 0; i < settings.Density * SpacedAttempts; i++)
+                        drawn.Add(random.InsideUnitCircle() * settings.AreaRadius);
+                    return drawn;
+                }
+
+                var filled = PoissonDisc.SampleDisc(settings.AreaRadius, settings.MinDistance, random);
+                PoissonDisc.Shuffle(filled, random);
+                return filled;
+            }
+
+            void Add(PaletteEntry entry, RaycastHit hit, Vector2 point)
+            {
+                if (spacedRandom)
+                    taken.Add(point);
                 var instance = PlaceEntry(engine, entry, hit.point, hit.normal, random, trees);
                 if (instance != null)
                     placed.Add(instance);
@@ -451,7 +488,7 @@ namespace FuahGames.LevelDesignerPro.Placement
 
             void TryPlace(Vector2 point)
             {
-                if (!TryHit(point, out var hit))
+                if (TooClose(point) || !TryHit(point, out var hit))
                     return;
 
                 // No entry accepts this point's slope or height (or has room under its Max Count): skip it
@@ -471,7 +508,7 @@ namespace FuahGames.LevelDesignerPro.Placement
                     return;
                 }
 
-                Add(entry, hit);
+                Add(entry, hit, point);
             }
 
             var outstanding = 0;
@@ -485,13 +522,11 @@ namespace FuahGames.LevelDesignerPro.Placement
             if (!hasLimits)
             {
                 // No count limits: the original sequence, so fixed-seed results stay the same as before limits existed.
-                if (settings.Distribution == AreaDistribution.EvenSpacing)
+                if (settings.Distribution != AreaDistribution.Random)
                 {
-                    // Fill the whole disc, then take a random subset: stopping the fill early would bunch the points
-                    // around the first one. Points that miss every collider, or that every entry filters out, are replaced
-                    // by the next ones; points dropped by the noise are not.
-                    var spaced = PoissonDisc.SampleDisc(settings.AreaRadius, settings.MinDistance, random);
-                    PoissonDisc.Shuffle(spaced, random);
+                    // Points that miss every collider, or that every entry filters out, are replaced by the next ones;
+                    // points dropped by the noise are not.
+                    var spaced = FillPoints();
                     for (var i = 0; i < spaced.Count && PlacedCount() + droppedByNoise < settings.Density; i++)
                         TryPlace(spaced[i]);
                 }
@@ -505,13 +540,12 @@ namespace FuahGames.LevelDesignerPro.Placement
                 return placed;
             }
 
-            // With count limits, the points are drawn first: Even Spacing's shuffled fill, or for Random, Density points plus
+            // With count limits, the points are drawn first: the spaced distributions' list, or for Random, Density points plus
             // spares for the minimums (a few tries each).
             List<Vector2> points;
-            if (settings.Distribution == AreaDistribution.EvenSpacing)
+            if (settings.Distribution != AreaDistribution.Random)
             {
-                points = PoissonDisc.SampleDisc(settings.AreaRadius, settings.MinDistance, random);
-                PoissonDisc.Shuffle(points, random);
+                points = FillPoints();
             }
             else
             {
@@ -532,7 +566,7 @@ namespace FuahGames.LevelDesignerPro.Placement
                     continue;
                 }
 
-                if (!TryHit(point, out var hit))
+                if (TooClose(point) || !TryHit(point, out var hit))
                     continue;
 
                 bool NeedsMore(PaletteEntry candidate) =>
@@ -546,12 +580,12 @@ namespace FuahGames.LevelDesignerPro.Placement
                     continue;
                 }
 
-                Add(entry, hit);
+                Add(entry, hit, point);
                 outstanding--;
             }
 
             // Then the rest by weight, as without limits, skipping entries at their Max Count.
-            if (settings.Distribution == AreaDistribution.EvenSpacing)
+            if (settings.Distribution != AreaDistribution.Random)
             {
                 for (var i = 0; i < remaining.Count && PlacedCount() + droppedByNoise < settings.Density; i++)
                     TryPlace(remaining[i]);
@@ -570,6 +604,9 @@ namespace FuahGames.LevelDesignerPro.Placement
 
         // Spare random points drawn per missing minimum instance, so a minimum can still be met when some points miss.
         private const int MinCountAttempts = 30;
+
+        // Random points drawn per instance asked for with Spaced Random.
+        private const int SpacedAttempts = 100;
 
         private static PrefabPalette RequirePalette(LevelDesignerEngine engine)
         {

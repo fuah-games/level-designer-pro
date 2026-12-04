@@ -37,6 +37,13 @@ namespace FuahGames.LevelDesignerPro.Placement
 
         /// <summary>Poisson disc sampling: no two instances closer than <see cref="PrefabGenerationSettings.MinDistance"/>.</summary>
         EvenSpacing,
+
+        /// <summary>
+        /// Random points, keeping only those at least <see cref="PrefabGenerationSettings.MinDistance"/> from the instances
+        /// already placed, until <see cref="PrefabGenerationSettings.Density"/> are placed or the attempts run out. Unlike
+        /// Even Spacing, it keeps looking when the filters accept little of the area, such as a narrow shore band.
+        /// </summary>
+        SpacedRandom,
     }
 
     /// <summary>
@@ -111,12 +118,12 @@ namespace FuahGames.LevelDesignerPro.Placement
         private int density = 10;
 
         [SerializeField]
-        [Tooltip("Random scatters independent points, which can clump. Even Spacing (Poisson disc sampling) keeps every instance at least Min Distance from the others in the same click.")]
+        [Tooltip("Random scatters independent points, which can clump. Even Spacing (Poisson disc sampling) keeps every instance at least Min Distance from the others in the same click. Spaced Random also keeps them apart, and keeps trying until Density are placed, which suits filters that accept little of the area.")]
         private AreaDistribution distribution = AreaDistribution.Random;
 
         [SerializeField]
         [Min(0.01f)]
-        [Tooltip("With Even Spacing, the smallest distance, in world units, between two instances placed in the same click.")]
+        [Tooltip("With Even Spacing or Spaced Random, the smallest distance, in world units, between two instances placed in the same click.")]
         private float minDistance = 1f;
 
         [SerializeField]
@@ -263,7 +270,7 @@ namespace FuahGames.LevelDesignerPro.Placement
             set => distribution = value;
         }
 
-        /// <summary>With <see cref="AreaDistribution.EvenSpacing"/>, the smallest distance between two instances of one area placement.</summary>
+        /// <summary>With <see cref="AreaDistribution.EvenSpacing"/> or <see cref="AreaDistribution.SpacedRandom"/>, the smallest distance between two instances of one area placement.</summary>
         public float MinDistance
         {
             get => minDistance;

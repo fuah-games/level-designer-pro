@@ -22,11 +22,15 @@ blocked area, when the palette has nothing to place, or, in Single mode, on a sp
 | **Pick** (Single) | Selected Entry | Place the entry selected in the palette, or a **Weighted Random** one. |
 | **Radius** (Area) | 5 | Radius of the area, in world units. |
 | **Density** (Area) | 10 | Instances per click. |
-| **Distribution** (Area) | Random | **Random** points can clump or overlap. **Even Spacing** (Poisson disc sampling) keeps instances apart. |
-| **Min Distance** (Even Spacing) | 1 | Smallest distance between two instances of the same click. |
+| **Distribution** (Area) | Random | **Random** points can clump or overlap. **Even Spacing** (Poisson disc sampling) keeps instances apart. **Spaced Random** keeps them apart too, and keeps trying until Density are placed. |
+| **Min Distance** (Even Spacing, Spaced Random) | 1 | Smallest distance between two instances of the same click. |
 
 With Even Spacing, **Density** is a maximum: a small area with a large Min Distance places fewer instances. Points that
 miss every collider are replaced by others. Spacing applies within one click, not against objects placed earlier.
+
+Even Spacing picks its points from one even fill of the disc, so when the filters accept only a small part of it (a shore
+band, a cliff top) few of those points qualify. **Spaced Random** draws random points instead, up to 100 per instance
+asked for, and keeps those far enough from the ones already placed, so it fills such bands.
 
 ## Default Rules
 
@@ -61,7 +65,7 @@ Equal Min and Max give a fixed value.
 | **Min/Max Slope** | 0 / 90 | Allowed slope, in degrees from flat. |
 | **Min/Max Height** | -1000 / 1000 | Allowed world height (Y). |
 
-In Area mode, rejected points are skipped (with Even Spacing, replaced by others). In Single mode, a click on a rejected
+In Area mode, rejected points are skipped (with Even Spacing or Spaced Random, replaced by others). In Single mode, a click on a rejected
 spot places nothing.
 
 **Water planes and invisible walls:** a placement raycast stops at the first collider it meets. Put such objects on their

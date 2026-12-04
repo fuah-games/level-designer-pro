@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Terrain trees: a palette entry with **Place as Terrain Tree** is drawn by the engine's Terrain instead of becoming a
   GameObject. `TerrainTrees` counts and clears them, and **Clear Placed Objects** removes them.
+- **Spaced Random** distribution: random points kept apart by Min Distance, tried until Density is reached, for filters
+  that accept little of an area.
 - Per-axis scale: **Override Scale** on a palette entry can pick X, Y and Z separately (**Per Axis**).
 
 ## [1.0.0] - 2026-11-29

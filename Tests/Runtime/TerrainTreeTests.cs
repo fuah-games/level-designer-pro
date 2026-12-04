@@ -261,6 +261,47 @@ namespace FuahGames.LevelDesignerPro.Tests
         }
 
         [Test]
+        public void SpacedRandom_KeepsInstancesApart_AndFillsTheDensity()
+        {
+            Settings.Distribution = AreaDistribution.SpacedRandom;
+            Settings.MinDistance = 6f;
+            Settings.Density = 8;
+
+            Scatter();
+
+            Assert.That(Trees.Length, Is.EqualTo(8));
+            var positions = Trees.Select(World).ToList();
+            for (var i = 0; i < positions.Count; i++)
+            for (var j = i + 1; j < positions.Count; j++)
+                Assert.That(Vector3.Distance(positions[i], positions[j]), Is.GreaterThanOrEqualTo(5.99f));
+        }
+
+        [Test]
+        public void SpacedRandom_StopsWhenNothingMoreFits()
+        {
+            Settings.Distribution = AreaDistribution.SpacedRandom;
+            Settings.MinDistance = 100f;
+
+            Scatter();
+
+            Assert.That(Trees.Length, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void SpacedRandom_RespectsCountLimits()
+        {
+            Settings.Distribution = AreaDistribution.SpacedRandom;
+            Settings.MinDistance = 2f;
+            Pine.LimitCount = true;
+            Pine.MinCount = 3;
+            Pine.MaxCount = 5;
+
+            Scatter();
+
+            Assert.That(Trees.Length, Is.EqualTo(5));
+        }
+
+        [Test]
         public void InPlayMode_TheTerrainDataAssetIsNotModified()
         {
             if (!Application.isPlaying)

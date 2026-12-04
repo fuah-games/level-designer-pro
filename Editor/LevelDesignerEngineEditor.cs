@@ -719,7 +719,7 @@ namespace FuahGames.LevelDesignerPro.Editor
 
             singleOptions.style.display = Display(settings.Mode == PlacementMode.Single);
             areaOptions.style.display = Display(settings.Mode == PlacementMode.Area);
-            minDistanceOptions.style.display = Display(settings.Distribution == AreaDistribution.EvenSpacing);
+            minDistanceOptions.style.display = Display(settings.Distribution != AreaDistribution.Random);
             maxTiltOptions.style.display = Display(settings.AlignToSurfaceNormal);
             fadeUntilOptions.style.display = Display(settings.TiltFallback == TiltFallback.FadeToUpright);
             noiseOptions.style.display = Display(settings.UseNoise);
