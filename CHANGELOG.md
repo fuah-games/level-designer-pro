@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-04
+
 ### Added
 
 - Terrain trees: a palette entry with **Place as Terrain Tree** is drawn by the engine's Terrain instead of becoming a
@@ -79,5 +81,6 @@ First public release.
 - Terrain generation and texture painting run on the Job System with Burst, with a managed fallback setting.
 - Profiler markers on terrain generation and texture painting.
 
-[Unreleased]: https://github.com/fuah-games/level-designer-pro/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/fuah-games/level-designer-pro/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/fuah-games/level-designer-pro/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/fuah-games/level-designer-pro/releases/tag/v1.0.0

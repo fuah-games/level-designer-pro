@@ -4,6 +4,6 @@ namespace FuahGames.LevelDesignerPro
     public static class LevelDesignerPro
     {
         /// <summary>The package's version, as in its package.json.</summary>
-        public const string Version = "1.0.0";
+        public const string Version = "1.1.0";
     }
 }
