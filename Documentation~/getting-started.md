@@ -18,7 +18,7 @@ Unity copies them into your project's `Assets/Samples/` folder.
 | **Demo Scene** | A finished island with water and textures. In play mode, **New level** builds another one and shows its seed. |
 | **Build a Level** | A script that generates, paints and fills an archipelago from a single seed. |
 | **Scatter from Code** | The shortest example of the placement API. |
-| **Custom Layer** | A terrace layer, as an example of [custom layers](custom-layers.md). |
+| **Custom Layer** | A plateau layer, as an example of [custom layers](custom-layers.md). |
 
 The scene samples use the Universal Render Pipeline; their materials appear pink in other render pipelines.
 

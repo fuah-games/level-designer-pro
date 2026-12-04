@@ -35,6 +35,12 @@ namespace FuahGames.LevelDesignerPro.Editor.Terrains
                         new Group("Shape", false, "height", "scale", "sharpness"),
                         new Group("Detail", true, "octaves", "persistence", "lacunarity", "offset"),
                     };
+                case TerraceLayer _:
+                    return new[]
+                    {
+                        new Group("Blend", false, "strength"),
+                        new Group("Steps", false, "stepHeight", "baseHeight", "sharpness"),
+                    };
                 case IslandMaskLayer _:
                     return new[]
                     {

@@ -3,9 +3,9 @@
 A terrain layer receives the heightmap left by the layers above it and changes it. You can write your own in your project,
 without modifying the package.
 
-## Example: terraces
+## Example: a plateau
 
-Create `TerraceLayer.cs` in your project, outside any `Editor` folder:
+Create `PlateauLayer.cs` in your project, outside any `Editor` folder:
 
 ```csharp
 using System;
@@ -14,38 +14,37 @@ using FuahGames.LevelDesignerPro.Terrains;
 using UnityEngine;
 
 [Serializable]
-public sealed class TerraceLayer : HeightLayer
+public sealed class PlateauLayer : HeightLayer
 {
-    [SerializeField, Min(0.5f)]
-    [Tooltip("Height of each step, in meters.")]
-    private float stepHeight = 5f;
+    [SerializeField, Min(0f)]
+    [Tooltip("Height of the plateau, in meters.")]
+    private float ceiling = 20f;
 
-    public override string DisplayName => "Terraces";
-    public override string Summary => "flat steps";
-    public override string SettingsSummary => $"{Short(stepHeight)} m";
+    public override string DisplayName => "Plateau";
+    public override string Summary => "flat tops";
+    public override string SettingsSummary => $"{Short(ceiling)} m";
 
     public override void Apply(float[,] heights, HeightContext context, SeededRandom random)
     {
-        var step = stepHeight / context.Size.y; // meters to a fraction of the terrain's height
+        var top = ceiling / context.Size.y; // meters to a fraction of the terrain's height
 
         for (var y = 0; y < context.Resolution; y++)
         for (var x = 0; x < context.Resolution; x++)
         {
             var height = heights[y, x];
-            var terraced = Mathf.Floor(height / step) * step;
-            heights[y, x] = Mathf.Lerp(height, terraced, Strength);
+            heights[y, x] = Mathf.Lerp(height, Mathf.Min(height, top), Strength);
         }
     }
 }
 ```
 
-After Unity compiles it, **Terraces - flat steps** appears under **Custom** in the profile's **+** menu. There is nothing
+After Unity compiles it, **Plateau - flat tops** appears under **Custom** in the profile's **+** menu. There is nothing
 to register. If your scripts use an assembly definition, make it reference `FuahGames.LevelDesignerPro`.
 
 ![The Add Layer menu showing the Custom group](images/custom-layer.png)
 
-The **Custom Layer** [sample](getting-started.md#samples) has a fuller version with a ramp between steps and its own
-warning.
+The **Custom Layer** [sample](getting-started.md#samples) has a fuller version that keeps some roughness on top and has
+its own warning.
 
 ## Rules
 

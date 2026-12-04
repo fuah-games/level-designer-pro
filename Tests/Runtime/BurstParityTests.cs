@@ -119,6 +119,29 @@ namespace FuahGames.LevelDesignerPro.Tests
             }
         }
 
+        [TestCase(0f, 1f)]
+        [TestCase(0.8f, 1f)]
+        [TestCase(0.8f, 0.5f)]
+        public void Terrace_MatchesManaged(float sharpness, float strength)
+        {
+            var profile = ScriptableObject.CreateInstance<TerrainProfile>();
+            try
+            {
+                profile.Add<NoiseLayer>().Height = 0.8f;
+                var terrace = profile.Add<TerraceLayer>();
+                terrace.StepHeight = 0.15f;
+                terrace.BaseHeight = 0.2f;
+                terrace.Sharpness = sharpness;
+                terrace.Strength = strength;
+
+                AssertParity(profile, 11, 4);
+            }
+            finally
+            {
+                Object.DestroyImmediate(profile);
+            }
+        }
+
         [Test]
         public void IslandMask_BothShapes_MatchManaged()
         {

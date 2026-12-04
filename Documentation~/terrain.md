@@ -37,7 +37,7 @@ explains the selected layer.
 
 ### Which order
 
-1. **Shape:** Noise, then Ridged Noise.
+1. **Shape:** Noise, then Ridged Noise. Terrace goes after the ground it cuts, which can be after the masks.
 2. **Erosion:** Hydraulic and Thermal.
 3. **Masks:** Island or Archipelago.
 4. **Rivers.**
@@ -99,6 +99,19 @@ A **Subtract** layer needs ground above it in the stack to dig into.
 
 Sharp mountain crests. It has the Noise options plus **Sharpness** (1 to 4, default 2). To make mountains rise out of
 hills, put it after a Noise layer with **Combine = Max**.
+
+### Terrace
+
+Cuts the ground into flat ledges joined by walls: stepped cliffs, mesas, rice fields.
+
+| Option | Default | Effect |
+|---|---|---|
+| **Step Height** | 0.1 | Height between one ledge and the next, as a fraction of the terrain's height. |
+| **Base Height** | 0 | Height of the lowest ledge. Ground below it doesn't change. |
+| **Sharpness** | 0.7 | How steep the walls are: 0 changes nothing, 1 gives vertical walls. |
+
+Put it after the layers that make the ground. After a mask, it gives every island its ledges; a **Base Height** just above
+the sea level then makes a low shelf around each tall island and keeps the sea floor smooth.
 
 ## Mask layers
 

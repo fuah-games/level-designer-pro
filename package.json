@@ -42,7 +42,7 @@
     },
     {
       "displayName": "Custom Layer",
-      "description": "A terrain layer written outside the package: terraces.",
+      "description": "A terrain layer written outside the package: a plateau.",
       "path": "Samples~/CustomLayer"
     }
   ]

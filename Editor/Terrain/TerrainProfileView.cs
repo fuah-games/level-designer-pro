@@ -580,7 +580,7 @@ namespace FuahGames.LevelDesignerPro.Editor.Terrains
 
         private static readonly (string Title, Type[] Members)[] BuiltInGroups =
         {
-            ("Shape", new[] { typeof(NoiseLayer), typeof(RidgedNoiseLayer) }),
+            ("Shape", new[] { typeof(NoiseLayer), typeof(RidgedNoiseLayer), typeof(TerraceLayer) }),
             ("Masks", new[] { typeof(IslandMaskLayer), typeof(ArchipelagoMaskLayer) }),
             ("Erosion and Water", new[] { typeof(HydraulicErosionLayer), typeof(ThermalErosionLayer), typeof(RiverLayer) }),
         };

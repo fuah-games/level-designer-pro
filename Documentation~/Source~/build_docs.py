@@ -43,7 +43,7 @@ API_GROUPS = {
                   "PoissonDisc", "DensityNoise", "PlacementMode", "SingleModePick", "AreaDistribution",
                   "EntryAlignment", "TiltFallback"],
     "Terrain": ["TerrainGeneration", "TerrainProfile", "HeightLayer", "HeightContext", "NoiseLayer",
-                "RidgedNoiseLayer", "IslandMaskLayer", "ArchipelagoMaskLayer", "HydraulicErosionLayer",
+                "RidgedNoiseLayer", "TerraceLayer", "IslandMaskLayer", "ArchipelagoMaskLayer", "HydraulicErosionLayer",
                 "HydraulicErosionAdvanced", "ThermalErosionLayer", "RiverLayer", "Island", "River", "Lake",
                 "GradientNoise", "TerrainTemplate", "TemplateMode", "NoiseCombine", "IslandShape", "RiverEnd",
                 "ExecutionMode"],

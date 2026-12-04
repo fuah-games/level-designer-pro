@@ -54,6 +54,31 @@ namespace FuahGames.LevelDesignerPro.Terrains.Jobs
     }
 
     [BurstCompile]
+    internal struct TerraceLayerJob : IJobParallelFor
+    {
+        [NativeDisableParallelForRestriction] public NativeArray<float> Heights;
+        public int Resolution;
+        public float StepHeight, BaseHeight, Wall, Strength;
+
+        public void Execute(int y)
+        {
+            for (var x = 0; x < Resolution; x++)
+            {
+                var index = y * Resolution + x;
+                var h = Heights[index];
+                if (h <= BaseHeight)
+                    continue;
+
+                var steps = (h - BaseHeight) / StepHeight;
+                var level = math.floor(steps);
+                var rise = math.saturate((steps - level - 0.5f) / Wall + 0.5f);
+                var terraced = BaseHeight + (level + rise) * StepHeight;
+                Heights[index] = math.saturate(BurstMath.Lerp(h, terraced, Strength));
+            }
+        }
+    }
+
+    [BurstCompile]
     internal struct IslandMaskJob : IJobParallelFor
     {
         [NativeDisableParallelForRestriction] public NativeArray<float> Heights;
