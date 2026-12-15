@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-15
+
 ### Added
 
 - **Curvature** range on texture rules (**Min/Max Curvature**, **Curvature Radius**, **Blend**): paint hollows, crater floors and
@@ -91,6 +93,7 @@ First public release.
 - Terrain generation and texture painting run on the Job System with Burst, with a managed fallback setting.
 - Profiler markers on terrain generation and texture painting.
 
-[Unreleased]: https://github.com/fuah-games/level-designer-pro/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/fuah-games/level-designer-pro/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/fuah-games/level-designer-pro/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/fuah-games/level-designer-pro/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/fuah-games/level-designer-pro/releases/tag/v1.0.0
