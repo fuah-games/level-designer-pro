@@ -166,6 +166,47 @@ namespace FuahGames.LevelDesignerPro.Tests
             }
         }
 
+        [TestCase(IslandShape.Circle, 1f)]
+        [TestCase(IslandShape.Square, 2.2f)]
+        public void ConeIslandMask_MatchesManaged(IslandShape shape, float curve)
+        {
+            var profile = ScriptableObject.CreateInstance<TerrainProfile>();
+            try
+            {
+                profile.Add<NoiseLayer>();
+                var mask = profile.Add<IslandMaskLayer>();
+                mask.Shape = shape;
+                mask.Profile = IslandProfile.Cone;
+                mask.ConeCurve = curve;
+                mask.CoastNoise = 0.3f;
+                mask.BaseHeight = 0.05f;
+                mask.Strength = 0.8f;
+                AssertParity(profile, 6);
+            }
+            finally
+            {
+                Object.DestroyImmediate(profile);
+            }
+        }
+
+        [Test]
+        public void ConeArchipelago_MatchesManaged()
+        {
+            var profile = TerrainProfile.Create(TerrainTemplate.Archipelago);
+            try
+            {
+                WithoutSequentialLayers(profile);
+                var layer = (ArchipelagoMaskLayer)profile.Layers.Find(l => l is ArchipelagoMaskLayer);
+                layer.Profile = IslandProfile.Cone;
+                layer.ConeCurve = 1.7f;
+                AssertParity(profile, 5, outliers: 3);
+            }
+            finally
+            {
+                Object.DestroyImmediate(profile);
+            }
+        }
+
         [Test]
         public void ArchipelagoMask_PlansTheSameIslands_AndScalesThemTheSame()
         {

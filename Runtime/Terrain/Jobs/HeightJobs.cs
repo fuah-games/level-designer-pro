@@ -87,6 +87,8 @@ namespace FuahGames.LevelDesignerPro.Terrains.Jobs
         public float SizeX, SizeZ;
         public bool Square;
         public float Radius, Falloff, BaseHeight, CoastNoise, InverseScale, Strength;
+        public bool Cone;
+        public float ConeCurve;
         // Limited to an area, the island is centered on it and its extent replaces the half size of the terrain.
         public bool FitToArea;
         public float2 AreaCenter, AreaExtent;
@@ -103,7 +105,9 @@ namespace FuahGames.LevelDesignerPro.Terrains.Jobs
                 if (CoastNoise > 0f)
                     distance += (Noise.Sample(x / last * SizeX * InverseScale, y / last * SizeZ * InverseScale) - 0.5f) * CoastNoise;
 
-                var land = 1f - BurstMath.Smooth(BurstMath.InverseLerp(Radius - Falloff, Radius, distance));
+                var land = Cone
+                    ? math.pow(math.saturate(1f - distance / Radius), ConeCurve)
+                    : 1f - BurstMath.Smooth(BurstMath.InverseLerp(Radius - Falloff, Radius, distance));
                 land = BurstMath.Lerp(1f, land, Strength);
 
                 var index = y * Resolution + x;
@@ -124,6 +128,8 @@ namespace FuahGames.LevelDesignerPro.Terrains.Jobs
         public int Resolution;
         public float SizeX, SizeZ;
         public float CoastNoise, InverseScale, Falloff;
+        public bool Cone;
+        public float ConeCurve;
 
         public void Execute(int y)
         {
@@ -145,7 +151,9 @@ namespace FuahGames.LevelDesignerPro.Terrains.Jobs
                     var dy = ny - island.y;
                     var distance = math.sqrt(dx * dx + dy * dy) + wobble * island.z;
                     var slope = island.z * Falloff;
-                    var here = 1f - BurstMath.Smooth(BurstMath.InverseLerp(island.z - slope, island.z, distance));
+                    var here = Cone
+                        ? math.pow(math.saturate(1f - distance / island.z), ConeCurve)
+                        : 1f - BurstMath.Smooth(BurstMath.InverseLerp(island.z - slope, island.z, distance));
                     if (here > best)
                     {
                         best = here;

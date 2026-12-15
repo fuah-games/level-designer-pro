@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Cone** profile for the Island Mask and the Archipelago Mask (**Profile** and **Cone Curve**): each island rises in one
+  slope from its coast to its peak, for volcanoes, hills and pyramids. The default, **Dome**, gives the same terrain as before.
+
 ## [1.1.0] - 2026-12-04
 
 ### Added

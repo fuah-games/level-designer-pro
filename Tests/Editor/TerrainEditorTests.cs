@@ -591,8 +591,8 @@ namespace FuahGames.LevelDesignerPro.Editor.Tests
             view.AddLayer(typeof(ArchipelagoMaskLayer));
 
             Assert.That(root.Q<Label>(TerrainProfileView.DetailsTitleName).text, Is.EqualTo("Selected Layer: Archipelago Mask"));
-            // Name, Strength, Count, Min/Max Radius, Min Spacing, Min/Max Height, Falloff, Base Height, Coast Noise, Coast Scale (Enabled is the list toggle).
-            Assert.That(OwnFields(root.Q(TerrainProfileView.DetailsName)).Count, Is.EqualTo(12));
+            // Name, Strength, Count, Min/Max Radius, Min Spacing, Profile, Cone Curve, Min/Max Height, Falloff, Base Height, Coast Noise, Coast Scale (Enabled is the list toggle).
+            Assert.That(OwnFields(root.Q(TerrainProfileView.DetailsName)).Count, Is.EqualTo(14));
         }
 
         // The layer's own fields: not those of the Area of Effect foldout (every layer has one), nor the fields Unity

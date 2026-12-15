@@ -45,7 +45,7 @@ API_GROUPS = {
     "Terrain": ["TerrainGeneration", "TerrainProfile", "HeightLayer", "HeightContext", "NoiseLayer",
                 "RidgedNoiseLayer", "TerraceLayer", "IslandMaskLayer", "ArchipelagoMaskLayer", "HydraulicErosionLayer",
                 "HydraulicErosionAdvanced", "ThermalErosionLayer", "RiverLayer", "Island", "River", "Lake",
-                "GradientNoise", "TerrainTemplate", "TemplateMode", "NoiseCombine", "IslandShape", "RiverEnd",
+                "GradientNoise", "TerrainTemplate", "TemplateMode", "NoiseCombine", "IslandShape", "IslandProfile", "RiverEnd",
                 "ExecutionMode"],
     "Textures": ["TerrainTexturing", "TextureProfile", "TextureRule", "HeightReference"],
     "Areas": ["Area", "BlockedArea", "AreaOfEffect", "AreaShape"],

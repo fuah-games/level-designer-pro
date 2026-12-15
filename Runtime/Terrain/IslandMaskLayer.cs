@@ -17,6 +17,16 @@ namespace FuahGames.LevelDesignerPro.Terrains
         Square,
     }
 
+    /// <summary>How the land of an <see cref="IslandMaskLayer"/> or <see cref="ArchipelagoMaskLayer"/> rises from the sea.</summary>
+    public enum IslandProfile
+    {
+        /// <summary>The ground keeps the shape the layers above gave it, and slopes down to the sea over the Falloff.</summary>
+        Dome,
+
+        /// <summary>One slope from the coast up to the peak, as steep or as curved as the Cone Curve says: a volcano, a hill, a spire.</summary>
+        Cone,
+    }
+
     /// <summary>
     /// Fades the terrain down to its <see cref="BaseHeight"/> toward its edges, leaving an island (or a plateau). The shape is
     /// measured in terrain coordinates, so it fits any terrain size.
@@ -29,13 +39,24 @@ namespace FuahGames.LevelDesignerPro.Terrains
         private IslandShape shape = IslandShape.Circle;
 
         [SerializeField]
+        [Tooltip("How the land rises from the sea. Dome keeps the ground as the layers above made it and slopes down at the coast (see Falloff); " +
+                 "Cone makes the whole island one slope from the coast up to the middle, so the Cone Curve and the ground's roughness decide its look.")]
+        private IslandProfile profile = IslandProfile.Dome;
+
+        [SerializeField]
+        [Range(0.3f, 4f)]
+        [Tooltip("The cone's flank. 1 is a straight slope; above 1 the flanks are gentle low down and steepen toward the top, like a volcano; below 1 they are steep at the coast and flatten out, like a shield. " +
+                 "Only matters for the Cone profile. The sea hides the lowest part of the slope, so the visible island is smaller than the Radius.")]
+        private float coneCurve = 1.5f;
+
+        [SerializeField]
         [Range(0.05f, 1f)]
         [Tooltip("Where the coast ends, as a fraction of the distance from the center to the terrain's edge.")]
         private float radius = 0.8f;
 
         [SerializeField]
         [Range(0.01f, 1f)]
-        [Tooltip("Width of the slope from the land down to the sea, as a fraction of the half-size of the terrain.")]
+        [Tooltip("Width of the slope from the land down to the sea, as a fraction of the half-size of the terrain. The Cone profile ignores it: its slope covers the whole radius.")]
         private float falloff = 0.3f;
 
         [SerializeField]
@@ -61,6 +82,20 @@ namespace FuahGames.LevelDesignerPro.Terrains
         {
             get => shape;
             set => shape = value;
+        }
+
+        /// <summary>How the land rises from the sea: <see cref="IslandProfile.Dome"/> (the default) or <see cref="IslandProfile.Cone"/>.</summary>
+        public IslandProfile Profile
+        {
+            get => profile;
+            set => profile = value;
+        }
+
+        /// <summary>The Cone profile's flank, from 0.3 to 4: 1 is straight, above 1 steepens toward the top, below 1 flattens out.</summary>
+        public float ConeCurve
+        {
+            get => coneCurve;
+            set => coneCurve = Mathf.Clamp(value, 0.3f, 4f);
         }
 
         /// <summary>Where the coast ends, as a fraction of the distance from the center to the terrain's edge
@@ -104,7 +139,7 @@ namespace FuahGames.LevelDesignerPro.Terrains
         public override string DisplayName => "Island Mask";
 
         /// <inheritdoc/>
-        public override string SettingsSummary => $"{shape} {Short(radius)}";
+        public override string SettingsSummary => profile == IslandProfile.Cone ? $"{shape} cone {Short(radius)}" : $"{shape} {Short(radius)}";
 
         /// <inheritdoc/>
         public override string Summary => "one island";
@@ -113,6 +148,7 @@ namespace FuahGames.LevelDesignerPro.Terrains
         public override string Description =>
             "Turns the terrain into a single island: everything outside a round (or square) shape sinks down to the Base Height, so the coast is where the shape ends. " +
             "Put it after the layers that make the ground: it only cuts ground away, so it needs land to shape. Use the Archipelago Mask instead for several islands. " +
+            "The Cone profile turns the island into one slope up to its middle, for a volcano or a hill. " +
             "Limited to an area (Area of Effect, not inverted), the island is centered on the area and fits it: Radius and Falloff become fractions of the area's own size, and the rest of the terrain is left alone.";
 
         /// <inheritdoc/>
@@ -156,6 +192,8 @@ namespace FuahGames.LevelDesignerPro.Terrains
                     Square = shape == IslandShape.Square,
                     Radius = radius,
                     Falloff = falloff,
+                    Cone = profile == IslandProfile.Cone,
+                    ConeCurve = coneCurve,
                     BaseHeight = baseHeight,
                     CoastNoise = coastNoise,
                     InverseScale = 1f / coastScale,
@@ -199,7 +237,9 @@ namespace FuahGames.LevelDesignerPro.Terrains
                     if (coastNoise > 0f)
                         distance += (noise.Sample(context.WorldX(x) * inverseScale, context.WorldZ(y) * inverseScale) - 0.5f) * coastNoise;
 
-                    var land = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(radius - falloff, radius, distance));
+                    var land = profile == IslandProfile.Cone
+                        ? Mathf.Pow(Mathf.Clamp01(1f - distance / radius), coneCurve)
+                        : 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(radius - falloff, radius, distance));
                     land = Mathf.Lerp(1f, land, strength);
 
                     var h = heights[y, x];

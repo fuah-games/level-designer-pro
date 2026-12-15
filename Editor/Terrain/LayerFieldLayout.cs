@@ -45,7 +45,7 @@ namespace FuahGames.LevelDesignerPro.Editor.Terrains
                     return new[]
                     {
                         new Group("Blend", false, "strength"),
-                        new Group("Shape", false, "shape", "radius", "falloff", "baseHeight"),
+                        new Group("Shape", false, "shape", "profile", "coneCurve", "radius", "falloff", "baseHeight"),
                         new Group("Coast", false, "coastNoise", "coastScale"),
                     };
                 case ArchipelagoMaskLayer _:
@@ -53,7 +53,7 @@ namespace FuahGames.LevelDesignerPro.Editor.Terrains
                     {
                         new Group("Blend", false, "strength"),
                         new Group("Islands", false, "count", "minRadius", "maxRadius", "minSpacing"),
-                        new Group("Shape", false, "minHeight", "maxHeight", "falloff", "baseHeight"),
+                        new Group("Shape", false, "profile", "coneCurve", "minHeight", "maxHeight", "falloff", "baseHeight"),
                         new Group("Coast", false, "coastNoise", "coastScale"),
                     };
                 case HydraulicErosionLayer _:

@@ -103,8 +103,19 @@ namespace FuahGames.LevelDesignerPro.Terrains
         private float maxHeight = 0.7f;
 
         [SerializeField]
+        [Tooltip("How each island rises from the sea. Dome keeps the ground as the layers above made it and slopes down at the coast (see Falloff); " +
+                 "Cone makes each island one slope from its coast up to its middle, so the Cone Curve and the ground's roughness decide its look.")]
+        private IslandProfile profile = IslandProfile.Dome;
+
+        [SerializeField]
+        [Range(0.3f, 4f)]
+        [Tooltip("The cones' flank. 1 is a straight slope; above 1 the flanks are gentle low down and steepen toward the top, like a volcano; below 1 they are steep at the coast and flatten out, like a shield. " +
+                 "Only matters for the Cone profile. The sea hides the lowest part of each slope, so the visible island is smaller than its radius.")]
+        private float coneCurve = 1.5f;
+
+        [SerializeField]
         [Range(0.01f, 1f)]
-        [Tooltip("Width of each island's slope down to the sea, as a fraction of its own radius.")]
+        [Tooltip("Width of each island's slope down to the sea, as a fraction of its own radius. The Cone profile ignores it: its slope covers the whole radius.")]
         private float falloff = 0.5f;
 
         [SerializeField]
@@ -128,6 +139,20 @@ namespace FuahGames.LevelDesignerPro.Terrains
 
         [NonSerialized]
         private List<Island> lastIslands = new List<Island>();
+
+        /// <summary>How each island rises from the sea: <see cref="IslandProfile.Dome"/> (the default) or <see cref="IslandProfile.Cone"/>.</summary>
+        public IslandProfile Profile
+        {
+            get => profile;
+            set => profile = value;
+        }
+
+        /// <summary>The Cone profile's flank, from 0.3 to 4: 1 is straight, above 1 steepens toward the top, below 1 flattens out.</summary>
+        public float ConeCurve
+        {
+            get => coneCurve;
+            set => coneCurve = Mathf.Clamp(value, 0.3f, 4f);
+        }
 
         /// <summary>How many islands to place (at least 1). Fewer are placed if they don't fit.</summary>
         public int Count
@@ -206,7 +231,7 @@ namespace FuahGames.LevelDesignerPro.Terrains
         public override string DisplayName => "Archipelago Mask";
 
         /// <inheritdoc/>
-        public override string SettingsSummary => count == 1 ? "1 island" : $"{count} islands";
+        public override string SettingsSummary => (count == 1 ? "1 island" : $"{count} islands") + (profile == IslandProfile.Cone ? ", cones" : string.Empty);
 
         /// <inheritdoc/>
         public override string Summary => "several islands";
@@ -214,7 +239,8 @@ namespace FuahGames.LevelDesignerPro.Terrains
         /// <inheritdoc/>
         public override string Description =>
             "Like the Island Mask, but leaves several separate islands of different sizes, each with its own peak height. Positions and sizes follow the seed, and islands never touch. " +
-            "Put it after the layers that make the ground: they set the shape of each island, and Min and Max Height set how tall it ends up.";
+            "Put it after the layers that make the ground: they set the shape of each island, and Min and Max Height set how tall it ends up. " +
+            "The Cone profile makes each island one slope up to its peak, for volcanoes and hills.";
 
         /// <inheritdoc/>
         public override string GetWarning(IReadOnlyList<HeightLayer> stack, int index)
@@ -389,6 +415,8 @@ namespace FuahGames.LevelDesignerPro.Terrains
                     CoastNoise = coastNoise,
                     InverseScale = 1f / coastScale,
                     Falloff = falloff,
+                    Cone = profile == IslandProfile.Cone,
+                    ConeCurve = coneCurve,
                 }.Schedule(resolution, 4).Complete();
 
                 new ArchipelagoLimitJob
@@ -474,7 +502,9 @@ namespace FuahGames.LevelDesignerPro.Terrains
                         var dy = ny - island.Center.y;
                         var distance = Mathf.Sqrt(dx * dx + dy * dy) + wobble * island.Radius;
                         var slope = island.Radius * falloff;
-                        var here = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(island.Radius - slope, island.Radius, distance));
+                        var here = profile == IslandProfile.Cone
+                            ? Mathf.Pow(Mathf.Clamp01(1f - distance / island.Radius), coneCurve)
+                            : 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(island.Radius - slope, island.Radius, distance));
                         if (here > best)
                         {
                             best = here;

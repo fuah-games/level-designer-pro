@@ -124,8 +124,10 @@ Fades the terrain down toward its edges, leaving one island.
 | Option | Default | Effect |
 |---|---|---|
 | **Shape** | Circle | Circle or Square. |
+| **Profile** | Dome | **Dome** keeps the ground the layers above made and slopes down to the sea over the Falloff. **Cone** makes the whole island one slope from the coast up to the middle (see [Cones](#cones)). |
+| **Cone Curve** | 1.5 | The cone's flank. Only used by the Cone profile. |
 | **Radius** | 0.8 | Where the coast ends, as a fraction of the distance from the center to the edge. |
-| **Falloff** | 0.3 | Width of the slope down to the sea. |
+| **Falloff** | 0.3 | Width of the slope down to the sea. The Cone profile ignores it. |
 | **Base Height** | 0 | Height of the ground outside the island. |
 | **Coast Noise** | 0.2 | How much the coastline bends. |
 | **Coast Scale** | 150 m | Size of the bays and capes. |
@@ -139,14 +141,30 @@ Leaves several separate islands. Their positions and sizes follow the seed. If t
 | **Count** | 4 | How many islands to place. |
 | **Min/Max Radius** | 0.15 / 0.3 | Island radius, as a fraction of the distance from the center to the edge. |
 | **Min Spacing** | 0.1 | Least sea between two coasts, in the same units. Islands never merge. |
+| **Profile** | Dome | **Dome** keeps the ground the layers above made and slopes down to the sea over the Falloff. **Cone** makes each island one slope from its coast up to its peak (see [Cones](#cones)). |
+| **Cone Curve** | 1.5 | The cones' flank. Only used by the Cone profile. |
 | **Min/Max Height** | 0.35 / 0.7 | Each island gets a random peak in this range, as a fraction of the terrain's height. |
-| **Falloff** | 0.5 | Width of each island's slope, as a fraction of its radius. |
+| **Falloff** | 0.5 | Width of each island's slope, as a fraction of its radius. The Cone profile ignores it. |
 | **Base Height** | 0 | Height of the ground outside the islands. |
 | **Coast Noise** | 0.4 | How much each coast bends, as a fraction of its own radius. More noise needs more room. |
 | **Coast Scale** | 150 m | Size of the bays and capes. |
 
 Keep **Min Height** above the sea level, or islands stay under water. If it is below **Base Height**, those islands become
 dents, and the layer warns you.
+
+### Cones
+
+With the **Cone** profile a mask no longer leaves the ground as it found it: the land rises in one slope from the coast
+to the middle of the island, where it reaches its peak, and the ground the layers above made is only the roughness on
+top of that slope. A flat, bumpy ground under a Cone mask gives smooth volcano flanks; a strongly noisy one gives craggy
+peaks. A Square Island Mask gives a pyramid.
+
+**Cone Curve** sets the flank. At 1 the slope is straight. Above 1 it is gentle at the bottom and steepens toward the top
+(1.5 to 2 looks like a volcano); below 1 it is steep at the coast and flattens out (a shield). The sea hides the lowest part
+of the slope, so a cone island's visible radius is smaller than its **Radius**: a cone with a peak at 90% of the terrain's
+height and a curve of 1.5 shows about half of its radius above a sea level at a third.
+
+For a flat-topped island with steep sides (a mesa), keep the **Dome** profile and lower the **Falloff**.
 
 ## Other layers
 
