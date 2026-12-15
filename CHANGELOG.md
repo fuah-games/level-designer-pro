@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   gullies, or ridges and rims, by how far the ground lies below or above its surroundings. The default range is open, so
   existing rules paint as before.
 - **Crater** height layer: digs a rimmed bowl into the highest peaks (a volcano's mouth, a caldera), and lists the craters it
-  dug in `LastCraters`.
+  dug in `LastCraters`. A layer limited to an area only digs peaks inside it.
 - **Cone** profile for the Island Mask and the Archipelago Mask (**Profile** and **Cone Curve**): each island rises in one
   slope from its coast to its peak, for volcanoes, hills and pyramids. The default, **Dome**, gives the same terrain as before.
 

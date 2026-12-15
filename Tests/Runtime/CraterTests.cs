@@ -248,5 +248,26 @@ namespace FuahGames.LevelDesignerPro.Tests
                 Object.DestroyImmediate(profile);
             }
         }
+
+        [Test]
+        public void ALimitedLayer_OnlyDigsPeaksInsideItsArea()
+        {
+            var tall = Hill(-150f, 0f, 0.95f, 100f);
+            var low = Hill(150f, 0f, 0.8f, 100f);
+            var heights = new float[Resolution, Resolution];
+            for (var y = 0; y < Resolution; y++)
+            for (var x = 0; x < Resolution; x++)
+                heights[y, x] = Mathf.Max(tall[y, x], low[y, x]);
+
+            var layer = Layer();
+            layer.Count = 2;
+            layer.MinSeparation = 50f;
+            layer.AreaOfEffect.Limit = true;
+            layer.AreaOfEffect.Area = Areas.Area.Circle(new Vector2(150f, 0f), 80f, 0f);
+            layer.Apply(heights, Context(), new SeededRandom(1));
+
+            Assert.That(layer.LastCraters.Count, Is.EqualTo(1), "the taller peak is outside the area");
+            Assert.That(layer.LastCraters[0].Center.x, Is.GreaterThan(100f));
+        }
     }
 }

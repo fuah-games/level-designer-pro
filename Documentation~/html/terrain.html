@@ -279,7 +279,8 @@ the sea level then makes a low shelf around each tall island and keeps the sea f
 <p>The rim's crest sits at the height the ground has around the peak at that distance, so the bowl joins the flank without a
 step, and the crater cuts the top off the peak. With a <a href="#cones">Cone</a> island this makes a volcano.</p>
 <p>After generating, the layer's <code>LastCraters</code> lists each crater's center, radius, floor height and crest height, so you can place
-a lava pool, a lake or smoke in it (see <a href="scripting.html">scripting</a>).</p>
+a lava pool, a lake or smoke in it (see <a href="scripting.html">scripting</a>). When the layer is limited to an <a href="areas.html#area-of-effect-of-a-terrain-layer">area</a>,
+only peaks inside the area get a crater, and only those are listed (with Invert, only the ones outside).</p>
 <h2 id="mask-layers">Mask layers</h2>
 <p>Masks cut ground away, so they need a shape layer above them.</p>
 <h3 id="island-mask">Island Mask</h3>

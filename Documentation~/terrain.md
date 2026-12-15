@@ -136,7 +136,8 @@ The rim's crest sits at the height the ground has around the peak at that distan
 step, and the crater cuts the top off the peak. With a [Cone](#cones) island this makes a volcano.
 
 After generating, the layer's `LastCraters` lists each crater's center, radius, floor height and crest height, so you can place
-a lava pool, a lake or smoke in it (see [scripting](scripting.md)).
+a lava pool, a lake or smoke in it (see [scripting](scripting.md)). When the layer is limited to an [area](areas.md#area-of-effect-of-a-terrain-layer),
+only peaks inside the area get a crater, and only those are listed (with Invert, only the ones outside).
 
 ## Mask layers
 

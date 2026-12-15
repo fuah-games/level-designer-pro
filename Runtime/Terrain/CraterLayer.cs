@@ -257,6 +257,16 @@ namespace FuahGames.LevelDesignerPro.Terrains
 
             // The peaks come from the ground as it is now, before any crater changes it.
             var original = (float[,])heights.Clone();
+            // A layer limited to an area only digs peaks the area covers (the generator blends the rest back, but the craters it lists must be real).
+            bool[,] inside = null;
+            if (AreaOfEffect.Limit)
+            {
+                inside = new bool[rows, columns];
+                for (var y = 0; y < rows; y++)
+                for (var x = 0; x < columns; x++)
+                    inside[y, x] = AreaOfEffect.Weight(new Vector2(x * cellX - context.Size.x * 0.5f, y * cellZ - context.Size.z * 0.5f)) >= 0.5f;
+            }
+
             var peaks = new List<Vector2Int>();
             for (var i = 0; i < count; i++)
             {
@@ -267,6 +277,9 @@ namespace FuahGames.LevelDesignerPro.Terrains
                 {
                     var h = original[y, x];
                     if (h < bestHeight || (best.x >= 0 && h <= bestHeight))
+                        continue;
+
+                    if (inside != null && !inside[y, x])
                         continue;
 
                     if (TooClose(peaks, x, y, cellX, cellZ, separation))
