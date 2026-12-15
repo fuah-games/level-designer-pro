@@ -666,7 +666,7 @@ namespace FuahGames.LevelDesignerPro.Editor.Tests
 
             Assert.That(groups.Select(g => g.Title).ToArray(),
                 Is.EqualTo(new[] { "Shape", "Masks", "Erosion and Water", TerrainProfileView.CustomGroupTitle }));
-            Assert.That(groups[0].Items.Select(i => i.Type).ToArray(), Is.EqualTo(new[] { typeof(NoiseLayer), typeof(RidgedNoiseLayer), typeof(TerraceLayer) }));
+            Assert.That(groups[0].Items.Select(i => i.Type).ToArray(), Is.EqualTo(new[] { typeof(CraterLayer), typeof(NoiseLayer), typeof(RidgedNoiseLayer), typeof(TerraceLayer) }));
             Assert.That(groups[1].Items.Select(i => i.Type).ToArray(), Is.EqualTo(new[] { typeof(ArchipelagoMaskLayer), typeof(IslandMaskLayer) }));
             Assert.That(groups[2].Items.Select(i => i.Type).ToArray(),
                 Is.EqualTo(new[] { typeof(HydraulicErosionLayer), typeof(RiverLayer), typeof(ThermalErosionLayer) }));

@@ -133,6 +133,7 @@ profile.SeaLevel = 0.2f;
 | `TerrainGeneration.SeaLevelWorldY(engine)` | World height of the sea, for height filters |
 | `TerrainGeneration.GenerateHeights(profile, resolution, size, random)` | Compute heights without a terrain |
 | `ArchipelagoMaskLayer.LastIslands` | Where the islands of the last generation are |
+| `CraterLayer.LastCraters` | Where the craters of the last generation are: center, radius, floor and crest height |
 | `RiverLayer.LastRivers`, `LastLakes` | The rivers and lakes of the last generation |
 
 Keep trees out of the water:

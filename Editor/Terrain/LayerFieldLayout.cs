@@ -41,6 +41,15 @@ namespace FuahGames.LevelDesignerPro.Editor.Terrains
                         new Group("Blend", false, "strength"),
                         new Group("Steps", false, "stepHeight", "baseHeight", "sharpness"),
                     };
+                case CraterLayer _:
+                    return new[]
+                    {
+                        new Group("Blend", false, "strength"),
+                        new Group("Craters", false, "count", "minHeight", "minSeparation", "chance"),
+                        new Group("Bowl", false, "minRadius", "maxRadius", "depth", "floorSize"),
+                        new Group("Rim", false, "rimHeight", "rimWidth"),
+                        new Group("Roughness", true, "floorNoise", "irregularity"),
+                    };
                 case IslandMaskLayer _:
                     return new[]
                     {

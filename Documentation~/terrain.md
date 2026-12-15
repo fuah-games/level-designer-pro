@@ -37,7 +37,8 @@ explains the selected layer.
 
 ### Which order
 
-1. **Shape:** Noise, then Ridged Noise. Terrace goes after the ground it cuts, which can be after the masks.
+1. **Shape:** Noise, then Ridged Noise. Terrace goes after the ground it cuts, which can be after the masks. Crater goes
+   after the masks too, so it digs the peaks the islands ended up with, and before Terrace and Rivers.
 2. **Erosion:** Hydraulic and Thermal.
 3. **Masks:** Island or Archipelago.
 4. **Rivers.**
@@ -112,6 +113,30 @@ Cuts the ground into flat ledges joined by walls: stepped cliffs, mesas, rice fi
 
 Put it after the layers that make the ground. After a mask, it gives every island its ledges; a **Base Height** just above
 the sea level then makes a low shelf around each tall island and keeps the sea floor smooth.
+
+### Crater
+
+Digs a rimmed bowl into the highest peaks: the mouth of a volcano, a caldera, a hollow hilltop.
+
+| Option | Default | Effect |
+|---|---|---|
+| **Count** | 8 | Most craters to dig. The tallest peaks get them first. |
+| **Min Height** | 0.6 | Lowest peak that gets a crater, as a fraction of the terrain's height. |
+| **Min Separation** | 40 m | Least distance between two craters' peaks. It is raised to what two of the biggest craters, rims included, need. |
+| **Chance** | 1 | Chance a peak gets its crater. The seed decides which ones do. |
+| **Min/Max Radius** | 6 / 10 m | Radius from the center to the crest of the rim. Each crater gets one at random. |
+| **Depth** | 0.08 | How far the floor lies below the crest, as a fraction of the terrain's height. A floor below the sea level makes a crater lake. |
+| **Floor Size** | 0.4 | The flat part of the floor, as a fraction of the radius. |
+| **Rim Height** | 0.02 | How much the rim stands above the ground around it. |
+| **Rim Width** | 3 m | Width of the slope from the crest down to the ground outside. |
+| **Floor Noise** | 0.15 | How much noise roughens the floor, as a fraction of the depth. |
+| **Irregularity** | 0.25 | How much noise bends the rim out of a circle. |
+
+The rim's crest sits at the height the ground has around the peak at that distance, so the bowl joins the flank without a
+step, and the crater cuts the top off the peak. With a [Cone](#cones) island this makes a volcano.
+
+After generating, the layer's `LastCraters` lists each crater's center, radius, floor height and crest height, so you can place
+a lava pool, a lake or smoke in it (see [scripting](scripting.md)).
 
 ## Mask layers
 
