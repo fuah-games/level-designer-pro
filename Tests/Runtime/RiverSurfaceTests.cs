@@ -109,6 +109,28 @@ namespace FuahGames.LevelDesignerPro.Tests
         }
 
         [Test]
+        public void FollowGroundLiesOverTheBanks()
+        {
+            var settings = RiverSurfaceSettings.Default;
+            settings.FollowGround = true;
+            settings.HeightAboveGround = 0.4f;
+            settings.WidthScale = 1f;
+            var mesh = Build(settings, Straight(60f, 4f));
+
+            var vertices = mesh.vertices;
+            var climbed = false;
+            for (var i = 0; i < vertices.Length; i++)
+            {
+                var v = vertices[i];
+                var ground = data.GetInterpolatedHeight(v.x / 100f, v.z / 100f);
+                Assert.AreEqual(ground + 0.4f, v.y, 0.01f, $"vertex {i}");
+                climbed |= v.y > vertices[i / 5 * 5 + 2].y + 0.5f;
+            }
+
+            Assert.IsTrue(climbed, "the edges sit on the groove's walls, above the middle");
+        }
+
+        [Test]
         public void WidthFollowsTheChannelAndStartsNarrow()
         {
             var settings = RiverSurfaceSettings.Default;

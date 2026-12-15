@@ -8,7 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **River surfaces**: a River layer with a **Surface Material** (and **Surface Width** and **Surface Height**) gets a mesh
+- **Start At Top** on the River layer: every river is extended uphill from its source to the top of its hill (a peak or
+  a crater's rim), so rivers pour from the summit instead of starting somewhere on the slope.
+- **River surfaces**: a River layer with a **Surface Material** (and **Surface Width**, **Surface Height** and
+  **Surface Follow Ground**, for streams on slopes that the banks would otherwise hide) gets a mesh
   along its rivers under the terrain after every Generate Terrain (water, lava, mud), for a water or river shader. The
   strip lies on the final ground and its UVs run in meters along the river, with the slope in UV0.z (Stylized Water's
   River Mode). Reset Terrain removes it. `RiverSurface.Build` makes the same mesh from code.

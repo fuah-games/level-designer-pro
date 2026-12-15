@@ -34,6 +34,10 @@ namespace FuahGames.LevelDesignerPro.Terrains
         private float riverMouthHeight = 0.15f;
 
         [SerializeField]
+        [Tooltip("Extends every river uphill from its source to the top of its hill: the peak, or the rim of a crater, so lava or water seems to pour from the summit. The source range still decides which hills get rivers.")]
+        private bool startAtTop;
+
+        [SerializeField]
         [Min(1f)]
         [Tooltip("Width of the channel, in meters. It starts a little narrower and widens towards the end.")]
         private float width = 12f;
@@ -72,6 +76,10 @@ namespace FuahGames.LevelDesignerPro.Terrains
         [Tooltip("How far above the ground the surface lies, in meters.")]
         private float surfaceHeight = 0.3f;
 
+        [SerializeField]
+        [Tooltip("Off: the surface is level across, like water filling the channel, and high banks can hide it. On: it follows the ground across too, over the channel's walls and tilted with the hillside, for lava or mud flowing down a slope.")]
+        private bool surfaceFollowGround;
+
         // State of the last Apply on this instance (not serialized), like ArchipelagoMaskLayer.LastIslands.
         private List<River> lastRivers = new List<River>();
         private List<Lake> lastLakes = new List<Lake>();
@@ -96,6 +104,13 @@ namespace FuahGames.LevelDesignerPro.Terrains
         {
             get => riverMouthHeight;
             set => riverMouthHeight = Mathf.Clamp01(value);
+        }
+
+        /// <summary>Whether every river is extended uphill from its source to the top of its hill (a peak or a crater rim).</summary>
+        public bool StartAtTop
+        {
+            get => startAtTop;
+            set => startAtTop = value;
         }
 
         /// <summary>Width of the channel in meters (at least 1).</summary>
@@ -155,6 +170,13 @@ namespace FuahGames.LevelDesignerPro.Terrains
             set => surfaceHeight = Mathf.Max(0f, value);
         }
 
+        /// <summary>Whether the surface follows the ground across the channel. See <see cref="RiverSurfaceSettings.FollowGround"/>.</summary>
+        public bool SurfaceFollowGround
+        {
+            get => surfaceFollowGround;
+            set => surfaceFollowGround = value;
+        }
+
         /// <summary>The <see cref="RiverSurface"/> settings this layer's surface is built with.</summary>
         public RiverSurfaceSettings SurfaceSettings
         {
@@ -163,6 +185,7 @@ namespace FuahGames.LevelDesignerPro.Terrains
                 var settings = RiverSurfaceSettings.Default;
                 settings.WidthScale = surfaceWidth;
                 settings.HeightAboveGround = surfaceHeight;
+                settings.FollowGround = surfaceFollowGround;
                 return settings;
             }
         }
@@ -219,7 +242,7 @@ namespace FuahGames.LevelDesignerPro.Terrains
         private static bool KeepsRiversOut(Areas.BlockedArea area) => area.BlocksRivers;
 
         private RiverPlanner.Settings PlannerSettings() =>
-            new RiverPlanner.Settings(count, sourceMinHeight, riverMouthHeight, width, depth, meander, minLength, minLakeDepth);
+            new RiverPlanner.Settings(count, sourceMinHeight, riverMouthHeight, width, depth, meander, minLength, minLakeDepth, startAtTop);
 
         /// <summary>
         /// Plans the rivers and lakes for some heights without changing them: where the sources are, where each river goes

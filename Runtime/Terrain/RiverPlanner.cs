@@ -21,9 +21,11 @@ namespace FuahGames.LevelDesignerPro.Terrains
         {
             public readonly int Count;
             public readonly float SourceMinHeight, MouthHeight, Width, Depth, Meander, MinLength, MinLakeDepth;
+            public readonly bool StartAtTop;
 
-            public Settings(int count, float sourceMinHeight, float mouthHeight, float width, float depth, float meander, float minLength, float minLakeDepth)
+            public Settings(int count, float sourceMinHeight, float mouthHeight, float width, float depth, float meander, float minLength, float minLakeDepth, bool startAtTop = false)
             {
+                StartAtTop = startAtTop;
                 Count = count;
                 SourceMinHeight = sourceMinHeight;
                 MouthHeight = mouthHeight;
@@ -113,6 +115,9 @@ namespace FuahGames.LevelDesignerPro.Terrains
 
                 if (!Trace(map, resolution, size, settings, source, riverOf, lakeOf, blocked, out var path, out var end, out var pending))
                     continue;
+
+                if (settings.StartAtTop)
+                    path.InsertRange(0, ClimbToTop(map, resolution, source, riverOf, lakeOf, blocked, path));
 
                 var length = PathLength(path, resolution) * cell;
                 if (length < settings.MinLength)
@@ -278,6 +283,46 @@ namespace FuahGames.LevelDesignerPro.Terrains
             }
 
             return false;
+        }
+
+        // The way up from a source to the top of its hill (a peak, or the rim of a crater): the steepest way up until no
+        // neighbour is higher, without crossing another river, a lake, a blocked area or the river's own path. Returned
+        // from the top down to the cell before the source.
+        private static List<int> ClimbToTop(float[] map, int resolution, int source, int[] riverOf, int[] lakeOf, bool[] blocked, List<int> path)
+        {
+            var taken = new HashSet<int>(path);
+            var climb = new List<int>();
+            var current = source;
+            while (true)
+            {
+                var x = current % resolution;
+                var y = current / resolution;
+                if (x == 0 || y == 0 || x == resolution - 1 || y == resolution - 1)
+                    break;
+
+                var best = -1;
+                var bestSlope = 0f;
+                for (var d = 0; d < 8; d++)
+                {
+                    ThermalErosionLayer.Direction(d, out var dx, out var dy, out var distance);
+                    var neighbour = (y + dy) * resolution + x + dx;
+                    var slope = (map[neighbour] - map[current]) / distance;
+                    if (slope <= bestSlope || taken.Contains(neighbour) || riverOf[neighbour] >= 0 || lakeOf[neighbour] >= 0 || (blocked != null && blocked[neighbour]))
+                        continue;
+                    bestSlope = slope;
+                    best = neighbour;
+                }
+
+                if (best < 0)
+                    break;
+
+                climb.Add(best);
+                taken.Add(best);
+                current = best;
+            }
+
+            climb.Reverse();
+            return climb;
         }
 
         // Floods the basin around a pit until the water finds a way out. Returns the first cell lower than the water (or an

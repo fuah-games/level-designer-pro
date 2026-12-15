@@ -28,6 +28,13 @@ namespace FuahGames.LevelDesignerPro.Terrains
         /// <summary>How far above the ground the strip lies, in meters.</summary>
         public float HeightAboveGround;
 
+        /// <summary>
+        /// Off (the default): the strip is level across, at most the ground in the middle plus the offset, like water
+        /// filling a channel. On: every point across sits the offset above its own ground, so the strip lies over the
+        /// channel's walls and tilts with a hillside, for lava or mud flowing down a slope, and banks don't hide it.
+        /// </summary>
+        public bool FollowGround;
+
         /// <summary>Distance between cross-sections along the river, in meters.</summary>
         public float Spacing;
 
@@ -42,7 +49,7 @@ namespace FuahGames.LevelDesignerPro.Terrains
     /// Builds a surface mesh along rivers (water, lava, mud), to draw with a water or river shader. The strip follows the
     /// river's center line and lies on the final ground, so it fits whatever the layers after the river did. Across the
     /// channel it never rises above the ground at the middle plus the offset, so higher banks hide its edges and lower
-    /// ground lets it hang down.
+    /// ground lets it hang down; with <see cref="RiverSurfaceSettings.FollowGround"/> it follows the ground across too.
     /// </summary>
     /// <remarks>
     /// Vertices are in the terrain's local space (meters from its corner): place the mesh at the terrain's position.
@@ -135,7 +142,8 @@ namespace FuahGames.LevelDesignerPro.Terrains
                 {
                     var across = c / (Columns - 1f);
                     var point = path[i] + side * ((across - 0.5f) * width);
-                    var height = Mathf.Min(Ground(data, point), middle) + settings.HeightAboveGround;
+                    var ground = Ground(data, point);
+                    var height = (settings.FollowGround ? ground : Mathf.Min(ground, middle)) + settings.HeightAboveGround;
                     vertices.Add(new Vector3(point.x, height, point.y));
                     uvs.Add(new Vector3(across * width, distance, slope));
                 }

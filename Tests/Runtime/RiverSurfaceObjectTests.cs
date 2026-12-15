@@ -108,6 +108,19 @@ namespace FuahGames.LevelDesignerPro.Tests
         }
 
         [Test]
+        public void TheLayerPassesItsSurfaceOptions()
+        {
+            rivers.SurfaceWidth = 1.2f;
+            rivers.SurfaceHeight = 0.45f;
+            rivers.SurfaceFollowGround = true;
+
+            var settings = rivers.SurfaceSettings;
+            Assert.That(settings.WidthScale, Is.EqualTo(1.2f));
+            Assert.That(settings.HeightAboveGround, Is.EqualTo(0.45f));
+            Assert.That(settings.FollowGround, Is.True);
+        }
+
+        [Test]
         public void TheSurfaceLiesOnTheFinalGround()
         {
             rivers.SurfaceMaterial = material;

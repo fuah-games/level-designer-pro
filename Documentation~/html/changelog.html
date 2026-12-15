@@ -24,7 +24,10 @@
 <h2 id="unreleased"><a href="https://github.com/fuah-games/level-designer-pro/compare/v1.2.0...HEAD">Unreleased</a></h2>
 <h3 id="added">Added</h3>
 <ul>
-<li><strong>River surfaces</strong>: a River layer with a <strong>Surface Material</strong> (and <strong>Surface Width</strong> and <strong>Surface Height</strong>) gets a mesh
+<li><strong>Start At Top</strong> on the River layer: every river is extended uphill from its source to the top of its hill (a peak or
+  a crater's rim), so rivers pour from the summit instead of starting somewhere on the slope.</li>
+<li><strong>River surfaces</strong>: a River layer with a <strong>Surface Material</strong> (and <strong>Surface Width</strong>, <strong>Surface Height</strong> and
+  <strong>Surface Follow Ground</strong>, for streams on slopes that the banks would otherwise hide) gets a mesh
   along its rivers under the terrain after every Generate Terrain (water, lava, mud), for a water or river shader. The
   strip lies on the final ground and its UVs run in meters along the river, with the slope in UV0.z (Stylized Water's
   River Mode). Reset Terrain removes it. <code>RiverSurface.Build</code> makes the same mesh from code.</li>

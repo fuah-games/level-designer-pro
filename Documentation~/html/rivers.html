@@ -43,10 +43,14 @@ carve) or when Count is 0.</p>
 <li>runs into a pit with no way down (see <em>Lakes</em>).</li>
 </ul>
 </li>
-<li>
-<p><strong>Short rivers are dropped.</strong> A river shorter than <code>MinLength</code> is discarded and another source is tried (ten attempts
-   per requested river, plus ten). A terrain with little high ground can therefore end with fewer rivers than <code>Count</code>.</p>
-</li>
+</ol>
+<p>With <strong>Start At Top</strong>, the river is then extended uphill from its source: the steepest way up, until no neighbour is
+   higher (a peak, or the rim of a crater), without crossing another river, a lake or a blocked area. The source range
+   still decides which hills get rivers; the river just begins at their top. A crater's rim is as high as it climbs, so
+   the river pours down the outside and never into the crater.</p>
+<ol start="3">
+<li><strong>Short rivers are dropped.</strong> A river shorter than <code>MinLength</code> is discarded and another source is tried (ten attempts
+   per requested river, plus ten). A terrain with little high ground can therefore end with fewer rivers than <code>Count</code>.</li>
 <li><strong>The channel.</strong> The cell path is smoothed (two rounds of corner cutting, which removes the grid staircase) and
    bent sideways with a slow noise wave (<code>Meander</code>), fading to nothing at both ends so a river still starts and ends
    where it was traced. The bed is the lowest the ground has been so far along the river, minus the depth, so
@@ -90,10 +94,16 @@ way out, which gives the pit's depth.</p>
 <td>Where sources can be: a fraction of the way from the River Mouth Height up to the highest point. 0 allows sources anywhere above the mouth; 1 only at the very top.</td>
 </tr>
 <tr>
+<td><strong>Start At Top</strong></td>
+<td>Off</td>
+<td></td>
+<td>Extends every river uphill from its source to the top of its hill: the peak, or the rim of a crater, so lava or water seems to pour from the summit.</td>
+</tr>
+<tr>
 <td><strong>River Mouth Height</strong></td>
 <td>0.15</td>
 <td>0 - 1</td>
-<td>Height (fraction of the terrain's height) where rivers stop, and where the source range starts. Set it near your Sea Level so rivers end at the coast. The Sea Level is not used.</td>
+<td>Height (fraction of the terrain's height) where rivers stop, and where the source range starts. Set it near your Sea Level so rivers end at the coast, or a little under it so they run on into the water. The Sea Level is not used.</td>
 </tr>
 <tr>
 <td><strong>Width</strong></td>
@@ -144,6 +154,12 @@ way out, which gives the pit's depth.</p>
 <td>How far above the ground the surface lies.</td>
 </tr>
 <tr>
+<td><strong>Surface Follow Ground</strong></td>
+<td>Off</td>
+<td></td>
+<td>Off: the surface is level across, like water filling the channel. On: it follows the ground across too (see <em>Surfaces</em> below).</td>
+</tr>
+<tr>
 <td><strong>Strength</strong> (every layer)</td>
 <td>1</td>
 <td>0 - 1</td>
@@ -184,8 +200,14 @@ layer gets one mesh with a strip along each river, under the terrain (a child Ga
 <code>RiverSurfaceObject</code> component). Generating again replaces it, and <strong>Reset Terrain</strong> removes it. In edit mode it is part of
 the same Undo step; in play mode it is built at run time like the rest of the terrain.</p>
 <p>The strip follows the river's center line on the <strong>final</strong> ground (after every layer, so layers below the Rivers layer
-can still reshape it), raised by <strong>Surface Height</strong>. Across the channel it never rises above the ground in the middle, so
-higher banks hide its edges and it hangs down where the ground falls away. It starts at 40% of its width at the source
+can still reshape it), raised by <strong>Surface Height</strong> (in a carved channel, about half its <strong>Depth</strong> fills it; lower, the
+channel walls hide part of the strip). Across the channel it never rises above the ground in the middle, so
+higher banks hide its edges and it hangs down where the ground falls away.</p>
+<p>That is right for water, but a narrow stream running across a hillside has one bank higher than the other, and from that
+side the bank hides the strip. Turn on <strong>Surface Follow Ground</strong> for lava or mud flowing down slopes: every vertex sits
+<strong>Surface Height</strong> above its own ground, so the strip lies over the channel walls and tilts with the hill, and shows from
+every side. Give it a little more height (about 0.4 m with 1 m cross-sections), or bumps between vertices poke through.</p>
+<p>The strip starts at 40% of its width at the source
 and reaches the full <strong>Surface Width</strong> after 4 m, and has a cross-section every meter with five vertices across.</p>
 <p>Use a water or river shader. The mesh carries what they need:</p>
 <div class="table"><table>

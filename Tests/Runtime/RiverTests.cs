@@ -47,6 +47,17 @@ namespace FuahGames.LevelDesignerPro.Tests
             protected override float Height(float u, float v) => 0.15f + 0.9f * Mathf.Abs(u - 0.5f) + 0.3f * (1f - v);
         }
 
+        // A cone with a crater at the top: a rim at 0.08 of the terrain from the middle, and a bowl inside it.
+        [Serializable]
+        internal sealed class CraterConeLayer : ShapeLayer
+        {
+            protected override float Height(float u, float v)
+            {
+                var r = Mathf.Sqrt((u - 0.5f) * (u - 0.5f) + (v - 0.5f) * (v - 0.5f));
+                return r < 0.08f ? 0.9f - 0.128f - 1.6f * (0.08f - r) : 0.9f - 1.6f * r;
+            }
+        }
+
         private TerrainProfile profile;
         private RiverLayer rivers;
 
@@ -105,6 +116,51 @@ namespace FuahGames.LevelDesignerPro.Tests
                 Assert.That(river.Width, Is.EqualTo(12f));
                 Assert.That(GroundAt(before, river.Points[0]) / Size.y, Is.GreaterThanOrEqualTo(line - 0.02f), "starts on the high ground");
                 Assert.That(GroundAt(before, river.Points[river.Points.Count - 1]) / Size.y, Is.LessThanOrEqualTo(0.15f + 0.05f), "ends near the mouth height");
+            }
+        }
+
+        [Test]
+        public void StartAtTop_ClimbsFromEverySourceToThePeak()
+        {
+            Use<ConeLayer>();
+            rivers.SourceMinHeight = 0f;
+            var before = Without();
+            var highest = before.Cast<float>().Max() * Size.y;
+
+            Generate(2);
+            var low = rivers.LastRivers.Min(r => GroundAt(before, r.Points[0]));
+            Assert.That(low, Is.LessThan(highest - 15f), "without it, sources are anywhere on the slope");
+
+            rivers.StartAtTop = true;
+            Generate(2);
+            Assert.That(rivers.LastRivers.Count, Is.EqualTo(3));
+            foreach (var river in rivers.LastRivers)
+            {
+                // Rivers don't cross, so the later ones stop next to the first one at the very top.
+                Assert.That(GroundAt(before, river.Points[0]), Is.GreaterThan(highest - 8f), "starts at the peak");
+                Assert.That(river.End, Is.EqualTo(RiverEnd.Mouth));
+            }
+        }
+
+        [Test]
+        public void StartAtTop_OnACrater_StartsAtTheRimAndRunsOutside()
+        {
+            Use<CraterConeLayer>();
+            rivers.SourceMinHeight = 0f;
+            rivers.StartAtTop = true;
+            var before = Without();
+            var rim = before.Cast<float>().Max() * Size.y;
+            Generate(4);
+
+            Assert.That(rivers.LastRivers.Count, Is.EqualTo(3));
+            Assert.That(rivers.LastLakes.Count, Is.EqualTo(0), "no river falls into the crater");
+            foreach (var river in rivers.LastRivers)
+            {
+                var start = river.Points[0];
+                var fromMiddle = new Vector2(start.x - Size.x / 2f, start.z - Size.z / 2f).magnitude / Size.x;
+                Assert.That(GroundAt(before, start), Is.GreaterThan(rim - 5f), "starts on the rim");
+                Assert.That(fromMiddle, Is.GreaterThan(0.06f), "not inside the crater");
+                Assert.That(river.End, Is.EqualTo(RiverEnd.Mouth));
             }
         }
 
