@@ -13,6 +13,8 @@ namespace FuahGames.LevelDesignerPro.Editor.Terrains
         static EditorTerrainHooks()
         {
             TerrainGeneration.EditorRecordTerrain = (data, name) => Undo.RegisterCompleteObjectUndo(data, name);
+            TerrainGeneration.EditorRegisterCreated = (created, name) => Undo.RegisterCreatedObjectUndo(created, name);
+            TerrainGeneration.EditorDestroy = Undo.DestroyObjectImmediate;
             TerrainTexturing.EditorRecordTextures = (data, name) =>
             {
                 // The splatmaps are textures kept next to the data, so they need recording too.

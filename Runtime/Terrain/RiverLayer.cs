@@ -58,6 +58,20 @@ namespace FuahGames.LevelDesignerPro.Terrains
         [Tooltip("A basin shallower than this, in meters, is just a dent the river crosses. A deeper one stops the river and becomes a lake.")]
         private float minLakeDepth = 3f;
 
+        [SerializeField]
+        [Tooltip("Draws a surface along every river with this material (water, lava, mud): Generate Terrain puts one mesh under the terrain, following the final ground. Use a water or river shader. Empty: no surface.")]
+        private Material surfaceMaterial;
+
+        [SerializeField]
+        [Range(0.1f, 1.5f)]
+        [Tooltip("Width of the surface as a fraction of the channel's width. The banks hide its edges, so a little under 1 fills the channel.")]
+        private float surfaceWidth = 0.8f;
+
+        [SerializeField]
+        [Min(0f)]
+        [Tooltip("How far above the ground the surface lies, in meters.")]
+        private float surfaceHeight = 0.3f;
+
         // State of the last Apply on this instance (not serialized), like ArchipelagoMaskLayer.LastIslands.
         private List<River> lastRivers = new List<River>();
         private List<Lake> lastLakes = new List<Lake>();
@@ -118,6 +132,39 @@ namespace FuahGames.LevelDesignerPro.Terrains
         {
             get => minLakeDepth;
             set => minLakeDepth = Mathf.Max(0f, value);
+        }
+
+        /// <summary>Material for a surface along the rivers, or null for none. See <see cref="RiverSurface"/>.</summary>
+        public Material SurfaceMaterial
+        {
+            get => surfaceMaterial;
+            set => surfaceMaterial = value;
+        }
+
+        /// <summary>Width of the surface as a fraction of the channel's width (0.1-1.5).</summary>
+        public float SurfaceWidth
+        {
+            get => surfaceWidth;
+            set => surfaceWidth = Mathf.Clamp(value, 0.1f, 1.5f);
+        }
+
+        /// <summary>How far above the ground the surface lies, in meters (0 or more).</summary>
+        public float SurfaceHeight
+        {
+            get => surfaceHeight;
+            set => surfaceHeight = Mathf.Max(0f, value);
+        }
+
+        /// <summary>The <see cref="RiverSurface"/> settings this layer's surface is built with.</summary>
+        public RiverSurfaceSettings SurfaceSettings
+        {
+            get
+            {
+                var settings = RiverSurfaceSettings.Default;
+                settings.WidthScale = surfaceWidth;
+                settings.HeightAboveGround = surfaceHeight;
+                return settings;
+            }
         }
 
         /// <summary>The rivers of the last <see cref="Apply"/> (empty before the first one), in terrain-local meters.</summary>

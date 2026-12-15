@@ -135,6 +135,8 @@ profile.SeaLevel = 0.2f;
 | `ArchipelagoMaskLayer.LastIslands` | Where the islands of the last generation are |
 | `CraterLayer.LastCraters` | Where the craters of the last generation are: center, radius, floor and crest height |
 | `RiverLayer.LastRivers`, `LastLakes` | The rivers and lakes of the last generation |
+| `RiverSurface.Build(rivers, terrain, settings)` | A surface mesh along rivers (water, lava), for a water or river shader |
+| `RiverSurfaceObject.Under(terrain)` | The river surfaces Generate Terrain left under a terrain |
 
 Keep trees out of the water:
 

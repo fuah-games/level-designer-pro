@@ -58,6 +58,9 @@ way out, which gives the pit's depth.
 | **Meander** | 0.3 | 0 - 1 | How much the river winds from side to side (the sideways amplitude is `Meander x 3 x Width`). 0 follows the steepest path exactly. |
 | **Min Length** | 150 m | 0 and up | Rivers shorter than this are dropped. |
 | **Min Lake Depth** | 3 m | 0 and up | A basin shallower than this is crossed; a deeper one ends the river in a lake. |
+| **Surface Material** | None | | Draws a surface along the rivers with this material (see *Surfaces* below). None: no surface. |
+| **Surface Width** | 0.8 | 0.1 - 1.5 | Width of the surface as a fraction of the channel's width. |
+| **Surface Height** | 0.3 m | 0 and up | How far above the ground the surface lies. |
 | **Strength** (every layer) | 1 | 0 - 1 | Blend between the original ground and the carved ground. |
 
 The templates use Count 3 (Island) or 4 (Archipelago, Mountains), Source Min Height 0.4, a River Mouth Height equal to
@@ -74,6 +77,34 @@ After a generation the layer instance holds (not serialized, like the Archipelag
 | `PlanRivers(heights, context, random)` | The same rivers and lakes for some heights, without changing them. |
 
 The Inspector shows "Last generation: 3 rivers, 0 lakes" under the layer's fields.
+
+## Surfaces
+
+Give the layer a **Surface Material** to fill its rivers with water, lava or mud. After every **Generate Terrain** the
+layer gets one mesh with a strip along each river, under the terrain (a child GameObject named after the layer, with a
+`RiverSurfaceObject` component). Generating again replaces it, and **Reset Terrain** removes it. In edit mode it is part of
+the same Undo step; in play mode it is built at run time like the rest of the terrain.
+
+The strip follows the river's center line on the **final** ground (after every layer, so layers below the Rivers layer
+can still reshape it), raised by **Surface Height**. Across the channel it never rises above the ground in the middle, so
+higher banks hide its edges and it hangs down where the ground falls away. It starts at 40% of its width at the source
+and reaches the full **Surface Width** after 4 m, and has a cross-section every meter with five vertices across.
+
+Use a water or river shader. The mesh carries what they need:
+
+| Channel | Content |
+|---|---|
+| UV0.x | Meters across the strip, 0 to its width |
+| UV0.y | Meters along the river from its source, so a shader that scrolls along Y flows downstream |
+| UV0.z | The slope there: 0 flat to 1 vertical (where Stylized Water's River Modeler stores its slope) |
+| Vertex color | White |
+
+With **Stylized Water 3**, turn on **River Mode** in the material. The mesh has the slope in UV0.z, so leave **Legacy
+behaviour** off. The slope foam colors steep stretches: on short, steep rivers raise the slope threshold or lower the
+foam so they aren't all foam.
+
+From code, `RiverSurface.Build(layer.LastRivers, terrain, settings)` gives the same mesh without any GameObject, for your
+own objects, and `RiverSurfaceObject.Under(terrain)` finds the layer's surfaces.
 
 ## Texture rules along rivers
 

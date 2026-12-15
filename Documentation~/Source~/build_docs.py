@@ -44,7 +44,7 @@ API_GROUPS = {
                   "EntryAlignment", "TiltFallback"],
     "Terrain": ["TerrainGeneration", "TerrainProfile", "HeightLayer", "HeightContext", "NoiseLayer",
                 "RidgedNoiseLayer", "TerraceLayer", "CraterLayer", "IslandMaskLayer", "ArchipelagoMaskLayer", "HydraulicErosionLayer",
-                "HydraulicErosionAdvanced", "ThermalErosionLayer", "RiverLayer", "Island", "Crater", "River", "Lake",
+                "HydraulicErosionAdvanced", "ThermalErosionLayer", "RiverLayer", "RiverSurface", "RiverSurfaceSettings", "RiverSurfaceObject", "Island", "Crater", "River", "Lake",
                 "GradientNoise", "TerrainTemplate", "TemplateMode", "NoiseCombine", "IslandShape", "IslandProfile", "RiverEnd",
                 "ExecutionMode"],
     "Textures": ["TerrainTexturing", "TextureProfile", "TextureRule", "HeightReference"],

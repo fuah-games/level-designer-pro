@@ -22,6 +22,10 @@ namespace FuahGames.LevelDesignerPro.Terrains
         // Set by the Editor assembly: records the terrain data for Undo in edit mode, before its heights change.
         internal static Action<TerrainData, string> EditorRecordTerrain;
 
+        // Set by the Editor assembly: registers a created river surface for Undo, and destroys one with Undo.
+        internal static Action<GameObject, string> EditorRegisterCreated;
+        internal static Action<GameObject> EditorDestroy;
+
         /// <summary>
         /// Whether <see cref="Generate"/> can run on <paramref name="engine"/>. When it can't, <paramref name="problem"/> says why.
         /// </summary>
@@ -52,7 +56,8 @@ namespace FuahGames.LevelDesignerPro.Terrains
         /// Rewrites the heightmap of the engine's <see cref="LevelDesignerEngine.Terrain"/> from its
         /// <see cref="LevelDesignerEngine.TerrainProfile"/>. This is one generation: it uses the engine's seed (or
         /// joins the open <see cref="LevelDesignerEngine.BeginGeneration"/> scope), and in edit mode it is one Undo step.
-        /// Placed objects are left where they are.
+        /// Placed objects are left where they are. River layers with a <see cref="RiverLayer.SurfaceMaterial"/> get their
+        /// surface rebuilt under the terrain (see <see cref="RiverSurfaceObject"/>).
         /// </summary>
         /// <remarks>
         /// In play mode the terrain gets its own copy of its data first, so the asset on disk is never modified.
@@ -75,6 +80,9 @@ namespace FuahGames.LevelDesignerPro.Terrains
 
                 using (WriteMarker.Auto())
                     data.SetHeights(0, 0, heights);
+
+                // On the final ground, so it fits what the layers after the rivers did.
+                RiverSurfaceObject.Rebuild(engine.Terrain, engine.TerrainProfile.Layers);
 
                 // Same generation, so one seed and one Undo step; it draws after the heights, which it doesn't change.
                 if (engine.PaintAfterGenerating && TerrainTexturing.CanPaint(engine, out _))
@@ -109,7 +117,7 @@ namespace FuahGames.LevelDesignerPro.Terrains
         /// Flattens the heightmap of the engine's <see cref="LevelDesignerEngine.Terrain"/> back to 0, as a new terrain
         /// starts (the counterpart of <see cref="ObjectPlacement.ClearPlaced"/> for the ground). Handy to start a test
         /// over. It is not a generation: no seed is used or changed, the profile isn't needed, and placed objects and
-        /// textures are left alone. In edit mode it is one Undo step; in play mode it works on the terrain's own copy of
+        /// textures are left alone; river surfaces are removed. In edit mode it is one Undo step; in play mode it works on the terrain's own copy of
         /// the data, like <see cref="Generate"/>.
         /// </summary>
         /// <param name="engine">The engine to use.</param>
@@ -128,6 +136,8 @@ namespace FuahGames.LevelDesignerPro.Terrains
 
             using (WriteMarker.Auto())
                 data.SetHeights(0, 0, flat);
+
+            RiverSurfaceObject.Clear(engine.Terrain);
         }
 
         /// <summary>
