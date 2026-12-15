@@ -215,6 +215,8 @@ namespace FuahGames.LevelDesignerPro.Terrains
                             var rule = rules[i];
                             var height = rule.HeightReference == HeightReference.SeaLevel ? meters - seaMeters : meters;
                             var coverage = rule.Strength * rule.Coverage(height, slope);
+                            if (rule.UsesCurvature && coverage > 0f)
+                                coverage *= rule.CurvatureCoverage(Curvature(heights, heightRes, u, v, size, rule.CurvatureRadius));
                             if (rule.NearRivers)
                                 coverage *= rule.RiverCoverage(riverDistances != null ? riverDistances[row * resolution + column] : float.MaxValue);
                             if (coverage > 0f && rule.NoiseAmount > 0f)
@@ -310,6 +312,21 @@ namespace FuahGames.LevelDesignerPro.Terrains
             var bottom = Mathf.Lerp(heights[y0, x0], heights[y0, x0 + 1], fx);
             var top = Mathf.Lerp(heights[y0 + 1, x0], heights[y0 + 1, x0 + 1], fx);
             return Mathf.Lerp(bottom, top, fy);
+        }
+
+        // Meters the ground at (u, v) lies above the average of eight points on a circle of `radius` meters around it.
+        private static float Curvature(float[,] heights, int resolution, float u, float v, Vector3 size, float radius)
+        {
+            var du = radius / size.x;
+            var dv = radius / size.z;
+            var sum = 0f;
+            for (var k = 0; k < 8; k++)
+            {
+                var angle = k * (Mathf.PI / 4f);
+                sum += Sample(heights, resolution, u + Mathf.Cos(angle) * du, v + Mathf.Sin(angle) * dv);
+            }
+
+            return (Sample(heights, resolution, u, v) - sum / 8f) * size.y;
         }
 
         // Slope in degrees from flat, from the height difference one heightmap cell either side.

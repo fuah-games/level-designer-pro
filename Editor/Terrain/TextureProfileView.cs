@@ -287,6 +287,12 @@ namespace FuahGames.LevelDesignerPro.Editor.Terrains
             slope.Add(Field(rule, "maxSlope"));
             slope.Add(Field(rule, "slopeBlend", "Blend"));
 
+            var curvature = AddGroup("curvature", "CURVATURE (METERS)");
+            curvature.Add(Field(rule, "minCurvature"));
+            curvature.Add(Field(rule, "maxCurvature"));
+            curvature.Add(Field(rule, "curvatureRadius", "Radius"));
+            curvature.Add(Field(rule, "curvatureBlend", "Blend"));
+
             // Each option's dependent fields sit right under it, indented.
             var variation = AddGroup("variation", "VARIATION");
             variation.Add(Field(rule, "noiseAmount"));

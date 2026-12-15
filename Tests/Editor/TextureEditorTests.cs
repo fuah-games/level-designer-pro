@@ -204,7 +204,7 @@ namespace FuahGames.LevelDesignerPro.Editor.Tests
             var serialized = typeof(TextureRule).GetFields(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
                 .Select(field => field.Name).Where(name => name != "enabled");
             Assert.That(shown, Is.EquivalentTo(serialized));
-            foreach (var group in new[] { "paint", "height", "slope", "variation" })
+            foreach (var group in new[] { "paint", "height", "slope", "curvature", "variation" })
                 Assert.That(details.Q(TextureProfileView.GroupNamePrefix + group), Is.Not.Null, group);
             Assert.That(details.Q(TextureProfileView.NoiseOptionsName).style.display.value, Is.EqualTo(DisplayStyle.None));
 

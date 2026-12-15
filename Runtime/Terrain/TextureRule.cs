@@ -25,6 +25,9 @@ namespace FuahGames.LevelDesignerPro.Terrains
         // A height range end at or beyond this is as good as open.
         private const float OpenHeight = 1000f;
 
+        // The same for the curvature range, in meters.
+        private const float OpenCurvature = 1000f;
+
         [SerializeField]
         [Tooltip("Your own name for this rule, shown in the rule list instead of its texture's name. It doesn't affect the painting.")]
         private string customName = string.Empty;
@@ -85,6 +88,25 @@ namespace FuahGames.LevelDesignerPro.Terrains
         private float noiseScale = 20f;
 
         [SerializeField]
+        [Tooltip("Lowest curvature (meters) the rule paints. Curvature is how far the ground at a point lies above (positive: ridges, peaks, rims) or below (negative: hollows, crater floors, gullies) " +
+                 "the average of the ground around it, at Curvature Radius. The default covers everything.")]
+        private float minCurvature = -OpenCurvature;
+
+        [SerializeField]
+        [Tooltip("Highest curvature (meters) the rule paints. The default covers everything.")]
+        private float maxCurvature = OpenCurvature;
+
+        [SerializeField]
+        [Min(0.5f)]
+        [Tooltip("How far around each point the ground is compared, in meters. Small values pick out small hollows and ridges; large values only the broad ones.")]
+        private float curvatureRadius = 4f;
+
+        [SerializeField]
+        [Min(0f)]
+        [Tooltip("Meters of curvature beyond the range over which the paint fades out. 0 gives a hard edge.")]
+        private float curvatureBlend = 0.5f;
+
+        [SerializeField]
         [Tooltip("Paint only near rivers: within River Distance of a river made by a Rivers layer in the Terrain Profile (wet sand, mud, reeds' ground). It uses the rivers of the last Generate Terrain, so generate the terrain first; with no rivers, the rule paints nothing.")]
         private bool nearRivers;
 
@@ -133,6 +155,10 @@ namespace FuahGames.LevelDesignerPro.Terrains
                 if (lowSlope > 0f || highSlope < 90f)
                     parts.Add($"{Short(lowSlope)}-{Short(highSlope)}\u00B0");
 
+                var curvature = CurvatureSummary();
+                if (curvature != null)
+                    parts.Add(curvature);
+
                 if (parts.Count == 0)
                     parts.Add("everywhere");
                 if (strength < 1f)
@@ -157,6 +183,21 @@ namespace FuahGames.LevelDesignerPro.Terrains
                 : low < 0f || high < 0f ? $"{Short(low)} to {Short(high)} m"
                 : $"{Short(low)}-{Short(high)} m";
             return heightReference == HeightReference.SeaLevel ? "sea: " + range : range;
+        }
+
+        // The curvature range in words, or null when it is open at both ends.
+        private string CurvatureSummary()
+        {
+            if (!UsesCurvature)
+                return null;
+
+            var low = Mathf.Min(minCurvature, maxCurvature);
+            var high = Mathf.Max(minCurvature, maxCurvature);
+            if (low <= -OpenCurvature)
+                return $"curvature below {Short(high)} m";
+            if (high >= OpenCurvature)
+                return $"curvature above {Short(low)} m";
+            return $"curvature {Short(low)} to {Short(high)} m";
         }
 
         private static string Short(float value) => value.ToString("0.##", CultureInfo.InvariantCulture);
@@ -236,6 +277,46 @@ namespace FuahGames.LevelDesignerPro.Terrains
         {
             get => noiseScale;
             set => noiseScale = Mathf.Max(0.1f, value);
+        }
+
+        /// <summary>Lowest curvature in meters the rule paints (ground below the average of its surroundings is negative).
+        /// The default, -1000, covers everything.</summary>
+        public float MinCurvature
+        {
+            get => minCurvature;
+            set => minCurvature = value;
+        }
+
+        /// <summary>Highest curvature in meters the rule paints. The default, 1000, covers everything.</summary>
+        public float MaxCurvature
+        {
+            get => maxCurvature;
+            set => maxCurvature = value;
+        }
+
+        /// <summary>How far around each point the ground is compared, in meters (at least 0.5).</summary>
+        public float CurvatureRadius
+        {
+            get => curvatureRadius;
+            set => curvatureRadius = Mathf.Max(0.5f, value);
+        }
+
+        /// <summary>Meters of curvature beyond the range over which the paint fades out. 0 gives a hard edge.</summary>
+        public float CurvatureBlend
+        {
+            get => curvatureBlend;
+            set => curvatureBlend = Mathf.Max(0f, value);
+        }
+
+        // Whether the rule looks at curvature at all: with the range open at both ends it doesn't, and costs nothing.
+        internal bool UsesCurvature => Mathf.Min(minCurvature, maxCurvature) > -OpenCurvature || Mathf.Max(minCurvature, maxCurvature) < OpenCurvature;
+
+        /// <summary>How much of the rule's paint a point of the given curvature gets, from 0 to 1.</summary>
+        /// <param name="curvature">Meters the ground at the point lies above the average of the ground around it, at <see cref="CurvatureRadius"/>.</param>
+        /// <returns>1 inside the curvature range, fading to 0 over <see cref="CurvatureBlend"/> outside it; always 1 when the range is open.</returns>
+        public float CurvatureCoverage(float curvature)
+        {
+            return UsesCurvature ? Band(curvature, minCurvature, maxCurvature, curvatureBlend) : 1f;
         }
 
         /// <summary>Whether the rule paints only near rivers.</summary>

@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- **Curvature** range on texture rules (**Min/Max Curvature**, **Curvature Radius**, **Blend**): paint hollows, crater floors and
+  gullies, or ridges and rims, by how far the ground lies below or above its surroundings. The default range is open, so
+  existing rules paint as before.
 - **Crater** height layer: digs a rimmed bowl into the highest peaks (a volcano's mouth, a caldera), and lists the craters it
   dug in `LastCraters`.
 - **Cone** profile for the Island Mask and the Archipelago Mask (**Profile** and **Cone Curve**): each island rises in one

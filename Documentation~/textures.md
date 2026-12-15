@@ -34,6 +34,9 @@ ones above. Reorder them with the arrows, turn them off with the checkbox, copy 
 | Height **Blend** | 2 m | Fade distance outside the height range. 0 gives a hard edge. |
 | **Min/Max Slope** | 0 / 90 | Slope range, in degrees from flat. |
 | Slope **Blend** | 5 | Fade distance outside the slope range. |
+| **Min/Max Curvature** | -1000 / 1000 | Curvature range, in meters (see [Curvature](#curvature)). |
+| **Curvature Radius** | 4 m | How far around each point the ground is compared. |
+| Curvature **Blend** | 0.5 m | Fade distance outside the curvature range. |
 | **Near Rivers** | Off | Paint only close to [rivers](rivers.md). |
 | **River Distance** | 30 m | Distance from a river's center line that is painted. |
 | **River Blend** | 15 m | Fade distance beyond it. |
@@ -41,6 +44,14 @@ ones above. Reorder them with the arrows, turn them off with the checkbox, copy 
 | **Noise Scale** | 20 m | Size of the patches. |
 
 The defaults cover every height and slope, so a rule is only restricted by what you narrow.
+
+### Curvature
+
+Curvature tells hollows from ridges. For each point it is how far the ground there lies above the average of the ground
+in a ring around it, in meters: positive on ridges, peaks and rims, negative in hollows, crater floors and gullies, and 0 on
+flat ground or an even slope. A rule with **Max Curvature** below 0 paints hollows; one with **Min Curvature** above 0 paints
+ridges. **Curvature Radius** sets the size of what counts: a small radius picks out small dents, a large one only broad
+basins. The default range covers everything, so a rule only looks at curvature when you narrow it.
 
 **Near Rivers** uses the rivers of the last **Generate Terrain**. Without them, the rule paints nothing.
 
@@ -52,6 +63,9 @@ The defaults cover every height and slope, so a rule is only restricted by what 
 | Rock on cliffs | Min Slope 35 |
 | Snow on peaks | Min Height near the top of the terrain, Blend 10 |
 | River mud | Near Rivers, River Distance 12 |
+| Lava or ash in craters | Max Curvature -0.5, Curvature Radius 6 |
+| Moss in gullies | Max Curvature -0.3, Min Slope 5 |
+| Snow on ridges | Min Curvature 0.5 |
 
 Changing the sea level never moves the terrain, so you can change it and repaint to move the beaches.
 

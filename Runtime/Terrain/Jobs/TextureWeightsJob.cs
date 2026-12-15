@@ -17,6 +17,8 @@ namespace FuahGames.LevelDesignerPro.Terrains.Jobs
         public float NoiseOffsetX, NoiseOffsetY;
         public bool NearRivers;
         public float RiverDistance, RiverBlend;
+        public bool UsesCurvature;
+        public float MinCurvature, MaxCurvature, CurvatureRadius, CurvatureBlend;
 
         public static TextureRuleData From(TextureRule rule, int noiseStart, GradientNoise noise)
         {
@@ -38,6 +40,11 @@ namespace FuahGames.LevelDesignerPro.Terrains.Jobs
                 NearRivers = rule.NearRivers,
                 RiverDistance = rule.RiverDistance,
                 RiverBlend = rule.RiverBlend,
+                UsesCurvature = rule.UsesCurvature,
+                MinCurvature = rule.MinCurvature,
+                MaxCurvature = rule.MaxCurvature,
+                CurvatureRadius = rule.CurvatureRadius,
+                CurvatureBlend = rule.CurvatureBlend,
             };
         }
     }
@@ -74,6 +81,8 @@ namespace FuahGames.LevelDesignerPro.Terrains.Jobs
                     var rule = Rules[i];
                     var height = rule.FromSeaLevel ? meters - SeaMeters : meters;
                     var coverage = rule.Strength * Band(height, rule.MinHeight, rule.MaxHeight, rule.HeightBlend) * Band(slope, rule.MinSlope, rule.MaxSlope, rule.SlopeBlend);
+                    if (rule.UsesCurvature && coverage > 0f)
+                        coverage *= Band(Curvature(u, v, rule.CurvatureRadius), rule.MinCurvature, rule.MaxCurvature, rule.CurvatureBlend);
                     if (rule.NearRivers)
                         coverage *= Band(HasRivers ? RiverDistances[row * Resolution + column] : float.MaxValue, 0f, rule.RiverDistance, rule.RiverBlend);
                     if (coverage > 0f && rule.NoiseAmount > 0f)
@@ -111,6 +120,21 @@ namespace FuahGames.LevelDesignerPro.Terrains.Jobs
             var dx = (SampleHeight(u + step, v) - SampleHeight(u - step, v)) * SizeY / (2f * step * SizeX);
             var dz = (SampleHeight(u, v + step) - SampleHeight(u, v - step)) * SizeY / (2f * step * SizeZ);
             return math.atan(math.sqrt(dx * dx + dz * dz)) * (180f / math.PI);
+        }
+
+        // Meters the ground at (u, v) lies above the average of eight points on a circle around it.
+        private float Curvature(float u, float v, float radius)
+        {
+            var du = radius / SizeX;
+            var dv = radius / SizeZ;
+            var sum = 0f;
+            for (var k = 0; k < 8; k++)
+            {
+                var angle = k * (math.PI / 4f);
+                sum += SampleHeight(u + math.cos(angle) * du, v + math.sin(angle) * dv);
+            }
+
+            return (SampleHeight(u, v) - sum / 8f) * SizeY;
         }
 
         // 1 inside [min, max] (either order), smoothly down to 0 over `blend` outside it.

@@ -80,6 +80,21 @@ ones above. Reorder them with the arrows, turn them off with the checkbox, copy 
 <td>Fade distance outside the slope range.</td>
 </tr>
 <tr>
+<td><strong>Min/Max Curvature</strong></td>
+<td>-1000 / 1000</td>
+<td>Curvature range, in meters (see <a href="#curvature">Curvature</a>).</td>
+</tr>
+<tr>
+<td><strong>Curvature Radius</strong></td>
+<td>4 m</td>
+<td>How far around each point the ground is compared.</td>
+</tr>
+<tr>
+<td>Curvature <strong>Blend</strong></td>
+<td>0.5 m</td>
+<td>Fade distance outside the curvature range.</td>
+</tr>
+<tr>
 <td><strong>Near Rivers</strong></td>
 <td>Off</td>
 <td>Paint only close to <a href="rivers.html">rivers</a>.</td>
@@ -107,6 +122,12 @@ ones above. Reorder them with the arrows, turn them off with the checkbox, copy 
 </tbody>
 </table></div>
 <p>The defaults cover every height and slope, so a rule is only restricted by what you narrow.</p>
+<h3 id="curvature">Curvature</h3>
+<p>Curvature tells hollows from ridges. For each point it is how far the ground there lies above the average of the ground
+in a ring around it, in meters: positive on ridges, peaks and rims, negative in hollows, crater floors and gullies, and 0 on
+flat ground or an even slope. A rule with <strong>Max Curvature</strong> below 0 paints hollows; one with <strong>Min Curvature</strong> above 0 paints
+ridges. <strong>Curvature Radius</strong> sets the size of what counts: a small radius picks out small dents, a large one only broad
+basins. The default range covers everything, so a rule only looks at curvature when you narrow it.</p>
 <p><strong>Near Rivers</strong> uses the rivers of the last <strong>Generate Terrain</strong>. Without them, the rule paints nothing.</p>
 <h2 id="examples">Examples</h2>
 <div class="table"><table>
@@ -133,6 +154,18 @@ ones above. Reorder them with the arrows, turn them off with the checkbox, copy 
 <td>River mud</td>
 <td>Near Rivers, River Distance 12</td>
 </tr>
+<tr>
+<td>Lava or ash in craters</td>
+<td>Max Curvature -0.5, Curvature Radius 6</td>
+</tr>
+<tr>
+<td>Moss in gullies</td>
+<td>Max Curvature -0.3, Min Slope 5</td>
+</tr>
+<tr>
+<td>Snow on ridges</td>
+<td>Min Curvature 0.5</td>
+</tr>
 </tbody>
 </table></div>
 <p>Changing the sea level never moves the terrain, so you can change it and repaint to move the beaches.</p>
@@ -141,7 +174,7 @@ ones above. Reorder them with the arrows, turn them off with the checkbox, copy 
     </article>
     <div class="pager"><a class="previous" href="custom-layers.html"><span>Previous</span>Custom layers</a><a class="next" href="areas.html"><span>Next</span>Areas</a></div>
   </main>
-  <aside class="toc"><h2>On this page</h2><ul><li><a href="#paint-a-terrain">Paint a terrain</a></li><li><a href="#rules">Rules</a></li><li><a href="#examples">Examples</a></li><li><a href="#from-code">From code</a></li></ul></aside>
+  <aside class="toc"><h2>On this page</h2><ul><li><a href="#paint-a-terrain">Paint a terrain</a></li><li><a href="#rules">Rules</a><ul><li><a href="#curvature">Curvature</a></li></ul></li><li><a href="#examples">Examples</a></li><li><a href="#from-code">From code</a></li></ul></aside>
 </div>
 </body>
 </html>

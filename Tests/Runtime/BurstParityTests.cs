@@ -360,6 +360,50 @@ namespace FuahGames.LevelDesignerPro.Tests
         }
 
         [Test]
+        public void TextureWeights_WithCurvatureRules_MatchManaged()
+        {
+            var terrainProfile = TerrainProfile.Create(TerrainTemplate.Island);
+            var profile = ScriptableObject.CreateInstance<TextureProfile>();
+            var layers = new[] { new TerrainLayer(), new TerrainLayer(), new TerrainLayer() };
+            try
+            {
+                profile.BaseLayer = layers[0];
+                var hollows = profile.Add(layers[1]);
+                hollows.MaxCurvature = -0.2f;
+                hollows.CurvatureRadius = 5f;
+                hollows.CurvatureBlend = 0.4f;
+                var ridges = profile.Add(layers[2]);
+                ridges.MinCurvature = 0.3f;
+                ridges.MaxCurvature = 5f;
+                ridges.CurvatureRadius = 9f;
+                ridges.MaxSlope = 60f;
+
+                var heights = Heights(terrainProfile, 3, ExecutionMode.Managed);
+                var managed = TerrainTexturing.ComputeWeights(profile, heights, Size, terrainProfile.SeaLevel, 96, new SeededRandom(3), ExecutionMode.Managed);
+                var burst = TerrainTexturing.ComputeWeights(profile, heights, Size, terrainProfile.SeaLevel, 96, new SeededRandom(3), ExecutionMode.Burst);
+
+                var painted = 0;
+                for (var y = 0; y < 96; y++)
+                for (var x = 0; x < 96; x++)
+                {
+                    for (var k = 0; k < managed.GetLength(2); k++)
+                        Assert.That(burst[y, x, k], Is.EqualTo(managed[y, x, k]).Within(WeightTolerance), $"at [{y}, {x}, {k}]");
+                    if (managed[y, x, 1] > 0.5f)
+                        painted++;
+                }
+
+                Assert.That(painted, Is.GreaterThan(0), "the hollow rule paints somewhere, or this test checks nothing");
+            }
+            finally
+            {
+                Object.DestroyImmediate(terrainProfile);
+                Object.DestroyImmediate(profile);
+                foreach (var layer in layers)
+                    Object.DestroyImmediate(layer);
+            }
+        }
+
+        [Test]
         public void TextureWeights_WithNoRules_AreAllBase_InBurstMode()
         {
             var profile = ScriptableObject.CreateInstance<TextureProfile>();

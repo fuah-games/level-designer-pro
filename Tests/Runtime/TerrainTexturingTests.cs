@@ -95,6 +95,86 @@ namespace FuahGames.LevelDesignerPro.Tests
             }
         }
 
+        // Flat ground at 0.5 with a 10 m pit (or bump) one cell wide in the middle: 100 m of terrain over 32 cells is 3.1 m a cell.
+        private static float[,] FlatWith(float middle)
+        {
+            var heights = new float[Resolution, Resolution];
+            for (var y = 0; y < Resolution; y++)
+            for (var x = 0; x < Resolution; x++)
+                heights[y, x] = 0.5f;
+
+            var center = Resolution / 2;
+            heights[center, center] = middle;
+            return heights;
+        }
+
+        [Test]
+        public void ACurvatureRange_PaintsHollowsOnly_WhenItIsBelowZero()
+        {
+            var rule = profile.Add(layerA);
+            rule.MaxCurvature = -1f;
+            rule.CurvatureBlend = 0f;
+            rule.CurvatureRadius = 6f;
+
+            var weights = Weights(FlatWith(0.4f));
+            var center = Resolution / 2;
+
+            Assert.That(weights[center, center, 1], Is.EqualTo(1f), "the pit is 10 m below its surroundings");
+            Assert.That(weights[3, 3, 1], Is.EqualTo(0f), "flat ground is neither");
+            Assert.That(Weights(FlatWith(0.6f))[center, center, 1], Is.EqualTo(0f), "a bump is not a hollow");
+        }
+
+        [Test]
+        public void ACurvatureRange_PaintsRidgesOnly_WhenItIsAboveZero()
+        {
+            var rule = profile.Add(layerA);
+            rule.MinCurvature = 1f;
+            rule.CurvatureBlend = 0f;
+            rule.CurvatureRadius = 6f;
+
+            var center = Resolution / 2;
+            Assert.That(Weights(FlatWith(0.6f))[center, center, 1], Is.EqualTo(1f));
+            Assert.That(Weights(FlatWith(0.4f))[center, center, 1], Is.EqualTo(0f));
+            Assert.That(Weights(FlatWith(0.6f))[3, 3, 1], Is.EqualTo(0f));
+        }
+
+        [Test]
+        public void TheCurvatureBlend_FadesThePaintOutsideTheRange()
+        {
+            var rule = profile.Add(layerA);
+            rule.MaxCurvature = -20f; // the 10 m pit is 10 m too shallow for it
+            rule.CurvatureRadius = 6f;
+            var center = Resolution / 2;
+
+            rule.CurvatureBlend = 0f;
+            Assert.That(Weights(FlatWith(0.4f))[center, center, 1], Is.EqualTo(0f));
+            rule.CurvatureBlend = 40f;
+            var faded = Weights(FlatWith(0.4f))[center, center, 1];
+            Assert.That(faded, Is.GreaterThan(0.5f).And.LessThan(1f));
+        }
+
+        [Test]
+        public void TheDefaultCurvatureRange_IsOpen_SoOldRulesPaintAsBefore()
+        {
+            var rule = profile.Add(layerA);
+            Assert.That(rule.CurvatureCoverage(-500f), Is.EqualTo(1f));
+            Assert.That(rule.CurvatureCoverage(500f), Is.EqualTo(1f));
+            Assert.That(rule.SettingsSummary, Is.EqualTo("everywhere"));
+            Assert.That(Weights(FlatWith(0.4f))[3, 3, 1], Is.EqualTo(1f));
+
+            // A rule saved before curvature existed has none of its fields, and loads open.
+            var old = JsonUtility.FromJson<TextureRule>("{\"minHeight\":5}");
+            Assert.That(old.CurvatureCoverage(-300f), Is.EqualTo(1f));
+        }
+
+        [Test]
+        public void TheSettingsSummary_MentionsTheCurvatureRange()
+        {
+            Assert.That(new TextureRule { MaxCurvature = -0.5f }.SettingsSummary, Is.EqualTo("curvature below -0.5 m"));
+            Assert.That(new TextureRule { MinCurvature = 1f }.SettingsSummary, Is.EqualTo("curvature above 1 m"));
+            Assert.That(new TextureRule { MinCurvature = -1f, MaxCurvature = 2f }.SettingsSummary, Is.EqualTo("curvature -1 to 2 m"));
+        }
+
         [Test]
         public void SlopeRange_PaintsOnlyWhereTheGroundIsInside()
         {
