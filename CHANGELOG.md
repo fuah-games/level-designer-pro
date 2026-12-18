@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-18
+
 ### Added
 
 - **Soft river surfaces**: **Surface Edge Softness**, **Surface Edge Noise** (and its scale), **Surface Edge Foam** and
@@ -118,7 +120,8 @@ First public release.
 - Terrain generation and texture painting run on the Job System with Burst, with a managed fallback setting.
 - Profiler markers on terrain generation and texture painting.
 
-[Unreleased]: https://github.com/fuah-games/level-designer-pro/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/fuah-games/level-designer-pro/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/fuah-games/level-designer-pro/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/fuah-games/level-designer-pro/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/fuah-games/level-designer-pro/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/fuah-games/level-designer-pro/compare/v1.0.0...v1.1.0
