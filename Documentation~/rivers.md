@@ -68,6 +68,11 @@ way out, which gives the pit's depth.
 | **Surface Width** | 0.8 | 0.1 - 1.5 | Width of the surface as a fraction of the channel's width. |
 | **Surface Height** | 0.3 m | 0 and up | How far above the ground the surface lies. |
 | **Surface Follow Ground** | Off | | Off: the surface is level across, like water filling the channel. On: it follows the ground across too (see *Surfaces* below). |
+| **Surface Edge Softness** | 0 | 0 - 1 | How much of each half of the surface fades out towards its edges (see *Soft edges* below). 0: hard edges. |
+| **Surface Edge Noise** | 0 | 0 - 1 | How uneven the edges are: they wander in and out by up to this fraction of half the width. |
+| **Surface Edge Noise Scale** | 3 m | 0.1 and up | Length of the edges' bends along the river. |
+| **Surface Edge Foam** | 0 | 0 - 1 | Foam along the edges: banks of foam on water, a cooled crust on lava. |
+| **Surface End Fade** | 0 m | 0 and up | Distance before a river's end over which its surface fades out and gathers foam. 0: a straight cut. |
 | **Strength** (every layer) | 1 | 0 - 1 | Blend between the original ground and the carved ground. |
 
 The templates use Count 3 (Island) or 4 (Archipelago, Mountains), Source Min Height 0.4, a River Mouth Height equal to
@@ -112,11 +117,33 @@ Use a water or river shader. The mesh carries what they need:
 | UV0.x | Meters across the strip, 0 to its width |
 | UV0.y | Meters along the river from its source, so a shader that scrolls along Y flows downstream |
 | UV0.z | The slope there: 0 flat to 1 vertical (where Stylized Water's River Modeler stores its slope) |
-| Vertex color | White |
+| Vertex color | Red and blue 0; green the transparency, alpha the foam (see *Soft edges* below) |
 
 With **Stylized Water 3**, turn on **River Mode** in the material. The mesh has the slope in UV0.z, so leave **Legacy
 behaviour** off. The slope foam colors steep stretches: on short, steep rivers raise the slope threshold or lower the
 foam so they aren't all foam.
+
+### Soft edges
+
+A strip with straight, parallel sides looks laid on the ground rather than flowing in it. The edge settings write
+vertex colors in the channels Stylized Water reads:
+
+- **Surface Edge Softness** puts the second and fourth vertices of each cross-section where the fade starts, and
+  sets the green channel from 0 there to 1 at the edges. Turn on **Vertex color transparency (G)** in the material
+  (Fog/Density): the strip fades out towards its banks. Raise **Surface Width** a little, since the faded part shows less.
+- **Surface Edge Noise** moves each edge in and out along the river, each side with its own noise, and leaves a little
+  of the fade inside, so the outline is irregular. The noise comes from where the river starts, so the same terrain
+  always gives the same strips.
+- **Surface Edge Foam** sets the alpha channel at the edges (half of it at the second and fourth vertices, none in the
+  middle). Turn on **Vertex color painting (A)** in the material (Surface Foam): water gets foamy banks; lava, whose
+  "foam" is its crust, cools along them.
+- **Surface End Fade** fades the last meters of every river to fully transparent, with the edge foam all across, so a
+  river that runs on under the sea or into a lake melts into it instead of ending in a straight cut. Give the River
+  Mouth Height a little below the water so the river reaches it.
+
+With every edge setting at 0 the vertex colors are all black, which a water shader ignores. Stylized Water's docs
+recommend black vertex colors for river meshes for the same reason: white floods every vertex-color option you turn on
+(a fully transparent strip, foam everywhere, flat waves).
 
 From code, `RiverSurface.Build(layer.LastRivers, terrain, settings)` gives the same mesh without any GameObject, for your
 own objects, and `RiverSurfaceObject.Under(terrain)` finds the layer's surfaces.

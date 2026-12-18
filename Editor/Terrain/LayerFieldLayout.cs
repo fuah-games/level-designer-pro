@@ -85,7 +85,8 @@ namespace FuahGames.LevelDesignerPro.Editor.Terrains
                         new Group("Rivers", false, "count", "sourceMinHeight", "startAtTop", "riverMouthHeight", "minLength"),
                         new Group("Channel", false, "width", "depth", "meander"),
                         new Group("Lakes", false, "minLakeDepth"),
-                        new Group("Surface", false, "surfaceMaterial", "surfaceWidth", "surfaceHeight", "surfaceFollowGround"),
+                        new Group("Surface", false, "surfaceMaterial", "surfaceWidth", "surfaceHeight", "surfaceFollowGround",
+                            "surfaceEdgeSoftness", "surfaceEdgeNoise", "surfaceEdgeNoiseScale", "surfaceEdgeFoam", "surfaceEndFade"),
                     };
                 default:
                     return new[] { new Group("Blend", false, "strength") };

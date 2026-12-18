@@ -160,6 +160,36 @@ way out, which gives the pit's depth.</p>
 <td>Off: the surface is level across, like water filling the channel. On: it follows the ground across too (see <em>Surfaces</em> below).</td>
 </tr>
 <tr>
+<td><strong>Surface Edge Softness</strong></td>
+<td>0</td>
+<td>0 - 1</td>
+<td>How much of each half of the surface fades out towards its edges (see <em>Soft edges</em> below). 0: hard edges.</td>
+</tr>
+<tr>
+<td><strong>Surface Edge Noise</strong></td>
+<td>0</td>
+<td>0 - 1</td>
+<td>How uneven the edges are: they wander in and out by up to this fraction of half the width.</td>
+</tr>
+<tr>
+<td><strong>Surface Edge Noise Scale</strong></td>
+<td>3 m</td>
+<td>0.1 and up</td>
+<td>Length of the edges' bends along the river.</td>
+</tr>
+<tr>
+<td><strong>Surface Edge Foam</strong></td>
+<td>0</td>
+<td>0 - 1</td>
+<td>Foam along the edges: banks of foam on water, a cooled crust on lava.</td>
+</tr>
+<tr>
+<td><strong>Surface End Fade</strong></td>
+<td>0 m</td>
+<td>0 and up</td>
+<td>Distance before a river's end over which its surface fades out and gathers foam. 0: a straight cut.</td>
+</tr>
+<tr>
 <td><strong>Strength</strong> (every layer)</td>
 <td>1</td>
 <td>0 - 1</td>
@@ -232,13 +262,33 @@ and reaches the full <strong>Surface Width</strong> after 4 m, and has a cross-s
 </tr>
 <tr>
 <td>Vertex color</td>
-<td>White</td>
+<td>Red and blue 0; green the transparency, alpha the foam (see <em>Soft edges</em> below)</td>
 </tr>
 </tbody>
 </table></div>
 <p>With <strong>Stylized Water 3</strong>, turn on <strong>River Mode</strong> in the material. The mesh has the slope in UV0.z, so leave <strong>Legacy
 behaviour</strong> off. The slope foam colors steep stretches: on short, steep rivers raise the slope threshold or lower the
 foam so they aren't all foam.</p>
+<h3 id="soft-edges">Soft edges</h3>
+<p>A strip with straight, parallel sides looks laid on the ground rather than flowing in it. The edge settings write
+vertex colors in the channels Stylized Water reads:</p>
+<ul>
+<li><strong>Surface Edge Softness</strong> puts the second and fourth vertices of each cross-section where the fade starts, and
+  sets the green channel from 0 there to 1 at the edges. Turn on <strong>Vertex color transparency (G)</strong> in the material
+  (Fog/Density): the strip fades out towards its banks. Raise <strong>Surface Width</strong> a little, since the faded part shows less.</li>
+<li><strong>Surface Edge Noise</strong> moves each edge in and out along the river, each side with its own noise, and leaves a little
+  of the fade inside, so the outline is irregular. The noise comes from where the river starts, so the same terrain
+  always gives the same strips.</li>
+<li><strong>Surface Edge Foam</strong> sets the alpha channel at the edges (half of it at the second and fourth vertices, none in the
+  middle). Turn on <strong>Vertex color painting (A)</strong> in the material (Surface Foam): water gets foamy banks; lava, whose
+  "foam" is its crust, cools along them.</li>
+<li><strong>Surface End Fade</strong> fades the last meters of every river to fully transparent, with the edge foam all across, so a
+  river that runs on under the sea or into a lake melts into it instead of ending in a straight cut. Give the River
+  Mouth Height a little below the water so the river reaches it.</li>
+</ul>
+<p>With every edge setting at 0 the vertex colors are all black, which a water shader ignores. Stylized Water's docs
+recommend black vertex colors for river meshes for the same reason: white floods every vertex-color option you turn on
+(a fully transparent strip, foam everywhere, flat waves).</p>
 <p>From code, <code>RiverSurface.Build(layer.LastRivers, terrain, settings)</code> gives the same mesh without any GameObject, for your
 own objects, and <code>RiverSurfaceObject.Under(terrain)</code> finds the layer's surfaces.</p>
 <h2 id="texture-rules-along-rivers">Texture rules along rivers</h2>
@@ -273,7 +323,7 @@ Height</strong> or a shorter <strong>Min Length</strong>. Island rivers tend to 
     </article>
     <div class="pager"><a class="previous" href="erosion.html"><span>Previous</span>Erosion</a><a class="next" href="custom-layers.html"><span>Next</span>Custom layers</a></div>
   </main>
-  <aside class="toc"><h2>On this page</h2><ul><li><a href="#how-it-works">How it works</a><ul><li><a href="#lakes">Lakes</a></li></ul></li><li><a href="#options">Options</a></li><li><a href="#results">Results</a></li><li><a href="#surfaces">Surfaces</a></li><li><a href="#texture-rules-along-rivers">Texture rules along rivers</a></li><li><a href="#execution">Execution</a></li><li><a href="#how-many-to-expect">How many to expect</a></li><li><a href="#from-code">From code</a></li></ul></aside>
+  <aside class="toc"><h2>On this page</h2><ul><li><a href="#how-it-works">How it works</a><ul><li><a href="#lakes">Lakes</a></li></ul></li><li><a href="#options">Options</a></li><li><a href="#results">Results</a></li><li><a href="#surfaces">Surfaces</a><ul><li><a href="#soft-edges">Soft edges</a></li></ul></li><li><a href="#texture-rules-along-rivers">Texture rules along rivers</a></li><li><a href="#execution">Execution</a></li><li><a href="#how-many-to-expect">How many to expect</a></li><li><a href="#from-code">From code</a></li></ul></aside>
 </div>
 </body>
 </html>

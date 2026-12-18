@@ -27,7 +27,9 @@ channel it never rises above the ground at the middle plus the offset, so higher
 ground lets it hang down; with <a href="api-RiverSurfaceSettings.html#FollowGround"><code>RiverSurfaceSettings.FollowGround</code></a> it follows the ground across too.</p>
 <p class="remarks">Vertices are in the terrain&#x27;s local space (meters from its corner): place the mesh at the terrain&#x27;s position.
 UV0 is in meters: X across the strip (0 to its width), Y along it from the source, and Z the slope there (0 flat
-to 1 vertical), the same channel Stylized Water&#x27;s River Modeler uses for its slope effects. Vertex colors are white.</p>
+to 1 vertical), the same channel Stylized Water&#x27;s River Modeler uses for its slope effects. Vertex colors follow
+Stylized Water&#x27;s channels: red and blue are 0, green is transparency (the soft edges and the end fade) and alpha is
+foam (the edge foam). With every edge setting at 0 they are all black, which changes nothing in a water shader.</p>
 <section class="member"><div class="about"><h2 id="Build">Build <small>2 overloads</small></h2><div class="overload" data-member="Build" data-params="rivers,terrain,settings"><pre class="signature">static Mesh Build(
     IReadOnlyList&lt;River&gt; rivers,
     Terrain terrain,

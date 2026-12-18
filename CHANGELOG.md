@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Soft river surfaces**: **Surface Edge Softness**, **Surface Edge Noise** (and its scale), **Surface Edge Foam** and
+  **Surface End Fade** on the River layer. The surface fades out towards its banks through the green vertex color, its
+  edges wander in and out, the alpha vertex color adds foam along them (a cooled crust on lava), and the last meters fade
+  out so a river melts into the sea or lake it flows into. These are Stylized Water's vertex color transparency and
+  foam channels; the same settings are on `RiverSurfaceSettings`.
+
+### Changed
+
+- River surface vertex colors are black instead of white when the new edge settings are at 0, as Stylized Water
+  recommends for river meshes. Materials that don't use vertex colors look the same.
+
 ## [1.3.0] - 2026-12-15
 
 ### Added

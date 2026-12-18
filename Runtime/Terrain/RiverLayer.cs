@@ -80,6 +80,31 @@ namespace FuahGames.LevelDesignerPro.Terrains
         [Tooltip("Off: the surface is level across, like water filling the channel, and high banks can hide it. On: it follows the ground across too, over the channel's walls and tilted with the hillside, for lava or mud flowing down a slope.")]
         private bool surfaceFollowGround;
 
+        [SerializeField]
+        [Range(0f, 1f)]
+        [Tooltip("How much of each half of the surface fades out towards its edges, through the green vertex color (Stylized Water: Vertex color transparency). 0: hard edges.")]
+        private float surfaceEdgeSoftness;
+
+        [SerializeField]
+        [Range(0f, 1f)]
+        [Tooltip("How uneven the surface's edges are: they wander in and out by up to this fraction of half the width, and the fade varies along the river.")]
+        private float surfaceEdgeNoise;
+
+        [SerializeField]
+        [Min(0.1f)]
+        [Tooltip("Length of the edges' bends along the river, in meters.")]
+        private float surfaceEdgeNoiseScale = 3f;
+
+        [SerializeField]
+        [Range(0f, 1f)]
+        [Tooltip("Foam along the surface's edges, through the alpha vertex color (Stylized Water: Vertex color painting): banks of foam on water, a cooled crust on lava.")]
+        private float surfaceEdgeFoam;
+
+        [SerializeField]
+        [Min(0f)]
+        [Tooltip("Meters before a river's end over which its surface fades out and gathers foam, so it melts into the sea or lake. 0: it ends in a straight cut.")]
+        private float surfaceEndFade;
+
         // State of the last Apply on this instance (not serialized), like ArchipelagoMaskLayer.LastIslands.
         private List<River> lastRivers = new List<River>();
         private List<Lake> lastLakes = new List<Lake>();
@@ -177,6 +202,41 @@ namespace FuahGames.LevelDesignerPro.Terrains
             set => surfaceFollowGround = value;
         }
 
+        /// <summary>How much of each half of the surface fades out towards its edges (0-1). See <see cref="RiverSurfaceSettings.EdgeSoftness"/>.</summary>
+        public float SurfaceEdgeSoftness
+        {
+            get => surfaceEdgeSoftness;
+            set => surfaceEdgeSoftness = Mathf.Clamp01(value);
+        }
+
+        /// <summary>How uneven the surface's edges are (0-1). See <see cref="RiverSurfaceSettings.EdgeNoise"/>.</summary>
+        public float SurfaceEdgeNoise
+        {
+            get => surfaceEdgeNoise;
+            set => surfaceEdgeNoise = Mathf.Clamp01(value);
+        }
+
+        /// <summary>Length of the edges' bends along the river, in meters (0.1 or more).</summary>
+        public float SurfaceEdgeNoiseScale
+        {
+            get => surfaceEdgeNoiseScale;
+            set => surfaceEdgeNoiseScale = Mathf.Max(0.1f, value);
+        }
+
+        /// <summary>Foam along the surface's edges (0-1). See <see cref="RiverSurfaceSettings.EdgeFoam"/>.</summary>
+        public float SurfaceEdgeFoam
+        {
+            get => surfaceEdgeFoam;
+            set => surfaceEdgeFoam = Mathf.Clamp01(value);
+        }
+
+        /// <summary>Meters before a river's end over which its surface fades out (0 or more). See <see cref="RiverSurfaceSettings.EndFade"/>.</summary>
+        public float SurfaceEndFade
+        {
+            get => surfaceEndFade;
+            set => surfaceEndFade = Mathf.Max(0f, value);
+        }
+
         /// <summary>The <see cref="RiverSurface"/> settings this layer's surface is built with.</summary>
         public RiverSurfaceSettings SurfaceSettings
         {
@@ -186,6 +246,11 @@ namespace FuahGames.LevelDesignerPro.Terrains
                 settings.WidthScale = surfaceWidth;
                 settings.HeightAboveGround = surfaceHeight;
                 settings.FollowGround = surfaceFollowGround;
+                settings.EdgeSoftness = surfaceEdgeSoftness;
+                settings.EdgeNoise = surfaceEdgeNoise;
+                settings.EdgeNoiseScale = surfaceEdgeNoiseScale;
+                settings.EdgeFoam = surfaceEdgeFoam;
+                settings.EndFade = surfaceEndFade;
                 return settings;
             }
         }
