@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Sink** in the Orientation rules, and **Override Sink** on palette entries: pushes instances straight down into the
+  ground, so props with a flat base (rocks) don't float on slopes and bumps. It grows with each instance's random scale and
+  works on terrain trees too. 0 by default, so existing levels don't change.
+
 ## [1.4.0] - 2026-12-18
 
 ### Added

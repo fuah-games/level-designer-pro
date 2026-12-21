@@ -369,6 +369,7 @@ namespace FuahGames.LevelDesignerPro.Editor
             orientation.Add(Field(settings, "maxRotation", "Max Rotation"));
             orientation.Add(Field(settings, "minScale", "Min Scale"));
             orientation.Add(Field(settings, "maxScale", "Max Scale"));
+            orientation.Add(Field(settings, "sink", "Sink"));
 
             // Where instances may be placed; the defaults allow any surface.
             surfaceFilters.Add(Field(settings, "ignorePlacedObjects", "Ignore Placed Objects"));

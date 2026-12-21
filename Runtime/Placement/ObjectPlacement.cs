@@ -384,6 +384,9 @@ namespace FuahGames.LevelDesignerPro.Placement
                     : RandomInRange(random, settings.MinScale, settings.MaxScale));
             }
 
+            // Straight down, so the instance stays over the point that passed the filters and the spacing.
+            position += Vector3.down * ((entry.OverrideSink ? entry.Sink : settings.Sink) * scale.y);
+
             if (entry.PlaceAsTerrainTree)
             {
                 trees.Add(prefab, position, angle, scale.x, scale.y);

@@ -264,6 +264,25 @@ namespace FuahGames.LevelDesignerPro.Editor.Tests
         }
 
         [Test]
+        public void SinkOverride_ShowsItsDepth_AndTheEnginesWhenOff()
+        {
+            engine.PrefabGeneration.Sink = 0.75f;
+            var root = ShowInspector(engine);
+            var view = root.Q<PrefabPaletteView>();
+            var range = root.Q(PrefabPaletteView.SinkRangeName);
+            var inherited = root.Q<Label>(PrefabPaletteView.SinkDefaultName);
+
+            Assert.That(range.style.display.value, Is.EqualTo(DisplayStyle.None));
+            Assert.That(inherited.text, Is.EqualTo("default: 0.75"));
+
+            palette.Entries[0].OverrideSink = true;
+            view.SelectedIndex = 0;
+
+            Assert.That(range.style.display.value, Is.EqualTo(DisplayStyle.Flex));
+            Assert.That(inherited.style.display.value, Is.EqualTo(DisplayStyle.None));
+        }
+
+        [Test]
         public void NoiseOverride_ShowsItsSettingsDirectly()
         {
             var root = ShowInspector(engine);

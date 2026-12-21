@@ -30,6 +30,7 @@ namespace FuahGames.LevelDesignerPro.Editor.Placement
         internal const string TiltOverrideName = "palette-tilt-override";
         internal const string TiltRangeName = "palette-tilt-range";
         internal const string TiltFadeName = "palette-tilt-fade";
+        internal const string SinkRangeName = "palette-sink-range";
 
         internal const string ListCardName = "palette-list-card";
         internal const string OverridesTitleName = "palette-overrides-title";
@@ -43,6 +44,7 @@ namespace FuahGames.LevelDesignerPro.Editor.Placement
         internal const string NoiseDefaultName = "palette-noise-default";
         internal const string AlignmentDefaultName = "palette-alignment-default";
         internal const string TiltDefaultName = "palette-tilt-default";
+        internal const string SinkDefaultName = "palette-sink-default";
 
         private const float TileSize = 64f;
         private const float IndentWidth = 15f;
@@ -67,6 +69,7 @@ namespace FuahGames.LevelDesignerPro.Editor.Placement
         private VisualElement tiltOverride;
         private VisualElement tiltRange;
         private VisualElement tiltFade;
+        private VisualElement sinkRange;
         private VisualElement alignmentRow;
         private VisualElement uniformScale;
         private VisualElement axisScale;
@@ -80,6 +83,7 @@ namespace FuahGames.LevelDesignerPro.Editor.Placement
         private Label noiseDefault;
         private Label alignmentDefault;
         private Label tiltDefault;
+        private Label sinkDefault;
         private PrefabGenerationSettings defaults;
 
         /// <summary>Raised when the user selects another entry, with its index.</summary>
@@ -368,6 +372,11 @@ namespace FuahGames.LevelDesignerPro.Editor.Placement
             scaleRange.name = ScaleRangeName;
             orientationGroup.Add(scaleRange);
 
+            orientationGroup.Add(OverrideRow(entry, "overrideSink", "Override Sink", SinkDefaultName, out sinkDefault));
+            sinkRange = Indented(Field(entry, "sink", "Sink"));
+            sinkRange.name = SinkRangeName;
+            orientationGroup.Add(sinkRange);
+
             surfaceGroup.Add(OverrideRow(entry, "overrideSlope", "Override Slope", SlopeDefaultName, out slopeDefault));
             slopeRange = Indented(Field(entry, "minSlope", "Min Slope"), Field(entry, "maxSlope", "Max Slope"));
             slopeRange.name = SlopeRangeName;
@@ -398,6 +407,7 @@ namespace FuahGames.LevelDesignerPro.Editor.Placement
             axisScale.style.display = Display(selected.ScalePerAxis);
             rotationRange.style.display = Display(selected.OverrideRotation);
             scaleRange.style.display = Display(selected.OverrideScale);
+            sinkRange.style.display = Display(selected.OverrideSink);
             slopeRange.style.display = Display(selected.OverrideSlope);
             heightRange.style.display = Display(selected.OverrideHeight);
             noiseRange.style.display = Display(selected.OverrideNoise);
@@ -408,7 +418,7 @@ namespace FuahGames.LevelDesignerPro.Editor.Placement
 
             // A closed group must not hide an exception, so its header counts them.
             orientationGroup.text = GroupTitle("Orientation", Active(!tree && selected.Alignment != EntryAlignment.UseEngine,
-                aligns && selected.OverrideTilt, selected.OverrideRotation, selected.OverrideScale));
+                aligns && selected.OverrideTilt, selected.OverrideRotation, selected.OverrideScale, selected.OverrideSink));
             surfaceGroup.text = GroupTitle("Surface Filters", Active(selected.OverrideSlope, selected.OverrideHeight));
             noiseGroup.text = GroupTitle("Noise", Active(selected.OverrideNoise));
 
@@ -419,6 +429,7 @@ namespace FuahGames.LevelDesignerPro.Editor.Placement
             ShowDefault(rotationDefault, d != null && !selected.OverrideRotation,
                 () => $"{Number(d.MinRotation)}\u00B0 to {Number(d.MaxRotation)}\u00B0");
             ShowDefault(scaleDefault, d != null && !selected.OverrideScale, () => $"{Number(d.MinScale)} to {Number(d.MaxScale)}");
+            ShowDefault(sinkDefault, d != null && !selected.OverrideSink, () => Number(d.Sink));
             ShowDefault(slopeDefault, d != null && !selected.OverrideSlope,
                 () => $"{Number(d.MinSlope)}\u00B0 to {Number(d.MaxSlope)}\u00B0");
             ShowDefault(heightDefault, d != null && !selected.OverrideHeight, () => $"{Number(d.MinHeight)} to {Number(d.MaxHeight)}");

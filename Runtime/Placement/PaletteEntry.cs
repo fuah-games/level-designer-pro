@@ -157,6 +157,15 @@ namespace FuahGames.LevelDesignerPro.Placement
         [Tooltip("With Fade to upright, the surface angle in degrees at which this entry stands fully upright.")]
         private float fadeUntil = 45f;
 
+        [SerializeField]
+        [Tooltip("Use this entry's sink depth instead of the engine's.")]
+        private bool overrideSink;
+
+        [SerializeField]
+        [Min(0f)]
+        [Tooltip("How far each instance is pushed straight down into the ground, in world units, multiplied by its random scale. Hides the gap under props with a flat base, such as rocks, on uneven ground.")]
+        private float sink = 0.2f;
+
         /// <summary>Creates an enabled entry with no prefab and weight 1.</summary>
         public PaletteEntry()
         {
@@ -404,6 +413,23 @@ namespace FuahGames.LevelDesignerPro.Placement
         {
             get => fadeUntil;
             set => fadeUntil = Mathf.Clamp(value, 0f, 90f);
+        }
+
+        /// <summary>Whether <see cref="Sink"/> replaces the engine's sink depth for this entry.</summary>
+        public bool OverrideSink
+        {
+            get => overrideSink;
+            set => overrideSink = value;
+        }
+
+        /// <summary>
+        /// With <see cref="OverrideSink"/>, how far instances are pushed straight down into the ground, in world units (at
+        /// least 0). It is multiplied by the instance's random scale (its Y factor), so big and small ones sink alike.
+        /// </summary>
+        public float Sink
+        {
+            get => sink;
+            set => sink = Mathf.Max(0f, value);
         }
 
         /// <summary>Whether instances of this entry follow the ground: its own <see cref="Alignment"/>, or the engine's setting.</summary>

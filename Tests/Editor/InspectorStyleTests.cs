@@ -185,16 +185,16 @@ namespace FuahGames.LevelDesignerPro.Editor.Tests
             var fields = root.Q(LevelDesignerEngineEditor.PrefabGenerationSectionName).Query<UnityEditor.UIElements.PropertyField>().ToList();
 
             // How to Place: Mode, Pick, Radius, Density, Distribution, Min Distance (6).
-            // Orientation: Align, Max Tilt, On Steeper Ground, Fade Until, Min/Max Rotation, Min/Max Scale (8).
+            // Orientation: Align, Max Tilt, On Steeper Ground, Fade Until, Min/Max Rotation, Min/Max Scale, Sink (9).
             // Surface Filters: Ignore Placed Objects, Surface Layers, Min/Max Slope, Min/Max Height (6).
-            // Noise: Noise, Noise Scale, Coverage (3). The same 23 options as before, outside the palette view.
+            // Noise: Noise, Noise Scale, Coverage (3). 24 options, outside the palette view.
             int Fields(string name) => root.Q(name).Query<UnityEditor.UIElements.PropertyField>().ToList().Count;
             Assert.That(Fields(LevelDesignerEngineEditor.HowToPlaceCardName), Is.EqualTo(6));
-            Assert.That(Fields(LevelDesignerEngineEditor.OrientationGroupName), Is.EqualTo(8));
+            Assert.That(Fields(LevelDesignerEngineEditor.OrientationGroupName), Is.EqualTo(9));
             Assert.That(Fields(LevelDesignerEngineEditor.SurfaceFiltersGroupName), Is.EqualTo(6));
             Assert.That(Fields(LevelDesignerEngineEditor.NoiseGroupName), Is.EqualTo(3));
             var inPalette = root.Q<PrefabPaletteView>().Query<UnityEditor.UIElements.PropertyField>().ToList().Count;
-            Assert.That(fields.Count - inPalette, Is.EqualTo(23));
+            Assert.That(fields.Count - inPalette, Is.EqualTo(24));
         }
 
         [Test]

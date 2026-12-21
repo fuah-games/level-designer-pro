@@ -55,6 +55,7 @@ counts the active ones, and an override that is off shows the value it inherits.
 | **Override Tilt Limit** | Off (30) | Its own **Max Tilt**, **On Steeper Ground** and **Fade Until**, for entries that follow the ground. |
 | **Override Rotation** | Off (-180 to 180) | Its own rotation range. |
 | **Override Scale** | Off (0.8 to 1.2) | Its own scale range. **Per Axis** picks X, Y and Z separately, between **Min Axis Scale** and **Max Axis Scale**. |
+| **Override Sink** | Off (0.2) | Its own **Sink**: how far it is pushed into the ground. |
 | **Override Slope** | Off (0 to 30) | Its own allowed slope. |
 | **Override Height** | Off (0 to 100) | Its own allowed world height. |
 | **Override Noise** | Off (scale 10, coverage 0.5) | Its own patches in Area mode, even when the engine's Noise is off. |
@@ -66,5 +67,6 @@ describe a whole biome:
 
 - trees with **Override Slope**, so they stay on gentle ground;
 - palms that follow the ground up to 25 degrees (**Override Tilt Limit**, **Stand upright**);
+- rocks with **Override Sink**, so no gap shows under them on uneven ground;
 - trees with **Override Noise** and grass without it, so trees grow in groves and grass grows everywhere. Entries with the
   same Noise Scale share the same patches.

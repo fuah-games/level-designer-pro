@@ -81,6 +81,11 @@ namespace FuahGames.LevelDesignerPro.Placement
         private float fadeUntil = 45f;
 
         [SerializeField]
+        [Min(0f)]
+        [Tooltip("How far each instance is pushed straight down into the ground, in world units, multiplied by its random scale. Hides the gap under props with a flat base, such as rocks, on uneven ground.")]
+        private float sink;
+
+        [SerializeField]
         [Tooltip("Surface raycasts skip objects already placed under this engine, so new instances land on the ground instead of on earlier ones.")]
         private bool ignorePlacedObjects = true;
 
@@ -202,6 +207,16 @@ namespace FuahGames.LevelDesignerPro.Placement
         {
             get => fadeUntil;
             set => fadeUntil = Mathf.Clamp(value, 0f, 90f);
+        }
+
+        /// <summary>
+        /// How far instances are pushed straight down into the ground, in world units (at least 0), multiplied by their random
+        /// scale (its Y factor). 0 by default.
+        /// </summary>
+        public float Sink
+        {
+            get => sink;
+            set => sink = Mathf.Max(0f, value);
         }
 
         /// <summary>Whether surface raycasts skip objects already placed under the engine. On by default.</summary>

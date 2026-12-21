@@ -46,8 +46,13 @@ These apply to every prefab unless its palette entry overrides them.
 | **Fade Until** | 45 | With **Fade to upright**, the surface angle where instances stand fully upright. |
 | **Min/Max Rotation** | 0 / 0 | Random angle around the up axis, in degrees. |
 | **Min/Max Scale** | 1 / 1 | Random uniform scale factor, applied to the prefab's scale. |
+| **Sink** | 0 | How far instances are pushed straight down into the ground, in world units, times their random scale. |
 
 Equal Min and Max give a fixed value.
+
+Use **Sink** for props with a flat base, such as rocks: on a slope or a bump they touch the ground on one side and float on
+the other. It doesn't change where they may go (filters and spacing use the point on the ground), and it works on terrain
+trees too.
 
 | On Steeper Ground | Result |
 |---|---|

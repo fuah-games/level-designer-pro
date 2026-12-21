@@ -119,9 +119,17 @@ asked for, and keeps those far enough from the ones already placed, so it fills 
 <td>1 / 1</td>
 <td>Random uniform scale factor, applied to the prefab's scale.</td>
 </tr>
+<tr>
+<td><strong>Sink</strong></td>
+<td>0</td>
+<td>How far instances are pushed straight down into the ground, in world units, times their random scale.</td>
+</tr>
 </tbody>
 </table></div>
 <p>Equal Min and Max give a fixed value.</p>
+<p>Use <strong>Sink</strong> for props with a flat base, such as rocks: on a slope or a bump they touch the ground on one side and float on
+the other. It doesn't change where they may go (filters and spacing use the point on the ground), and it works on terrain
+trees too.</p>
 <div class="table"><table>
 <thead>
 <tr>

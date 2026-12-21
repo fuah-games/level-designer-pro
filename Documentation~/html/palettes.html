@@ -118,6 +118,11 @@ counts the active ones, and an override that is off shows the value it inherits.
 <td>Its own scale range. <strong>Per Axis</strong> picks X, Y and Z separately, between <strong>Min Axis Scale</strong> and <strong>Max Axis Scale</strong>.</td>
 </tr>
 <tr>
+<td><strong>Override Sink</strong></td>
+<td>Off (0.2)</td>
+<td>Its own <strong>Sink</strong>: how far it is pushed into the ground.</td>
+</tr>
+<tr>
 <td><strong>Override Slope</strong></td>
 <td>Off (0 to 30)</td>
 <td>Its own allowed slope.</td>
@@ -140,6 +145,7 @@ describe a whole biome:</p>
 <ul>
 <li>trees with <strong>Override Slope</strong>, so they stay on gentle ground;</li>
 <li>palms that follow the ground up to 25 degrees (<strong>Override Tilt Limit</strong>, <strong>Stand upright</strong>);</li>
+<li>rocks with <strong>Override Sink</strong>, so no gap shows under them on uneven ground;</li>
 <li>trees with <strong>Override Noise</strong> and grass without it, so trees grow in groves and grass grows everywhere. Entries with the
   same Noise Scale share the same patches.</li>
 </ul>
