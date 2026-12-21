@@ -1,6 +1,6 @@
 # FUAH Games Level Designer PRO
 
-Documentation for version 1.4.
+Documentation for version 1.5.
 
 ![A generated level in the Scene view with the engine selected](images/overview.png)
 
