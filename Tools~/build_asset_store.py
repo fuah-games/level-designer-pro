@@ -6,8 +6,8 @@ The project must not have the package installed too (the assemblies and asset id
 HTML documentation. Running it again replaces the folder it made before.
 
 Differences from the package: Samples~ and Documentation~ lose the "~" (Unity ignores those folders in Assets), the
-third-party notices have the name the Asset Store asks for, the install instructions are the store's, and the tests,
-package.json and development sources are left out.
+third-party notices have the name the Asset Store asks for, the install instructions and minimum Unity version are the
+store's, and the tests, package.json and development sources are left out.
 """
 import hashlib
 import json
@@ -19,6 +19,8 @@ from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parent.parent
 FOLDER = "FUAH Level Designer PRO"
+# The store's minimum is the version of the project that uploads, which is newer than the package's own minimum.
+UNITY = "6000.7"
 RENAMES = {"Samples~": "Samples", "Documentation~": "Documentation",
            "Third Party Notices.md": "Third-Party Notices.txt", "Third Party Notices.md.meta": "Third-Party Notices.txt.meta"}
 EXCLUDED = ("Tests/", "Tests.meta", "Tools~/", "package.json", ".git", "Documentation~/Source~/", "Editor/Icons/Source~/",
@@ -34,10 +36,12 @@ SECTIONS = [
     ("README.md", "## Samples", f"""They are in `{FOLDER}/Samples`: a **Demo Scene**, **Build a Level**, **Scatter from Code** and **Custom Layer**. The
 scene samples use the Universal Render Pipeline.
 """),
-    ("Documentation~/getting-started.md", "## Install", INSTALL + """
-The package needs Burst, Mathematics and Unity 6000.0 or later.
+    ("Documentation~/getting-started.md", "## Install", INSTALL + f"""
+The package needs Burst, Mathematics and Unity {UNITY} or later.
 """),
 ]
+REQUIREMENT = ("README.md", "- Unity 6 (6000.0 or later). Tested with 6000.6 and the",
+               f"- Unity {UNITY} or later. Tested with {UNITY} and the")
 SAMPLES_INTRO = ("Documentation~/getting-started.md",
                  """In **Window > Package Manager**, select the package and open the **Samples** tab. Click **Import** on the ones you want;
 Unity copies them into your project's `Assets/Samples/` folder.
@@ -102,7 +106,8 @@ def main():
 
         for name, heading, body in SECTIONS:
             replace_section(stage / name, heading, body)
-        replace_once(stage / SAMPLES_INTRO[0], *SAMPLES_INTRO[1:])
+        for name, old, new in (REQUIREMENT, SAMPLES_INTRO):
+            replace_once(stage / name, old, new)
         # [Icon] needs a constant, so this path can't be looked up like the others.
         replace_once(stage / "Runtime/LevelDesignerEngine.cs", "Packages/games.fuah.level-designer-pro/", f"Assets/{FOLDER}/")
         subprocess.run(["uv", "run", "Documentation~/Source~/build_docs.py"], cwd=stage, check=True)
