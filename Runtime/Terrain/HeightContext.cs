@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using FuahGames.LevelDesignerPro.Areas;
 using UnityEngine;
+#if UNITY_6000_6_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace FuahGames.LevelDesignerPro.Terrains
 {
@@ -10,6 +13,7 @@ namespace FuahGames.LevelDesignerPro.Terrains
     /// </summary>
     public sealed class HeightContext
     {
+        [NoAutoStaticsCleanup]
         private static readonly BlockedArea[] NoAreas = new BlockedArea[0];
 
         /// <summary>Creates a context without blocked areas.</summary>

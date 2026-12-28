@@ -4,6 +4,9 @@ using FuahGames.LevelDesignerPro.Areas;
 using FuahGames.LevelDesignerPro.Placement;
 using FuahGames.LevelDesignerPro.Terrains;
 using UnityEngine;
+#if UNITY_6000_6_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace FuahGames.LevelDesignerPro
 {
@@ -74,6 +77,7 @@ namespace FuahGames.LevelDesignerPro
         public RandomSettings Randomness => randomness;
 
         // Set by the Editor assembly: records an Undo step for a change to this engine in edit mode.
+        [NoAutoStaticsCleanup]
         internal static Action<LevelDesignerEngine, string> EditorRecordChange;
 
         // The scope opened by BeginGeneration, if any. Not serialized: a scope only lives while code runs.
@@ -232,6 +236,7 @@ namespace FuahGames.LevelDesignerPro
         }
 
         // Set by the Editor assembly; Unity calls Reset when the component is added in edit mode.
+        [NoAutoStaticsCleanup]
         internal static Action<LevelDesignerEngine> EditorReset;
 
         private void Reset()

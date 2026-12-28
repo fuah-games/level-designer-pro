@@ -8,6 +8,9 @@ using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
+#if UNITY_6000_6_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace FuahGames.LevelDesignerPro.Editor.Terrains
 {
@@ -578,6 +581,7 @@ namespace FuahGames.LevelDesignerPro.Editor.Terrains
 
         internal const string CustomGroupTitle = "Custom";
 
+        [NoAutoStaticsCleanup]
         private static readonly (string Title, Type[] Members)[] BuiltInGroups =
         {
             ("Shape", new[] { typeof(NoiseLayer), typeof(RidgedNoiseLayer), typeof(TerraceLayer), typeof(CraterLayer) }),

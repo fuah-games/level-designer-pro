@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- A custom `ObjectPlacement.Spawner` set in Play mode no longer stays in use after leaving it, where placing prefabs lost
+  Undo and the prefab links.
+- Warnings about static fields (UAL0010 and UAL0013) in Unity 6000.7.
+
 ## [1.5.0] - 2026-12-21
 
 ### Added

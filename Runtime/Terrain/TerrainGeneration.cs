@@ -7,6 +7,9 @@ using Unity.Collections;
 using Unity.Jobs;
 using Unity.Profiling;
 using UnityEngine;
+#if UNITY_6000_6_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace FuahGames.LevelDesignerPro.Terrains
 {
@@ -15,15 +18,19 @@ namespace FuahGames.LevelDesignerPro.Terrains
     /// </summary>
     public static class TerrainGeneration
     {
+        [NoAutoStaticsCleanup]
         private static readonly Dictionary<Type, ProfilerMarker> LayerMarkers = new Dictionary<Type, ProfilerMarker>();
         private static readonly ProfilerMarker GenerateMarker = new ProfilerMarker("LDP.Terrain.GenerateHeights");
         private static readonly ProfilerMarker WriteMarker = new ProfilerMarker("LDP.Terrain.SetHeights");
 
         // Set by the Editor assembly: records the terrain data for Undo in edit mode, before its heights change.
+        [NoAutoStaticsCleanup]
         internal static Action<TerrainData, string> EditorRecordTerrain;
 
         // Set by the Editor assembly: registers a created river surface for Undo, and destroys one with Undo.
+        [NoAutoStaticsCleanup]
         internal static Action<GameObject, string> EditorRegisterCreated;
+        [NoAutoStaticsCleanup]
         internal static Action<GameObject> EditorDestroy;
 
         /// <summary>

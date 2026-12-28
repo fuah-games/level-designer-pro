@@ -18,6 +18,14 @@ namespace FuahGames.LevelDesignerPro.Editor.Placement
             ObjectPlacement.EditorBeginBatch = BeginUndoBatch;
             ObjectPlacement.EditorDestroy = Undo.DestroyObjectImmediate;
             LevelDesignerEngine.EditorRecordChange = RecordChange;
+            EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
+        }
+
+        // Leaving Play mode doesn't reload the scripts, so a spawner set by the game would stay in use in edit mode.
+        private static void OnPlayModeStateChanged(PlayModeStateChange change)
+        {
+            if (change == PlayModeStateChange.EnteredEditMode)
+                ObjectPlacement.Spawner = new EditorObjectSpawner();
         }
 
         // Records the engine before a change (such as a new seed), so it's undone with the generation and saved with the scene.

@@ -1,9 +1,11 @@
+using System.Collections;
 using System.Collections.Generic;
 using FuahGames.LevelDesignerPro.Editor.Placement;
 using FuahGames.LevelDesignerPro.Placement;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.TestTools;
 
 namespace FuahGames.LevelDesignerPro.Editor.Tests
 {
@@ -51,6 +53,30 @@ namespace FuahGames.LevelDesignerPro.Editor.Tests
         public void Spawner_IsEditorSpawner()
         {
             Assert.That(ObjectPlacement.Spawner, Is.InstanceOf<EditorObjectSpawner>());
+        }
+
+        [UnityTest]
+        public IEnumerator Spawner_SetInPlayMode_IsReplacedByTheEditorSpawnerAfterwards()
+        {
+            yield return new EnterPlayMode(ReloadsDomainOnPlay());
+            ObjectPlacement.Spawner = new PlainSpawner();
+            yield return new ExitPlayMode();
+
+            Assert.That(ObjectPlacement.Spawner, Is.InstanceOf<EditorObjectSpawner>());
+        }
+
+        private static bool ReloadsDomainOnPlay()
+        {
+            return !EditorSettings.enterPlayModeOptionsEnabled
+                || (EditorSettings.enterPlayModeOptions & EnterPlayModeOptions.DisableDomainReload) == 0;
+        }
+
+        private sealed class PlainSpawner : IObjectSpawner
+        {
+            public GameObject Spawn(GameObject prefab, Vector3 position, Quaternion rotation, Transform parent)
+            {
+                return Object.Instantiate(prefab, position, rotation, parent);
+            }
         }
 
         [Test]

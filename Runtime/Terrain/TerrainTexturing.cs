@@ -6,6 +6,9 @@ using Unity.Collections;
 using Unity.Jobs;
 using Unity.Profiling;
 using UnityEngine;
+#if UNITY_6000_6_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace FuahGames.LevelDesignerPro.Terrains
 {
@@ -19,6 +22,7 @@ namespace FuahGames.LevelDesignerPro.Terrains
         private static readonly ProfilerMarker WriteMarker = new ProfilerMarker("LDP.Terrain.SetAlphamaps");
 
         // Set by the Editor assembly: records the terrain data and its splatmaps for Undo in edit mode, before they change.
+        [NoAutoStaticsCleanup]
         internal static Action<TerrainData, string> EditorRecordTextures;
 
         /// <summary>

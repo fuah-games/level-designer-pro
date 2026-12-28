@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+#if UNITY_6000_6_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace FuahGames.LevelDesignerPro.Placement
 {
@@ -12,12 +15,16 @@ namespace FuahGames.LevelDesignerPro.Placement
         /// <summary>The default length, in world units, of the surface raycasts: 10000.</summary>
         public const float DefaultMaxDistance = 10000f;
 
+        // Kept between plays: in the Editor it holds the Editor's spawner, which EditorObjectSpawner puts back after Play mode.
+        [NoAutoStaticsCleanup]
         private static IObjectSpawner spawner = new RuntimeObjectSpawner();
 
         // Set by the Editor assembly: groups the instances of one area placement into a single Undo step.
+        [NoAutoStaticsCleanup]
         internal static Func<string, IDisposable> EditorBeginBatch;
 
         // Set by the Editor assembly: destroys an object in edit mode with Undo support.
+        [NoAutoStaticsCleanup]
         internal static Action<GameObject> EditorDestroy;
 
         /// <summary>

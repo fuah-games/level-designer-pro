@@ -4,6 +4,9 @@ using UnityEditor;
 using UnityEditor.EditorTools;
 using UnityEngine;
 using UnityEngine.Rendering;
+#if UNITY_6000_6_OR_NEWER
+using Unity.Scripting.LifecycleManagement;
+#endif
 
 namespace FuahGames.LevelDesignerPro.Editor.Terrains
 {
@@ -48,6 +51,7 @@ namespace FuahGames.LevelDesignerPro.Editor.Terrains
             return new Vector3(Mathf.Clamp(camera.x, min.x, max.x), min.y, Mathf.Clamp(camera.z, min.z, max.z));
         }
 
+        [NoAutoStaticsCleanup]
         private static GUIStyle labelStyle;
 
         /// <summary>
