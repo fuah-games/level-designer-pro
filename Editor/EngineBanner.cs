@@ -16,11 +16,12 @@ namespace FuahGames.LevelDesignerPro.Editor
         internal const string VersionName = "level-designer-banner-version";
         internal const string DocsButtonName = "level-designer-banner-docs";
         internal const string ChangelogButtonName = "level-designer-banner-changelog";
-        internal const string DocsPath = "Documentation~/html/index.html";
+        /// <summary>The Asset Store version has no "~": Unity doesn't import folders that end with it.</summary>
+        internal static string DocsPath => (PackagePaths.Package() != null ? "Documentation~" : "Documentation") + "/html/index.html";
         internal const string ChangelogPath = "CHANGELOG.md";
 
         internal const string Title = "FUAH Games Level Designer PRO";
-        internal const string LogoPath = "Packages/games.fuah.level-designer-pro/Editor/Icons/FuahGamesLogo.png";
+        internal static string LogoPath => PackagePaths.Icons + "FuahGamesLogo.png";
         internal const string Tagline = "Procedural environments for Unity";
 
         public EngineBanner()
@@ -64,19 +65,16 @@ namespace FuahGames.LevelDesignerPro.Editor
             return button;
         }
 
-        private static UnityEditor.PackageManager.PackageInfo Package() => UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(LevelDesignerEngine).Assembly);
+        /// <summary>The package's version (from its package.json, which the Asset Store version doesn't have).</summary>
+        internal static string Version() => PackagePaths.Package()?.version ?? LevelDesignerPro.Version;
 
-        /// <summary>The package's version (from its package.json), or an empty string if it can't be found.</summary>
-        internal static string Version() => Package()?.version ?? string.Empty;
-
-        /// <summary>Folder of the package on disk, or null if it can't be found.</summary>
-        internal static string PackageFolder() => Package()?.resolvedPath;
+        /// <summary>Folder of the package on disk.</summary>
+        internal static string PackageFolder() => PackagePaths.Package()?.resolvedPath ?? Path.GetFullPath(PackagePaths.Root);
 
         internal static void OpenPackageFile(string file)
         {
-            var folder = PackageFolder();
-            var path = folder != null ? Path.Combine(folder, file) : null;
-            if (path == null || !File.Exists(path))
+            var path = Path.Combine(PackageFolder(), file);
+            if (!File.Exists(path))
             {
                 Debug.LogWarning($"Couldn't find {file} in the Level Designer PRO package.");
                 return;

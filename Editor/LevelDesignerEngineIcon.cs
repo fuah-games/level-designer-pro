@@ -19,7 +19,7 @@ namespace FuahGames.LevelDesignerPro.Editor
             if (EditorGUIUtility.GetIconForObject(engine.gameObject) != null)
                 return;
 
-            var icon = AssetDatabase.LoadAssetAtPath<Texture2D>(LevelDesignerEngine.IconPath);
+            var icon = AssetDatabase.LoadAssetAtPath<Texture2D>(PackagePaths.Icons + "LevelDesignerEngine.png");
             if (icon == null)
                 return;
 

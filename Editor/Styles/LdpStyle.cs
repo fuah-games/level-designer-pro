@@ -11,7 +11,7 @@ namespace FuahGames.LevelDesignerPro.Editor
     /// </summary>
     internal static class LdpStyle
     {
-        internal const string SheetPath = "Packages/games.fuah.level-designer-pro/Editor/Styles/LevelDesignerPro.uss";
+        internal static string SheetPath => PackagePaths.Root + "/Editor/Styles/LevelDesignerPro.uss";
 
         /// <summary>Marks a root that has the sheet's variables (the accent color and so on).</summary>
         internal const string Root = "ldp";

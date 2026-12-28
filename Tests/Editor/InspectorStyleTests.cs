@@ -320,7 +320,7 @@ namespace FuahGames.LevelDesignerPro.Editor.Tests
         [TestCase("Settings")]
         public void SectionIcons_ExistForBothSkins_ImportedAsInterfaceImages(string icon)
         {
-            var path = "Packages/games.fuah.level-designer-pro/Editor/Icons/" + icon + ".png";
+            var path = PackagePaths.Icons + icon + ".png";
 
             foreach (var dark in new[] { false, true })
             {

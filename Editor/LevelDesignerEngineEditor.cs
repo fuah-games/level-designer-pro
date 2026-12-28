@@ -41,7 +41,7 @@ namespace FuahGames.LevelDesignerPro.Editor
         private const int BlockedAreasSectionIndex = 3;
         private const int TerrainGenerationSectionIndex = 1;
 
-        private const string IconFolder = "Packages/games.fuah.level-designer-pro/Editor/Icons/";
+        private static string IconFolder => PackagePaths.Icons;
         // Remembers the selected section across selection changes and domain reloads.
         internal const string SelectedSectionKey = "FuahGames.LevelDesignerPro.EngineSection";
         private const float IndentWidth = 15f;
